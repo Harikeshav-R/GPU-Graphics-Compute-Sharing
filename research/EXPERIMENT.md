@@ -4,6 +4,8 @@
 
 Distinguish four claims: stock concurrency, a mechanism's effect, control of resource allocation, and training benefit. This study addresses the first two only.
 
+**E02 qualification update:** [instrument review](DISCRIMINATOR.md) and [observed progress controls](PROGRESS.md). With two CUDA processes, spans intersected for ~166 ms but not one complete 100 µs bin had checkpoints from both chains. Treat span intersections as a screen only, even when serial controls are clean. For any future execution detector, include a fed, independently validated alternating control in addition to forced orders. Require two-sided work attribution, coverage, clock error and a way to exclude finer interleaving. One warp's gaps are neither an active-cycle counter nor a scheduler trace; they do not qualify the positive or exclusive-alternation verdict below.
+
 ## 1. Preflight and stop conditions
 
 1. Follow the [OSC preflight](OSC.md) after project and cost approval. Use one allocated whole GPU, no MIG or MPS. Record device, driver, compute mode, visibility and tools. Require attribution to our workloads, not exclusive-process compute mode, which can obstruct the process test. Confirm allocation isolation and site authorization before collecting system-scope context events. If attribution fails, device counters cannot certify overlap.

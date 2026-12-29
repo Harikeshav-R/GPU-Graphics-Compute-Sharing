@@ -1,0 +1,25 @@
+cuda_driver_api: 13.0
+cuda_mps_enabled: no
+cuda_vulkan_cig_supported: no
+GL_ARB_shader_clock: advertised=yes glsl=yes
+GL_NV_shader_thread_group: advertised=yes glsl=yes
+GL_EXT_shader_realtime_clock: advertised=no glsl=no
+vulkan: unique UUID match
+vulkan_api: 1.4.312
+vulkan_driver: 580.95.5.0
+VK_NV_external_compute_queue: no
+VK_NV_cuda_kernel_launch: yes
+VK_KHR_external_memory_fd: yes
+VK_KHR_external_semaphore_fd: yes
+VK_KHR_timeline_semaphore: yes
+VK_KHR_global_priority: yes
+VK_EXT_global_priority: yes
+VK_KHR_shader_clock: yes
+VK_NV_shader_sm_builtins: yes
+VK_KHR_calibrated_timestamps: yes
+VK_EXT_calibrated_timestamps: yes
+vulkan_queue_family 0: queues=16 graphics=yes compute=yes timestamp_bits=64
+vulkan_queue_family 1: queues=2 graphics=no compute=no timestamp_bits=64
+vulkan_queue_family 2: queues=8 graphics=no compute=yes timestamp_bits=64
+vulkan_queue_family 3: queues=5 graphics=no compute=no timestamp_bits=32
+vulkan_queue_family 4: queues=1 graphics=no compute=no timestamp_bits=64

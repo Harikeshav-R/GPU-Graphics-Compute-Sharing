@@ -132,3 +132,55 @@ The 13.5 Programming Guide ([feature survey 3.5.4.1](https://docs.nvidia.com/cud
 3. Whether headless EGL rendering plus `cuGLGetDevices` and registration work on the allocation; the reviewed CUDA pages do not spell out EGL-context support.
 4. A baseline trace distinguishing context switches, copy-engine overlap and real kernel/render overlap, to test the time-slicing inference for CUDA plus OpenGL.
 5. An NVIDIA statement or release note on Linux CIG platform and GPU support.
+
+## Follow-up 2026-12-29: R580 Linux gates and paths not covered above
+
+**Target result after this source review:** [E02](PROGRESS.md) used 12.9.1 headers and observed both `CU_DEVICE_ATTRIBUTE_VULKAN_CIG_SUPPORTED = 0` and absence of `VK_NV_external_compute_queue` on the allocated A100. The provisional `VK_NV_cuda_kernel_launch` extension was listed, **not** tested. This target measurement takes precedence over extrapolation from reports below.
+
+Public sources only; this review queried nothing on Ascend. **Doc**, **Inference** and **Unknown** as above. **Reports** marks third-party driver dumps submitted to [vulkan.gpuinfo.org](https://vulkan.gpuinfo.org/): observations of other machines, not an NVIDIA support statement.
+
+### External compute without a queue join
+
+**Doc** ([`VK_NV_external_compute_queue` proposal](https://docs.vulkan.org/features/latest/features/proposals/VK_NV_external_compute_queue.html), an extension with NVIDIA contributors). §1, *Problem Statement*, describes the situation **without** the extension: a Vulkan application's external-API compute runs in "a separate execution context on the GPU" and "will not be able to execute simultaneously" with its Vulkan work. §§2–3 propose the extension to remove that limit by joining the external API to the Vulkan device's context. The quoted limit is not a statement about behavior with the extension in use.
+
+**Inference.** For the stock case this is the most explicit statement found, and since it concerns a single application, moving from processes to threads should not by itself remove the boundary. The text covers Vulkan and does not name CUDA or OpenGL; applying it to CUDA plus GL is ours. A name screen of the NV entries in the [GL](https://registry.khronos.org/OpenGL/index_gl.php) and [EGL](https://registry.khronos.org/EGL/) registry indexes found no equivalent join. [`EGL_NV_cuda_event`](https://registry.khronos.org/EGL/extensions/NV/EGL_NV_cuda_event.txt) is synchronization and [`EGL_NV_context_priority_realtime`](https://registry.khronos.org/EGL/extensions/NV/EGL_NV_context_priority_realtime.txt) is priority.
+
+### Vulkan CIG: advertised for Linux, not seen in reports
+
+- **Doc:** NVIDIA's [Vulkan beta changelog](https://developer.nvidia.com/vulkan-driver) lists `VK_NV_external_compute_queue` under "October 3rd, 2025 - Windows 581.51, Linux 580.94.02", with no platform tag on the item.
+- **Reports:** 2,108 reports [list the extension](https://vulkan.gpuinfo.org/listreports.php?extension=VK_NV_external_compute_queue&platform=all), all Windows; the [Linux filter](https://vulkan.gpuinfo.org/listreports.php?extension=VK_NV_external_compute_queue&platform=linux) returns **zero**, although the database holds Linux NVIDIA reports from 580.94, 580.95, 595, 610 and 620 drivers. Spot-checked Linux RTX reports from [580.94.17](https://vulkan.gpuinfo.org/displayreport.php?id=46440) and [620.85.02](https://vulkan.gpuinfo.org/displayreport.php?id=54016) omit it.
+- **Unknown:** why changelog and reports disagree (GPU class, module flavor, window system, gating). No recent A100 Linux report was found. The [issue cited above](https://github.com/NVIDIA/open-gpu-kernel-modules/issues/989) leaves its "also checked with proprietary driver" box unticked, so it does not isolate the open module.
+- **Doc, not Linux evidence:** NVIDIA's [NVIGI scheduling guide](https://github.com/NVIDIA-RTX/NVIGI-Core/blob/main/docs/GpuSchedulingForAI.md) lists CUDA with Vulkan graphics as supported from 580.88, but the [project's platform instructions](https://github.com/NVIDIA-RTX/NVIGI-Core/blob/main/README.md) cover Windows only.
+
+**Decision input (Inference):** do not plan on Vulkan CIG, or a Zink-based route to it, on 580.95.05 unless a probe of the target shows both the extension and the CUDA attribute. Reports cannot decide what the target exposes.
+
+### Constants and order of checks for driver 580 / CUDA 13.0
+
+| Item | Value | Source |
+| --- | --- | --- |
+| `CU_DEVICE_ATTRIBUTE_D3D12_CIG_SUPPORTED` / `VULKAN_CIG_SUPPORTED` | 135 / 138 | [13.0 types](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-driver-api/group__CUDA__TYPES.html) |
+| `CU_LIMIT_SHMEM_SIZE`, `CIG_ENABLED`, `CIG_SHMEM_FALLBACK_ENABLED` | 0x07, 0x08, 0x09 | same |
+| `CIG_DATA_TYPE_D3D12_COMMAND_QUEUE` / `NV_BLOB` | 0x1 / 0x2 | [13.5 types](https://docs.nvidia.com/cuda/cuda-driver-api/cuda_driver_api/group__CUDA__TYPES.html); confirm against the installed header |
+| `..._D3D12_CIG_STREAMS_SUPPORTED` / `..._VULKAN_CIG_STREAMS_SUPPORTED` | 151 / 159 | 13.5 types. Neither is in [13.2](https://docs.nvidia.com/cuda/archive/13.2.0/cuda-driver-api/group__CUDA__TYPES.html); **do not expect CIG streams on R580** (Inference) |
+
+The [12.6 types](https://docs.nvidia.com/cuda/archive/12.6.2/cuda-driver-api/group__CUDA__TYPES.html) have 135 but not 138. With the `cuda/12.6.2` module used so far, newer headers or the numeric value are needed (Inference: the installed 580 driver answers the query; untested).
+
+Stop at the first failure:
+
+1. The selected NVIDIA physical device enumerates `VK_NV_external_compute_queue`, and `maxExternalQueues > 0`.
+2. `cuDeviceGetAttribute(..., 138, dev)` returns success and nonzero for the UUID-matched device.
+3. [`cuCtxCreate`](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-driver-api/group__CUDA__CTX.html) with `cigParams` (`NV_BLOB`) succeeds and limit `0x08` reads nonzero.
+4. A trace or other discriminator still has to show overlap. None of 1–3 does.
+
+### Overlooked paths
+
+**`VK_NV_cuda_kernel_launch`: CUDA kernels dispatched by Vulkan.**
+
+- **Doc** ([reference](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_cuda_kernel_launch.html), revision 2, provisional): uploads PTX and dispatches it from a Vulkan command buffer with `vkCmdCudaLaunchKernelNV`. NVIDIA recommends the native CUDA runtime for actual development, debugging and profiling.
+- **Reports:** exposed by 60 of 74 Linux reports matching driver 580.95, unlike the external-queue extension.
+- **Inference:** because the launch is recorded in a Vulkan command buffer, graphics and this kernel should not be separated by the CUDA/Vulkan context boundary; the reference does not say they execute simultaneously. It could give a **positive control** for the overlap discriminator using the same kernel source as E01. Vulkan still only permits overlap; it does not promise it.
+- **Limit:** not PyTorch or the CUDA runtime, and not OpenGL. A100 availability is unknown. Enabling it needs the provisional (beta) headers.
+
+**`VK_NV_compute_occupancy_priority`.** **Doc** ([reference](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_compute_occupancy_priority.html)): sets how Vulkan compute dispatches occupy GPU resources relative to other *simultaneously executing* work. **Reports:** no Linux 580.95 report has it; some 580.94 beta and most 595+ Linux reports do. It tunes sharing that already exists and does not join a CUDA context to GL.
+
+**Render in CUDA instead of GL.** **Doc:** MuJoCo Warp has a [CUDA ray-tracing batch renderer](https://github.com/google-deepmind/mujoco_warp/blob/main/README.md), and nvdiffrast offers [`RasterizeCudaContext`](https://nvlabs.github.io/nvdiffrast/) beside its GL rasterizer. **Inference:** rendering and learner kernels would then be CUDA-to-CUDA, where streams (one context) or MPS (processes) document possible concurrency, without any graphics-context mechanism. This abandons the OpenGL target, is not a drop-in LIBERO renderer, changes pixels seen by the policy, and needs a user scope decision.
