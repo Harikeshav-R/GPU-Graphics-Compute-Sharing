@@ -1,0 +1,17 @@
+--- egl.cpp
++++ arrays.cpp
+@@ -216,9 +216,9 @@
+     glClear(GL_COLOR_BUFFER_BIT);
+     glColor4ubv(foreground);
+-    glBegin(GL_TRIANGLES); // NDC = pixel / 32 - 1
+-    glVertex2f(-0.75f, -0.75f);
+-    glVertex2f(0.515625f, -0.75f);
+-    glVertex2f(-0.75f, 0.515625f);
+-    glEnd();
++    const GLfloat vertices[] = {-0.75f, -0.75f, 0.515625f, -0.75f, -0.75f, 0.515625f};
++    glEnableClientState(GL_VERTEX_ARRAY);
++    glVertexPointer(2, GL_FLOAT, 0, vertices);
++    glDrawArrays(GL_TRIANGLES, 0, 3);
++    glDisableClientState(GL_VERTEX_ARRAY);
+     requireNoGlError("draw");
+ 

@@ -1,0 +1,21 @@
+--- screen.py
++++ bind_screen.py
+@@ -149,12 +149,17 @@
+         if not positive:
+             continue
+-        if first != DRAW or last != DRAW:
++        if first != DRAW or last != 'glBindFramebuffer':
+             kinds["other_endpoints"] += 1
+         elif not (resolved and sequence_ok):
+             kinds["inconclusive_draw_endpoints"] += 1
++        elif (mode != 'long' or len(draws) != STRIPS or draws.start % STRIPS
++              or draws.stop % per_batch == 0 or names[i:j] != [DRAW] * STRIPS
++              or names[j + 1:j + 2] != [DRAW]):
++            kinds["rejected_non_draw_inside"] += 1
++            rejected_by["not_one_complete_nonfinal_slot"] += 1
+         else:
+             inside = {n for n in names[i:j + 1]
+                       if n not in BENIGN and not n.startswith(BENIGN_PREFIXES)}
+             if inside:
+                 kinds["rejected_non_draw_inside"] += 1
+                 rejected_by.update(inside)

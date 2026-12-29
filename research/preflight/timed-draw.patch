@@ -1,0 +1,165 @@
+--- arrays.cpp
++++ timed.cpp
+@@ -10,6 +10,7 @@
+ #include <GL/glext.h>
+ #include <cuda.h>
+ 
++#include <algorithm>
+ #include <array>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -196,13 +197,17 @@
+     }
+ }
+ 
+-// Draws one flat triangle into an RGBA8 FBO and compares every pixel.
++// Each batch clears an RGBA8 FBO, adds one flat triangle `draws` times
++// (GL_ONE, GL_ONE) and compares every pixel after glFinish.
+ // In pixel units its legs lie on x = 8 and y = 8 and its hypotenuse on
+ // x + y = 56.5, so no pixel center touches an edge and coverage is exact.
+-void drawAndVerify() {
++// Covered R counts the draws; B uniquely identifies each batch after clear.
++// With `timed`, one GL_TIMESTAMP pair brackets the draw loop;
++// only differences from those queries are printed.
++void drawAndVerify(int draws, bool timed) {
+     constexpr int size = 64;
+-    constexpr unsigned char background[4] = {32, 64, 96, 255};
+-    constexpr unsigned char foreground[4] = {208, 160, 112, 255};
++    constexpr int warmup = 2, measured = 16;
++    unsigned char background[4] = {0, 0, 64, 32};
+ 
+     GLuint color = 0, framebuffer = 0;
+     glGenRenderbuffers(1, &color);
+@@ -217,46 +222,111 @@
+     glViewport(0, 0, size, size); // a surfaceless context starts with an empty viewport
+     glDisable(GL_DITHER);
+-    glClearColor(background[0] / 255.0f, background[1] / 255.0f, background[2] / 255.0f, background[3] / 255.0f);
+-    glClear(GL_COLOR_BUFFER_BIT);
+-    glColor4ubv(foreground);
++    glEnable(GL_BLEND);
++    glBlendFunc(GL_ONE, GL_ONE);
+     const GLfloat vertices[] = {-0.75f, -0.75f, 0.515625f, -0.75f, -0.75f, 0.515625f};
+     glEnableClientState(GL_VERTEX_ARRAY);
+     glVertexPointer(2, GL_FLOAT, 0, vertices);
+-    glDrawArrays(GL_TRIANGLES, 0, 3);
+-    glDisableClientState(GL_VERTEX_ARRAY);
+-    requireNoGlError("draw");
+ 
++    GLuint queries[2] = {};
++    GLint counterBits = 0;
++    if (timed) {
++        glGetQueryiv(GL_TIMESTAMP, GL_QUERY_COUNTER_BITS, &counterBits);
++        glGenQueries(2, queries);
++        std::printf("GL_QUERY_COUNTER_BITS(GL_TIMESTAMP): %d\n", counterBits);
++    }
++    requireNoGlError("state setup");
++
+     std::array<unsigned char, size * size * 4> pixels{};
+-    glReadPixels(0, 0, size, size, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
+-    requireNoGlError("glReadPixels");
++    std::array<GLuint64, measured> intervals{};
++    GLuint64 previous = 0;
++    int zero = 0, backwards = 0;
++    for (int batch = 0; batch < warmup + measured; ++batch) {
++        background[2] = static_cast<unsigned char>(64 + batch);
++        glClearColor(0, 0, background[2] / 255.0f, background[3] / 255.0f);
++        const unsigned char tag = batch % 2 == 0 ? 1 : 0;
++        const unsigned char foreground[4] = {static_cast<unsigned char>(draws), static_cast<unsigned char>(tag * draws),
++                                             background[2], static_cast<unsigned char>(background[3] + draws)};
++        glColor4ub(1, tag, 0, 1);
++        glClear(GL_COLOR_BUFFER_BIT);
++        if (timed) glQueryCounter(queries[0], GL_TIMESTAMP);
++        for (int draw = 0; draw < draws; ++draw) glDrawArrays(GL_TRIANGLES, 0, 3);
++        if (timed) glQueryCounter(queries[1], GL_TIMESTAMP);
++        glFlush();
++        glFinish();
++        requireNoGlError("draw");
+ 
+-    int inside = 0, outside = 0, mismatches = 0;
+-    for (int y = 0; y < size; ++y) {
+-        for (int x = 0; x < size; ++x) {
+-            const bool covered = x >= 8 && y >= 8 && x + y <= 55;
+-            if (std::memcmp(&pixels[(y * size + x) * 4], covered ? foreground : background, 4) != 0)
+-                ++mismatches;
+-            else
+-                ++(covered ? inside : outside);
++        glReadPixels(0, 0, size, size, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
++        requireNoGlError("glReadPixels");
++
++        int inside = 0, outside = 0, mismatches = 0;
++        for (int y = 0; y < size; ++y) {
++            for (int x = 0; x < size; ++x) {
++                const bool covered = x >= 8 && y >= 8 && x + y <= 55;
++                if (std::memcmp(&pixels[(y * size + x) * 4], covered ? foreground : background, 4) != 0)
++                    ++mismatches;
++                else
++                    ++(covered ? inside : outside);
++            }
+         }
++        std::printf("batch %2d %-8s tag=%d fg=%d/820 bg=%d/3276 bad=%d", batch, batch < warmup ? "warmup" : "measured",
++                    tag, inside, outside, mismatches);
++
++        if (timed) {
++            GLuint64 start = 0, end = 0;
++            glGetQueryObjectui64v(queries[0], GL_QUERY_RESULT, &start);
++            glGetQueryObjectui64v(queries[1], GL_QUERY_RESULT, &end);
++            requireNoGlError("timer query");
++            const bool ordered = start >= previous && end >= start;
++            previous = end;
++            if (!ordered) {
++                ++backwards;
++                std::printf(" gpu_ns=NA BACKWARDS");
++            } else {
++                const GLuint64 interval = end - start;
++                std::printf(" gpu_ns=%llu%s", static_cast<unsigned long long>(interval), interval == 0 ? " ZERO" : "");
++                if (batch >= warmup) {
++                    intervals[batch - warmup] = interval;
++                    if (interval == 0) ++zero;
++                }
++            }
++        }
++        std::putchar('\n');
++        if (mismatches != 0) fail("readback differs from expected image");
+     }
+-    std::printf("Pixels: %d foreground (expected 820), %d background (expected 3276), %d mismatched\n", inside,
+-                outside, mismatches);
+-    if (mismatches != 0) fail("readback differs from expected image");
++    glDisableClientState(GL_VERTEX_ARRAY);
++    requireNoGlError("batches");
++
++    std::printf("SUMMARY pixels: %d draws/batch, %d warmup + %d measured batches, all 4096 pixels exact in each\n",
++                draws, warmup, measured);
++    if (!timed) return;
++    if (counterBits == 0 || backwards != 0) {
++        std::printf("SUMMARY timer: counter bits %d, backwards %d/%d; no interval statistics\n", counterBits, backwards,
++                    warmup + measured);
++        fail("timestamps unusable (pixel checks above passed)");
++    }
++    std::sort(intervals.begin(), intervals.end());
++    const GLuint64 median = (intervals[measured / 2 - 1] + intervals[measured / 2]) / 2;
++    std::printf("SUMMARY timer: measured gpu_ns min %llu, median %llu, max %llu; zero %d/%d; backwards 0\n",
++                static_cast<unsigned long long>(intervals.front()), static_cast<unsigned long long>(median),
++                static_cast<unsigned long long>(intervals.back()), zero, measured);
+ }
+ 
+ } // namespace
+ 
+ int main(int argc, char **argv) {
+     std::setvbuf(stdout, nullptr, _IOLBF, 0); // keep progress if a driver call crashes
+-    if (argc != 2) fail("usage: egl GPU-<uuid>");
++    const char *const usage = "usage: timed GPU-<uuid> short|long timer|plain";
++    if (argc != 4) fail(usage);
++    const bool isShort = std::strcmp(argv[2], "short") == 0;
++    const bool timed = std::strcmp(argv[3], "timer") == 0;
++    if ((!isShort && std::strcmp(argv[2], "long") != 0) || (!timed && std::strcmp(argv[3], "plain") != 0)) fail(usage);
+     const Uuid wanted = parseUuid(argv[1]);
+     const EGLDeviceEXT device = selectDevice(wanted);
+ 
+     EGLDisplay display = EGL_NO_DISPLAY;
+     const EGLContext context = makeContext(device, display);
+     requireNvidiaGl(wanted);
+-    drawAndVerify();
++    drawAndVerify(isShort ? 1 : 128, timed);
+ 
+     requireEgl(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT) &&
+                    eglDestroyContext(display, context) && eglTerminate(display),

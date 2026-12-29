@@ -11,13 +11,15 @@ The user identified [VUDA v1](https://arxiv.org/html/2605.01352v1) and [VUDA v2]
 - **Initial question:** Can the target workload execute native CUDA computation and OpenGL rendering simultaneously on one GPU, with correctness preserved?
 - **First milestone:** demonstrate GPU-side overlap in a minimal representative workload; compare against the same asynchronous workload without the proposed sharing mechanism and verify outputs. CPU-side asynchronous submission alone is not sufficient evidence of GPU overlap.
 - **Later milestones:** integrate with LIBERO/RLinf, evaluate end-to-end training throughput and correctness, then assess generalization to other workloads and graphics APIs. Investigate explicit resource partitioning separately from concurrency.
-- Performance targets, exact correctness checks, workload versions, supported GPU/driver combinations, and evidence thresholds remain open. Simultaneous execution does not by itself establish improved throughput or isolation.
+- [E01](EXPERIMENT.md) proposes correctness checks and evidence thresholds for the minimal test. Actual deployed versions, GPU/driver support and performance targets remain open. Simultaneous execution does not by itself establish improved throughput or isolation.
 
 ## Approaches and direction
 
-The agreed direction is **OpenGL-first**: investigate the actual rendering and process boundaries and supported mechanisms, then consider undocumented or VUDA-style techniques if necessary. A Vulkan-first reproduction is an alternative with closer alignment to the papers but less direct coverage of the initial OpenGL target. The user selected OSC as the initial environment until the RTX VM is available; whether OSC can support the required graphics path is unverified.
+The agreed direction is **OpenGL-first**: investigate the actual rendering and process boundaries and supported mechanisms, then consider undocumented or VUDA-style techniques if necessary. A Vulkan-first reproduction is an alternative with closer alignment to the papers but less direct coverage of the initial OpenGL target. The user selected OSC as the initial environment until the RTX VM is available. Ascend supports the standalone rendering path tested below; simulator integration remains unverified.
 
-## Proposed milestones — not started
+## Planned milestones
+
+Progress and approval gates are tracked in [STATUS.md](STATUS.md).
 
 1. Establish the available OSC environment and constraints, then map the LIBERO/RLinf workload and its rendering path. Evidence: configuration and versioned upstream sources. If the environment cannot support the required work, document the limitation rather than claiming a negative research result.
 2. Compare supported and lower-level mechanisms, including relevant VUDA approaches, against OpenGL, process boundaries, portability, safety, and administrative constraints. Evidence: primary sources and explicit feasibility gaps.
@@ -29,6 +31,15 @@ The agreed direction is **OpenGL-first**: investigate the actual rendering and p
 
 Unknowns include GPU graphics support, driver behavior and version sensitivity, virtualization, process boundaries, timing instrumentation, synchronization and memory correctness, and the consequences of unsupported mechanisms. OSC offers no root or driver changes according to the user; RTX VM guest access does not establish host-level control. Revisit the approach when evidence or environment constraints warrant it. No experiments, installations, driver changes, or remote sharing are authorized by this plan alone.
 
-## Source and product records
+## Feasibility decisions — 2026-12-29
 
-No substantive source review, implementation, experiments, or artifacts are recorded yet. Add evidence and analysis records as work begins; introduce a product source location only when its purpose is established.
+The user resumed the investigation after workspace setup and requested source review, OSC feasibility and an experiment proposal. Recommendations below are not authorization to run the study.
+
+- Use [RLinf v0.4 LIBERO π0 PPO](WORKLOAD.md) as a reference, not a presumed installation. Reduce to two processes before changing the simulator. Preserve observation age; seek independent trajectories or learner work rather than overlapping dependent steps.
+- Check [OSC policy](OSC.md) against [login evidence](ACCESS.md). Prefer one full Ascend GPU for the initial EGL smoke test; use Cardinal as an alternative or for its separate measurement candidate. Do not infer graphics from the GPU model.
+- Start with ordinary asynchronous submissions. [Supported interfaces](SUPPORT.md) do not establish a direct GL scheduling mechanism. [VUDA comparison](VUDA.md) explains why neither design is an OSC deployment plan and why a Vulkan-backed GL route would be a separate comparison.
+- [E01](EXPERIMENT.md) distinguishes a baseline observation from a controlled mechanism comparison. The latter requires a viable and approved candidate.
+- [A02](PREFLIGHT.md) completed the separately authorized Ascend device and output checks. Continue with device EGL rather than a visualization desktop. Check whether isolated work is observable before attempting overlap; a successful draw on a matching GPU does not establish concurrency.
+- [A03](PROFILING.md) recorded the CUDA kernel but no GPU workload ranges for two correct offscreen GL variants. Qualify GL timing and address counter and trace-scope blockers before running the overlap comparison. Missing measurement data cannot falsify co-execution.
+- [A04](TIMING.md) established GL-local elapsed timing. Longer offscreen batches produced Nsight ranges, but every range ended at readback. Separate the draw from readback before using these ranges for screening; GL-local timers alone cannot rule out time slicing.
+- [E01a/b](BASELINE.md) deferred validation until both workers finished and measured stock async against serial controls. Keep this baseline. Treat the slower completion and intersecting GPU ranges as observations, not proof of scheduling behavior. Prioritize a way to distinguish preemption before investing in application integration.
