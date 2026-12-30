@@ -68,3 +68,10 @@ The user authorized continuing the experiments with bounded routine GPU jobs. [E
 1. **Next decision — test reservation dose at width 256.** Preregister a separate fixed-work estimand and compare reservation doses within randomized pairs, with an independent check that the reservation actually changes residency. Keep this estimand separate from the earlier absolute-target outcome; do not reinterpret or pool the prior studies.
 2. **Retain the native EPFL gates.** Confirm permission and whether the GPU is passed through or virtualized, then check the CUDA-in-Graphics attribute and external compute queue together before building or making a native scheduling claim. Native OpenGL remains the target and is not established by Vulkan results.
 3. **No LIBERO/RLinf integration yet.** Do not infer partitioning or its necessity from these timing patterns; no external contact or unsupported driver work without approval.
+
+## Next direction after E10
+
+2026-12-30. This supersedes item 1 above; items 2 and 3 stand. [E10](DOSE-RESULTS.md) is Inconclusive: an order-effect gate failed in each job, and no dual-specific verdict is given. Descriptively, the 49152-byte request moved dual time from a penalty over serial to about parity, which is not useful compression. No more dose tuning.
+
+1. **E11 (planned, not yet preregistered or run): does the compute-only-route contrast transfer across clients?** One process, matched 2×2: native EGL OpenGL versus Vulkan graphics, crossed with native CUDA versus embedded compute-only Vulkan PTX. Vulkan graphics with embedded PTX is the positive arm. Light [E07](DOMAIN.md)-style chains; solo, serial and both dual submission orders; device UUID gates and output checks in every cell.
+2. **What E11 cannot show.** It stress-tests transfer across client APIs. It does not isolate a driver cause or prove spatial sharing. A single-process design is a different question from [E01](BASELINE.md)'s two separate processes, which remain the reference for RLinf's process split.

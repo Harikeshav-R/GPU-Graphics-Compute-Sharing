@@ -1,0 +1,402 @@
+{
+ "combined": "Inconclusive",
+ "dual_specific": null,
+ "probe": "Supported",
+ "combined_problems": [],
+ "jobs": {
+  "A": {
+   "label": "Inconclusive",
+   "global_problems": [],
+   "replay": {
+    "sides": 2592,
+    "words": 663552,
+    "chains": 1392
+   },
+   "bundle_files": 37,
+   "manifest_checked_against": "source.tar.gz",
+   "device": [
+    [
+     "NVIDIA A100-PCIE-40GB",
+     "2434253120"
+    ]
+   ],
+   "restarts": [
+    {
+     "statistic": 0.8618638768574842,
+     "ratios": {
+      "gfx": 1.000652808385768,
+      "ptx": 1.0005525555477233,
+      "gp": 0.9986981655256615,
+      "pg": 1.0032872599667322,
+      "dual_gp": 0.8275166933710154,
+      "dual_pg": 0.8618638768574842
+     },
+     "skew_passes": {
+      "dual_gp@0": 8,
+      "dual_gp@49152": 8,
+      "dual_pg@0": 8,
+      "dual_pg@49152": 8
+     },
+     "order_gap": {
+      "dual_gp": 0.02087054587177738,
+      "dual_pg": 0.048746281712705286
+     },
+     "gates": {
+      "skew": true,
+      "placebo": true,
+      "order": true
+     },
+     "dual_specific": true
+    },
+    {
+     "statistic": 0.8865009871215753,
+     "ratios": {
+      "gfx": 1.0011995195695962,
+      "ptx": 1.0001302505564307,
+      "gp": 1.0003305582534134,
+      "pg": 0.9994004214296855,
+      "dual_gp": 0.8865009871215753,
+      "dual_pg": 0.859028734611687
+     },
+     "skew_passes": {
+      "dual_gp@0": 8,
+      "dual_gp@49152": 8,
+      "dual_pg@0": 8,
+      "dual_pg@49152": 8
+     },
+     "order_gap": {
+      "dual_gp": 0.10531303964537844,
+      "dual_pg": 0.04436455555838182
+     },
+     "gates": {
+      "skew": true,
+      "placebo": true,
+      "order": false
+     },
+     "dual_specific": true
+    },
+    {
+     "statistic": 0.8608821200479694,
+     "ratios": {
+      "gfx": 1.0004822647892915,
+      "ptx": 1.0005420598169732,
+      "gp": 1.0209456906780237,
+      "pg": 1.0015804141483393,
+      "dual_gp": 0.8433227210913189,
+      "dual_pg": 0.8608821200479694
+     },
+     "skew_passes": {
+      "dual_gp@0": 7,
+      "dual_gp@49152": 8,
+      "dual_pg@0": 8,
+      "dual_pg@49152": 8
+     },
+     "order_gap": {
+      "dual_gp": 0.04476890545026768,
+      "dual_pg": 0.0448205587750789
+     },
+     "gates": {
+      "skew": true,
+      "placebo": true,
+      "order": true
+     },
+     "dual_specific": true
+    },
+    {
+     "statistic": 0.8831949474384967,
+     "ratios": {
+      "gfx": 1.0003479939444797,
+      "ptx": 1.0004122190584426,
+      "gp": 1.0009411992666255,
+      "pg": 1.0009348392155777,
+      "dual_gp": 0.8464110271830344,
+      "dual_pg": 0.8831949474384967
+     },
+     "skew_passes": {
+      "dual_gp@0": 7,
+      "dual_gp@49152": 8,
+      "dual_pg@0": 8,
+      "dual_pg@49152": 8
+     },
+     "order_gap": {
+      "dual_gp": 0.0024073033061767766,
+      "dual_pg": 0.006827705427354681
+     },
+     "gates": {
+      "skew": true,
+      "placebo": true,
+      "order": true
+     },
+     "dual_specific": true
+    }
+   ],
+   "probe": {
+    "valid": true,
+    "problems": [],
+    "launches": [
+     [
+      0,
+      8.0
+     ],
+     [
+      49152,
+      3.0
+     ],
+     [
+      24576,
+      6.0
+     ],
+     [
+      40960,
+      4.0
+     ],
+     [
+      49152,
+      3.0
+     ],
+     [
+      24576,
+      6.0
+     ],
+     [
+      40960,
+      4.0
+     ],
+     [
+      0,
+      8.0
+     ],
+     [
+      24576,
+      6.0
+     ],
+     [
+      40960,
+      4.0
+     ],
+     [
+      0,
+      8.0
+     ],
+     [
+      49152,
+      3.0
+     ],
+     [
+      40960,
+      4.0
+     ],
+     [
+      0,
+      8.0
+     ],
+     [
+      49152,
+      3.0
+     ],
+     [
+      24576,
+      6.0
+     ]
+    ]
+   }
+  },
+  "B": {
+   "label": "Inconclusive",
+   "global_problems": [],
+   "replay": {
+    "sides": 2592,
+    "words": 663552,
+    "chains": 1392
+   },
+   "bundle_files": 37,
+   "manifest_checked_against": "source.tar.gz",
+   "device": [
+    [
+     "NVIDIA A100-PCIE-40GB",
+     "2434253120"
+    ]
+   ],
+   "restarts": [
+    {
+     "statistic": 0.9197780258980837,
+     "ratios": {
+      "gfx": 0.9993597853022912,
+      "ptx": 1.0001181952782545,
+      "gp": 1.045664825244633,
+      "pg": 1.0022933892532442,
+      "dual_gp": 0.8432831421765762,
+      "dual_pg": 0.9197780258980837
+     },
+     "skew_passes": {
+      "dual_gp@0": 8,
+      "dual_gp@49152": 8,
+      "dual_pg@0": 8,
+      "dual_pg@49152": 8
+     },
+     "order_gap": {
+      "dual_gp": 0.04417037182676301,
+      "dual_pg": 0.07078570378475263
+     },
+     "gates": {
+      "skew": true,
+      "placebo": true,
+      "order": true
+     },
+     "dual_specific": true
+    },
+    {
+     "statistic": 0.875815099950169,
+     "ratios": {
+      "gfx": 1.0038976201064842,
+      "ptx": 0.997020083729401,
+      "gp": 0.9993103346413716,
+      "pg": 1.0075406005942387,
+      "dual_gp": 0.8365898105437767,
+      "dual_pg": 0.875815099950169
+     },
+     "skew_passes": {
+      "dual_gp@0": 8,
+      "dual_gp@49152": 8,
+      "dual_pg@0": 8,
+      "dual_pg@49152": 7
+     },
+     "order_gap": {
+      "dual_gp": 0.07907942776465927,
+      "dual_pg": 0.0520177731200047
+     },
+     "gates": {
+      "skew": true,
+      "placebo": true,
+      "order": true
+     },
+     "dual_specific": true
+    },
+    {
+     "statistic": 0.8510363776817244,
+     "ratios": {
+      "gfx": 1.005643841173747,
+      "ptx": 0.9979862403182587,
+      "gp": 0.985648757032345,
+      "pg": 0.9590749307321211,
+      "dual_gp": 0.8510363776817244,
+      "dual_pg": 0.8322754545365338
+     },
+     "skew_passes": {
+      "dual_gp@0": 8,
+      "dual_gp@49152": 8,
+      "dual_pg@0": 8,
+      "dual_pg@49152": 8
+     },
+     "order_gap": {
+      "dual_gp": 0.020707836000382278,
+      "dual_pg": 0.011682086758632896
+     },
+     "gates": {
+      "skew": true,
+      "placebo": true,
+      "order": true
+     },
+     "dual_specific": true
+    },
+    {
+     "statistic": 0.9175266736430651,
+     "ratios": {
+      "gfx": 0.9949187196005796,
+      "ptx": 0.9973773277842118,
+      "gp": 1.004546006778864,
+      "pg": 0.9617500107501421,
+      "dual_gp": 0.9175266736430651,
+      "dual_pg": 0.8834544928048976
+     },
+     "skew_passes": {
+      "dual_gp@0": 8,
+      "dual_gp@49152": 8,
+      "dual_pg@0": 8,
+      "dual_pg@49152": 8
+     },
+     "order_gap": {
+      "dual_gp": 0.073947767048207,
+      "dual_pg": 0.1562673099118041
+     },
+     "gates": {
+      "skew": true,
+      "placebo": true,
+      "order": false
+     },
+     "dual_specific": false
+    }
+   ],
+   "probe": {
+    "valid": true,
+    "problems": [],
+    "launches": [
+     [
+      0,
+      8.0
+     ],
+     [
+      49152,
+      3.0
+     ],
+     [
+      24576,
+      6.0
+     ],
+     [
+      40960,
+      4.0
+     ],
+     [
+      49152,
+      3.0
+     ],
+     [
+      24576,
+      6.0
+     ],
+     [
+      40960,
+      4.0
+     ],
+     [
+      0,
+      8.0
+     ],
+     [
+      24576,
+      6.0
+     ],
+     [
+      40960,
+      4.0
+     ],
+     [
+      0,
+      8.0
+     ],
+     [
+      49152,
+      3.0
+     ],
+     [
+      40960,
+      4.0
+     ],
+     [
+      0,
+      8.0
+     ],
+     [
+      49152,
+      3.0
+     ],
+     [
+      24576,
+      6.0
+     ]
+    ]
+   }
+  }
+ }
+}

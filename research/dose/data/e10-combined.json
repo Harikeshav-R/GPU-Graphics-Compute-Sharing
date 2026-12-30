@@ -1,0 +1,24 @@
+{
+ "study": "e10",
+ "verdict": "Inconclusive",
+ "dual_specific": null,
+ "probe": "supported",
+ "reasons": [],
+ "probe_reasons": [],
+ "jobs": [
+  {
+   "job": "A",
+   "verdict": "Inconclusive",
+   "dual_specific": null,
+   "probe": "supported",
+   "reasons": []
+  },
+  {
+   "job": "B",
+   "verdict": "Inconclusive",
+   "dual_specific": null,
+   "probe": "supported",
+   "reasons": []
+  }
+ ]
+}

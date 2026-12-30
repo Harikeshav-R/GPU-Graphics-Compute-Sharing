@@ -1,0 +1,12 @@
+2026-12-30T04:27:21Z
+8c9ec7d05dbfdf5e859f799a1e151699550197d3
+?? research/DOSE.md
+?? research/dose/
+analyzer verified before job A (frozen local research/dose/analyze.py):
+3188b615155bb9de89a74d4662ea89cbaa88068cae3154d1a32bf7aa2da8b84f  research/dose/analyze.py
+one shared build; private copies A and B each verified: manifest.sha256, build.sha256, no prior out/ or job.log
+preflight: partition debug-nextgen UP; no own jobs queued or running; no reservation; next listed downtime 2027-01-07
+91ba49ceb43e46a57e4aecf3a460ced25923749633368532924120f113d8a97a  DOSE.submitted.md
+033daac0886d8b0839dec1cf9e546453c73ffcb71cb233ca970b575b8a653712  source.tar.gz
+d7104d450d6168100c7b52d78e5cc8ccb66433b0e37473f40e5a05759372aa28  manifest.sha256
+fa5193cbab06d634ab43103ac7570809b27a0672601f3e49603a1a882b90b84e  build.sha256

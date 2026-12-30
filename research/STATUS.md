@@ -1,13 +1,16 @@
 # Current state
 
-Last meaningful update: 2026-12-30 · E09/E09b/E09c balanced-pressure studies. Repository records are canonical.
+Last meaningful update: 2026-12-30 · E10 fixed-work reservation study; next is E11 design. Repository records are canonical.
 
 ## Objective and status
 
 Investigate true simultaneous execution of native CUDA and OpenGL rendering on one NVIDIA GPU for LIBERO/RLinf robot learning, then generalize to other workloads and APIs including Vulkan. See the [research statement and plan](PLAN.md).
 
+**E10 (two jobs, fixed work, 49152-byte request) is Inconclusive: a preregistered order-effect gate failed in each job, and job B also had two restarts above the 0.90 threshold. Descriptively, slower dual / faster serial ready time went from 1.08–1.17 to 0.97–1.01: relief of a dual penalty toward parity, not demonstrated useful compression.**
+
 **E09 produced candidate compression in 10/18 cells, criterion not met in 5, mixed in 1, and inconclusive in 2. Readback-path comparisons found no material improvement: 9/12 were not material and 3/12 inconclusive. E09b and E09c both left the width-256 reservation decision inconclusive. Their descriptive ready-time ratios were 0.832–0.864 and 0.817–0.845, respectively. Native CUDA with OpenGL remains unresolved.**
 
+- [E10](DOSE-RESULTS.md): Inconclusive; no dual-specific verdict. Solo and serial arms changed little. A separate solo probe supported median interval depth 8/6/4/3 per SM at 0/24576/40960/49152 bytes; this is not measured occupancy and supports no residency claim. Clocks were unlocked and order effects present.
 - [E09](PRESSURE.md): candidate compression in 10/18 non-reference cells; criterion not met in 5, mixed in 1, and inconclusive in 2. These are elapsed-time results on a Vulkan/PTX proxy, not proof of simultaneous issue or native CUDA/OpenGL sharing.
 - E09 readback-path comparisons: 9/12 were not material and 3/12 inconclusive; none was a material improvement.
 - [E09b](PRESSURE.md) and E09c: both width-256 reservation decisions were inconclusive. Ready-time ratios 0.832–0.864 and 0.817–0.845 are descriptive only. No occupancy/residency effect was measured; neither study establishes partitioning or its necessity.
@@ -25,12 +28,12 @@ Earlier native-GL evidence is unchanged. [E02](PROGRESS.md) found 1, 3 and 9 lon
 | --- | --- |
 | 1. Workload and environment — partial | [RLinf v0.4 reference](WORKLOAD.md): synchronous π0 PPO places rendering in spawned simulator processes and policy CUDA in separate workers. The usual action/observation loop is dependent. Installed versions and runtime placement are not known. [OSC policy](OSC.md), [A01 login checks](ACCESS.md) and [A02](PREFLIGHT.md): Ascend direct EGL verified; Cardinal login only. |
 | 2. Mechanism assessment — native path open | [Supported paths](SUPPORT.md): interop provides sharing and ordering, no documented native GL context join found. [VUDA and Zink](VUDA.md): both papers tested Vulkan; neither design is approved for deployment on OSC. Zink + CIG gated out here. [Queue routes](DOMAIN.md): only the compute-only family compressed. |
-| 3. Minimal study — baselines and Vulkan comparator measured | [E01 criteria](EXPERIMENT.md), [GL timing](TIMING.md), [baseline](BASELINE.md), [detector review](DISCRIMINATOR.md), [E02](PROGRESS.md), [E03](QUEUE.md), [E04](LAUNCH.md), [E05](BURSTS.md), [E06–E08 and E06b](DOMAIN.md), [E09/E09b/E09c](PRESSURE.md). E09 onward use Vulkan graphics/PTX proxies, not OpenGL/native CUDA. No mechanism for native CUDA or GL is established. |
+| 3. Minimal study — baselines and Vulkan comparator measured | [E01 criteria](EXPERIMENT.md), [GL timing](TIMING.md), [baseline](BASELINE.md), [detector review](DISCRIMINATOR.md), [E02](PROGRESS.md), [E03](QUEUE.md), [E04](LAUNCH.md), [E05](BURSTS.md), [E06–E08 and E06b](DOMAIN.md), [E09/E09b/E09c](PRESSURE.md), [E10](DOSE-RESULTS.md) ([protocol](DOSE.md)). E09 onward use Vulkan graphics/PTX proxies, not OpenGL/native CUDA. No mechanism for native CUDA or GL is established. |
 | 4–5. Integration, throughput, broader APIs and allocation — not started | No inference about learning quality, performance gain or resource isolation from scheduling alone. |
 
 ## Next actions and ownership
 
-1. **Next decision:** test fixed-work reservation dose at width 256 using within-pair randomized comparisons and an independent residency manipulation check. Preregister this as a separate fixed-work estimand; keep it distinct from the prior absolute-target estimand and do not pool results. No occupancy or residency change can be claimed without the independent check.
+1. **E11, planned:** preregister the single-process matched 2×2 of native EGL OpenGL / Vulkan graphics against native CUDA / embedded compute-only Vulkan PTX described in [the plan](PLAN.md#next-direction-after-e10). No implementation or job yet. No further dose tuning.
 2. **EPFL native-path gates remain open:** confirm permission and whether the GPU is passed through or virtualized; then check both the CUDA Vulkan CIG attribute and `VK_NV_external_compute_queue` before building or claiming a supported native scheduling path. A Vulkan proxy result does not establish native CUDA/OpenGL overlap. No job remains running.
 3. Preserve the existing no-integration gate: confirm the intended RLinf configuration, package and asset revisions, and trace independent work without changing observation age only after a viable mechanism and native correctness evidence exist. No unsupported driver work or external contact without approval.
 
@@ -50,4 +53,5 @@ Earlier native-GL evidence is unchanged. [E02](PROGRESS.md) found 1, 3 and 9 lon
 - E03–E05: `PVTSU_lAHOA8xKD84BxjvPzgAGTWs` (`AT_RISK`, 2026-12-30 00:12:03 UTC). GitHub MCP confirmed private Project, public repository, zero items and the seven mapped updates, E02 latest. Their IDs, statuses and creation times matched this list and showed no conflict; earlier bodies were not compared byte for byte. Appended the E03–E05 status version; exact body verified by ID. No pending status sync.
 - E06–E08 and E06b: `PVTSU_lAHOA8xKD84BxjvPzgAGTYs` (`AT_RISK`, 2026-12-30 00:46:26 UTC). GitHub MCP confirmed private Project, public repository, zero items and eight updates, E03–E05 latest, with body lengths matching earlier reads; no conflict. Appended the new status version; exact body verified by ID, and the eight prior entries unchanged from the pre-write fetch. No pending status sync.
 - E09: `PVTSU_lAHOA8xKD84BxjvPzgAGTfE` (`AT_RISK`, 2026-12-30 02:02:57 UTC). Sync worker confirmed the private Project update by ID and exact body; all nine prior updates were unchanged. Only the approved high-level objective, milestones and status were mirrored. No pending status sync.
+- E10: `PVTSU_lAHOA8xKD84BxjvPzgAGTsE` (`AT_RISK`, 2026-12-30 04:34:55 UTC). GitHub MCP confirmed private Project, public repository, zero items and ten mapped updates, E09 latest, with no divergence on pre-write check. Appended high-level objective, E10 status and planned E11 only. Exact body verified by ID; the ten prior entries unchanged from the pre-write fetch. No pending status sync.
 - Individual milestone items remain pending: MCP `add_project_item` accepts existing issues or PRs, not drafts. Do not create public issues or mirror other material without approval.
