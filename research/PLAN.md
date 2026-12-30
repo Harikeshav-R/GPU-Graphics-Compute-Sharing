@@ -156,3 +156,9 @@ Gate 1's statement that the device EGL platform needs a DRM device for hardware 
 The [A05 scheduler review](ACCESS.md) found 296 configured A100 nodes with 2–4 GPUs each and no singleton in Slurm metadata. A test-only request was not submitted as a job, and no GPU ran. An exclusive allocation does not reduce the GPU count. E20 stays at decision C, with no driver work on these hosts.
 
 **Next input:** an attestation for an existing Linux host with exactly one NVIDIA A100, bare metal preferred or full passthrough (conditional), with no identifiers in records and no provisioning or spending. The unchanged [E16](PRIVATE-ZINK.md) gate requires the A100 name, so an RTX GPU is not eligible. Alternative: propose a separate native CIG survey on another SKU; it would not qualify the renderer. For E20, owner authorization, isolation and a frozen loader closure still come before any driver load, and a later renderer recheck needs its own approval.
+
+## E21: all-assigned multi-GPU successor, design only
+
+2026-12-30. [E21](E21.md) is a separate design, not a change to E16 or an implementation of E20. E16, E20 and E13b stay frozen; E20 stays at decision C. It considers only a host with exactly two A100s, both assigned to the live job, step and task, and requires that set to match an independently trusted complete inventory before any library constructor runs. Count equality, visibility, an exclusive flag or cgroups do not show this. Subset allocations are rejected with no exceptions; an isolated singleton belongs only to E20. No host is qualified, and nothing is implemented or run.
+
+**Next evidence, before passive validation is considered:** a pre-existing trusted full inventory with its mapping to the allocation, and loader guarantees. Do not book a full node merely to confirm counts. Standing unprivileged OSC approval (no root) is unchanged; it does not satisfy these gates, and OSC staff outreach remains unauthorized.
