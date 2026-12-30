@@ -1,0 +1,40 @@
+E19 superseded run and anomalies. CPU only, synthetic boundaries.
+final/ holds the accepted run; superseded/run1 is not it.
+
+superseded/run1: passed, then superseded
+- All six stages exited 0, final checks passed, 38/38, 39/39, 24/24 and 23/23
+  mutations. Superseded when a review (Oracle19) asked for a graphics/sparse
+  queue alias case, exact scenario input pins and pointer-derived tokens.
+- Its actual.sha256 is identical to final's: the production libraries did not
+  change between the two runs; test and replay sources did (sources.sha256).
+
+Before final
+- No run failed. The name of the added 25th case was changed back and forth
+  between its authors while no run was active; final uses alias-sparse-gfx in
+  e19_test.c, verify.py and mutate.py. No run used an intermediate state.
+
+Final run (final/)
+- First attempt with these sources: six stages, final checks, 38/38, 39/39,
+  25/25, both replays and 34/34 mutations passed.
+- libEGL_mesa and libglapi are byte-identical to E16's; libgallium differs.
+- The e19 synthetic build prints one compiler warning for the test fake
+  (e19/stage.excerpt.txt: e17_vk.c is the staged e19_vk.c, unused obj_decoy).
+  It was not fixed, to keep the run sources as hashed. The actual build printed
+  no "warning:" line.
+- Synthetic stages print a Meson WARNING about va_driver_init and
+  vdp_imp_device_create_x11 while reconfiguring.
+- cases.stderr holds Mesa and libEGL messages that negative cases provoke.
+- The e18 stage is not E18's harness byte for byte: E19 requires an instance
+  vkDestroyDevice before an opted-in creation, so e19_e18_vk.c and the seam tail
+  (seam.diff) stand in front of the unchanged E18 fake and test program.
+
+Not exported
+- Full actual, baseline, e18 and e19 stage logs (excerpts here), ninja logs and
+  delta.patch. raw.sha256 lists the hash of every raw evidence file of each run.
+
+Claim limits
+- linux/arm64, fake DRM and Vulkan. Device creation, queue retrieval and CUDA
+  command resolution are synthetic API ownership only: no driver, GPU, PTX,
+  command execution, rendering, Ascend, concurrency or overlap result.
+- The actual libraries receive load controls only; synthetic cases run relinked
+  copies.

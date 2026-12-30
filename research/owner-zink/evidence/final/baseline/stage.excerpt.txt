@@ -1,0 +1,10 @@
+preflight: ok nproc=10 cpu.max=200000 100000
+../mesa-24.2.8/src/gallium/targets/dri/meson.build:28: WARNING: The variable(s) 'va_driver_init', 'vdp_imp_device_create_x11' in the input file 'src/gallium/targets/dri/dri.sym.in' are not present in the given configuration data.
+audit egl/main/egldevice.c seam=e17_drmFreeDevice,e17_drmGetDevice2,e17_drmGetDevices2 leaked=
+audit egl/drivers/dri2/platform_device.c seam=e17_trap leaked=
+audit loader/loader.c seam=e17_drmFreeDevice,e17_drmFreeVersion,e17_drmGetDevice2,e17_drmGetVersion,e17_fstat,e17_open,e17_os_read_file,e17_trap leaked=
+audit gallium/drivers/zink/zink_screen.c seam=e17_dl_close,e17_dl_get_proc,e17_dl_open,e17_drmFreeDevice,e17_drmGetDevice2,e17_fstat,e17_stat leaked=
+needed libEGL_mesa.so.0 libe17synth.so libgallium-24.2.8.so libglapi.so.0 libexpat.so.1 libdrm.so.2 libm.so.6 libc.so.6 
+needed libgallium-24.2.8.so libe17synth.so libglapi.so.0 libdrm.so.2 libexpat.so.1 libz.so.1 libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6 
+needed libglapi.so.0 libe17synth.so libc.so.6 
+needed libe17synth.so libc.so.6 

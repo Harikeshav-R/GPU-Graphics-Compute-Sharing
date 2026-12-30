@@ -1,0 +1,9 @@
+preflight: ok nproc=10 cpu.max=200000 100000
+patching file src/gallium/drivers/zink/e18_queue.h
+patching file src/gallium/drivers/zink/e19_cuda.h
+updated src/gallium/drivers/zink/e18_queue.h
+updated src/gallium/drivers/zink/e19_cuda.h
+updated src/gallium/drivers/zink/zink_screen.c
+updated src/gallium/drivers/zink/zink_types.h
+    ../mesa-24.2.8/src/gallium/drivers/zink/e19_cuda.h
+    ../mesa-24.2.8/src/gallium/drivers/zink/e18_queue.h

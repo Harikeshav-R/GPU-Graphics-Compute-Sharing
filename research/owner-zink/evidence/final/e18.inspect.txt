@@ -1,0 +1,6 @@
+network=none privileged=false devices=[] capadd=null capdrop=["ALL"] readonly_rootfs=true security=["no-new-privileges"] nanocpus=2000000000 memory=4294967296 pids=512
+mount /e16 rw=false
+mount /evidence rw=true
+mount /out rw=true
+mount /work rw=false
+

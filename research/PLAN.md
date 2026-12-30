@@ -140,3 +140,9 @@ Gate 1's statement that the device EGL platform needs a DRM device for hardware 
 2026-12-30. This takes up E17's offline next step, approved by the user; the limits above stand. [E18](QUEUE-ZINK.md) passed: an opt-in request for a compute-only queue, the CUDA-launch extension and its feature reaches the fake `vkCreateDevice` boundary on Zink's device with E16's gate unchanged, and unsupported requests make no creation call. Fake creation always fails.
 
 **Next, proposed; needs separate approval:** a separate offline positive-device ownership test. A fake successful creation carries one logical device through queue retrieval and device-specific resolution of the CUDA commands, checking that each comes from that same device. No real PTX, driver or GPU, and no live authorization.
+
+## E19: offline device ownership
+
+2026-12-30. This takes up E18's proposed step, approved by the user for offline work only. [E19](OWNER-ZINK.md) passed its synthetic checks: one fake device carried queue retrieval and resolution of five CUDA-launch commands, incomplete results were refused, and the device was destroyed before the instance. No command was called and no EGL initialization succeeded. This supersedes the E18 next step.
+
+**Next, recommendation only:** stop adding synthetic driver-success coverage for now. Prioritize readiness for a controlled GPU that is the only one visible, and a separate CPU-run, instance-level preflight proposal (no `VkDevice`, CUDA context or submission) checking both CIG prerequisites, the CUDA Vulkan CIG attribute and `VK_NV_external_compute_queue`, and the strict device gates before hardware. It needs approval; no permission is granted, with no OSC contact and no GPU use.

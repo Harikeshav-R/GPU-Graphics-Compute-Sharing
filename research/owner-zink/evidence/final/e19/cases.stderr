@@ -1,0 +1,45 @@
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E16 refused screen creation
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing CUDA device command
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing CUDA device command
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing CUDA device command
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing CUDA device command
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing CUDA device command
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing or aliased device queue
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing or aliased device queue
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing or aliased device queue
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing or aliased device queue
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing or aliased device queue
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 missing or aliased device queue
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 device has no vkGetDeviceQueue
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 refused device creation: no vkDestroyDevice
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E19 device has no vkDestroyDevice
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E16 device creation refused or failed (VK_ERROR_INITIALIZATION_FAILED)
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E16 device creation refused or failed (VK_ERROR_OUT_OF_DEVICE_MEMORY)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E18 refused device creation
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: E16 device creation refused or failed (VK_ERROR_INITIALIZATION_FAILED)
+libEGL warning: egl: failed to create dri2 screen

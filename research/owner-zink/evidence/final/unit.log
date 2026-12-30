@@ -1,0 +1,9 @@
+preflight: ok nproc=10 cpu.max=200000 100000
+test_queue san
+e18 queue tests: 974 checks, 0 failures
+test_queue opt
+e18 queue tests: 974 checks, 0 failures
+test_cuda san
+155 checks, 0 failures
+test_cuda opt
+155 checks, 0 failures

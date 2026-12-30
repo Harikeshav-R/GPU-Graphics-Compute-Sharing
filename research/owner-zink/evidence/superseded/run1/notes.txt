@@ -1,0 +1,9 @@
+E19 run 1: SUPERSEDED, not evidence for the final sources.
+
+All six stages exited 0, E16 output, build, sources and repository status were
+unchanged, E18 replayed 39 cases, E19 replayed 24, and 23/23 mutations were
+rejected. No failure occurred and nothing was changed during the run.
+
+Superseded because a later review (Oracle19) asked for a graphics/sparse queue
+alias case, exact scenario input pins and pointer-derived tokens, so the closed
+E19 set became 25 cases. sources.sha256 identifies the sources that ran.

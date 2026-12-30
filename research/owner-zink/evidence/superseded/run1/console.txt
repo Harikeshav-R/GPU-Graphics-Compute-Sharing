@@ -1,0 +1,11 @@
+actual exit=0
+load exit=0
+baseline exit=0
+e18 exit=0
+e19 exit=0
+unit exit=0
+e16-unchanged build-unchanged sources-unchanged repo-unchanged
+verify.py: 39 cases replayed: 3 off, 9 accepted, 27 refused
+replayed 24 cases
+rejected 23/23
+run.sh: all stages passed

@@ -1,0 +1,4 @@
+b0ecba992fbb32436c60e2a5fca65dfe8e3df61d863f8aca4aff731d81b37bbf  lib/libEGL_mesa.so.0.0.0
+ac2634c628b55e2455cb5b16ffc7b1075e2ebed5d91a5461b9f165715462062c  lib/libgallium-24.2.8.so
+4b732020ecd0cb43d89cf832c505133a79d5749fb3f7e23a404a8d62e3ec58f8  lib/libglapi.so.0.0.0
+fc4a5f67d4b79fe67823a760e3ba6d330dc3e423a026f75a93ccbce7e8adeb28  share/glvnd/egl_vendor.d/50_mesa.json

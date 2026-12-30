@@ -1,0 +1,16 @@
+Only in synth-baseline/mesa-24.2.8/src/egl/drivers/dri2: e17_seam.h
+Only in synth-baseline/mesa-24.2.8/src/egl/drivers/dri2: e17_synth.h
+Files actual/mesa-24.2.8/src/egl/drivers/dri2/platform_device.c and synth-baseline/mesa-24.2.8/src/egl/drivers/dri2/platform_device.c differ
+Only in synth-baseline/mesa-24.2.8/src/egl/drivers/dri2: platform_device_prod.c
+Only in synth-baseline/mesa-24.2.8/src/egl/main: e17_seam.h
+Only in synth-baseline/mesa-24.2.8/src/egl/main: e17_synth.h
+Files actual/mesa-24.2.8/src/egl/main/egldevice.c and synth-baseline/mesa-24.2.8/src/egl/main/egldevice.c differ
+Only in synth-baseline/mesa-24.2.8/src/egl/main: egldevice_prod.c
+Only in synth-baseline/mesa-24.2.8/src/gallium/drivers/zink: e17_seam.h
+Only in synth-baseline/mesa-24.2.8/src/gallium/drivers/zink: e17_synth.h
+Files actual/mesa-24.2.8/src/gallium/drivers/zink/zink_screen.c and synth-baseline/mesa-24.2.8/src/gallium/drivers/zink/zink_screen.c differ
+Only in synth-baseline/mesa-24.2.8/src/gallium/drivers/zink: zink_screen_prod.c
+Only in synth-baseline/mesa-24.2.8/src/loader: e17_seam.h
+Only in synth-baseline/mesa-24.2.8/src/loader: e17_synth.h
+Files actual/mesa-24.2.8/src/loader/loader.c and synth-baseline/mesa-24.2.8/src/loader/loader.c differ
+Only in synth-baseline/mesa-24.2.8/src/loader: loader_prod.c

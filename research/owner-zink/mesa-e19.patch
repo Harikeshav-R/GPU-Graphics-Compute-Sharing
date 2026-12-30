@@ -1,0 +1,115 @@
+--- a/src/gallium/drivers/zink/zink_screen.c
++++ b/src/gallium/drivers/zink/zink_screen.c
+@@ -1746,6 +1746,29 @@ init_queue(struct zink_screen *screen)
+                                     screen->ptx_family, screen->ptx_index);
+ }
+ 
++/* E19: what was retrieved for the request is usable and its CUDA commands
++ * resolve on this device.
++ */
++static bool
++e19_init(struct zink_screen *screen)
++{
++   /* queue_sparse aliases queue only when both are one family */
++   if (!screen->queue || !screen->queue_sparse || !screen->queue_ptx ||
++       (screen->sparse_queue != screen->gfx_queue &&
++        screen->queue_sparse == screen->queue) ||
++       screen->queue_ptx == screen->queue ||
++       screen->queue_ptx == screen->queue_sparse) {
++      mesa_loge("ZINK: E19 missing or aliased device queue");
++      return false;
++   }
++
++   if (!e19_resolve(screen->vk_GetDeviceProcAddr, screen->dev, &screen->cuda)) {
++      mesa_loge("ZINK: E19 missing CUDA device command");
++      return false;
++   }
++   return true;
++}
++
+ static void
+ zink_flush_frontbuffer(struct pipe_screen *pscreen,
+                        struct pipe_context *pctx,
+@@ -2646,9 +2669,13 @@ hack_it_up:
+    return 1;
+ }
+ 
+-/* E16: the only route to vkCreateDevice. gate_fd is borrowed from the caller. */
++/* E16: the only route to vkCreateDevice. gate_fd is borrowed from the caller.
++ * E19: with the queue request, destroy_core receives a way to destroy the
++ * device that does not depend on its dispatch table.
++ */
+ static VkDevice
+-zink_create_logical_device(struct zink_screen *screen, int gate_fd)
++zink_create_logical_device(struct zink_screen *screen, int gate_fd,
++                           PFN_vkDestroyDevice *destroy_core)
+ {
+    VkDevice dev = VK_NULL_HANDLE;
+ 
+@@ -2706,6 +2733,12 @@ zink_create_logical_device(struct zink_screen *screen,
+          return VK_NULL_HANDLE;
+       }
+       info = &plan.info;
++      *destroy_core = (PFN_vkDestroyDevice)
++         screen->vk_GetInstanceProcAddr(screen->instance, "vkDestroyDevice");
++      if (!*destroy_core) {
++         mesa_loge("ZINK: E19 refused device creation: no vkDestroyDevice");
++         return VK_NULL_HANDLE;
++      }
+       /* read by init_queue(), which runs only if creation succeeds */
+       screen->have_ptx_queue = true;
+       screen->ptx_family = plan.family;
+@@ -3387,7 +3420,8 @@ zink_internal_create_screen(const struct pipe_screen_c
+ 
+    init_driver_workarounds(screen);
+ 
+-   screen->dev = zink_create_logical_device(screen, gate_fd);
++   PFN_vkDestroyDevice destroy_core = NULL;
++   screen->dev = zink_create_logical_device(screen, gate_fd, &destroy_core);
+    if (!screen->dev)
+       goto fail;
+ 
+@@ -3395,7 +3429,24 @@ zink_internal_create_screen(const struct pipe_screen_c
+                                              screen->vk_GetDeviceProcAddr,
+                                              screen->dev);
+ 
++   /* E19: check what teardown and retrieval are about to call */
++   if (screen->have_ptx_queue) {
++      if (!VKSCR(DestroyDevice)) {
++         mesa_loge("ZINK: E19 device has no vkDestroyDevice");
++         destroy_core(screen->dev, NULL);
++         screen->dev = VK_NULL_HANDLE;
++         goto fail;
++      }
++      if (!VKSCR(GetDeviceQueue)) {
++         mesa_loge("ZINK: E19 device has no vkGetDeviceQueue");
++         goto fail;
++      }
++   }
++
+    init_queue(screen);
++
++   if (screen->have_ptx_queue && !e19_init(screen))
++      goto fail;
+ 
+    zink_verify_device_extensions(screen);
+ 
+--- a/src/gallium/drivers/zink/zink_types.h
++++ b/src/gallium/drivers/zink/zink_types.h
+@@ -28,6 +28,7 @@
+ #define ZINK_TYPES_H
+ 
+ #include <vulkan/vulkan_core.h>
++#include "e19_cuda.h"
+ 
+ #include "compiler/nir/nir.h"
+ 
+@@ -1493,6 +1494,8 @@ struct zink_screen {
+    uint32_t ptx_family;
+    uint32_t ptx_index;
+    VkQueue queue_ptx;
++   /* E19: CUDA-launch commands resolved on dev; resolved, not used */
++   struct e19_cuda cuda;
+    simple_mtx_t queue_lock;
+    VkDebugUtilsMessengerEXT debugUtilsCallbackHandle;
+ 
