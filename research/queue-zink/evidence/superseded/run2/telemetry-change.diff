@@ -1,0 +1,234 @@
+--- run2/e18_test.c
++++ fresh/e18_test.c
+@@ -191,10 +191,73 @@
+ 
+    ok &= check("cuda_structs", e18_n.cuda_structs, on);
+    ok &= check("cuda_position", (unsigned)e18_n.cuda_position, on ? 0u : ~0u);
+-   ok &= check("cuda_true", e18_n.cuda_true, on);
++   ok &= check("cuda_value", e18_n.cuda_value, on);
+    ok &= check("zink_chain_ok", e18_n.zink_chain_ok, true);
+    ok &= check("features_exact", e18_n.features_exact, true);
+    return ok;
++}
++
++/* Fake input, not an observation: [VkQueueFlags, queueCount] per family the
++ * fake device offered. n_families 0 is E17's graphics|compute|transfer one. */
++static void print_offered_families(void)
++{
++   printf(",\"fake_input_offered_families\":[");
++   if (!e18_scn.n_families)
++      printf("[%u,1]", G | C | T);
++   for (unsigned i = 0; i < e18_scn.n_families; i++)
++      printf("%s[%u,%u]", i ? "," : "", e18_scn.families[i].flags,
++             e18_scn.families[i].count);
++   printf("]");
++}
++
++static void print_optional(const char *key, bool present, uint32_t value)
++{
++   if (present)
++      printf(",\"%s\":%u", key, value);
++   else
++      printf(",\"%s\":null", key);
++}
++
++/* What vkCreateDevice was actually given, for reduction independent of the
++ * assertions above. No handles and no expected values. */
++static void print_create(void)
++{
++   if (!e17_n.create_device) {
++      printf("null");
++      return;
++   }
++   printf("{\"device_match\":%s,\"queue_infos\":%u,\"queues\":[",
++          e18_n.device_match ? "true" : "false", e18_n.queue_infos);
++   for (unsigned i = 0; i < e18_n.queue_infos && i < E18_MAX_QUEUE_INFOS; i++) {
++      printf("%s{\"family\":%u,\"flags\":%u,\"queue_count\":%u,"
++             "\"priorities_read\":%u,\"priorities\":[",
++             i ? "," : "", e18_n.queue_family[i], e18_n.queue_flags[i],
++             e18_n.queue_count[i], e18_n.priorities_read[i]);
++      for (unsigned j = 0; j < e18_n.priorities_read[i]; j++) {
++         const float p = e18_n.priorities[i][j];
++         /* JSON has no NaN or infinity */
++         if (p - p == 0.0f)
++            printf("%s%.9g", j ? "," : "", p);
++         else
++            printf("%snull", j ? "," : "");
++      }
++      printf("]}");
++   }
++   printf("],\"ext_count\":%u,\"cuda_ext_occurrences\":%u,\"extensions\":[",
++          e18_n.n_names, e18_n.cuda_names);
++   for (unsigned i = 0; i < e18_n.n_names && i < E18_MAX_NAMES; i++)
++      printf("%s\"%s\"", i ? "," : "", e18_n.names[i]);
++   printf("],\"chain_complete\":%s,\"chain_stypes\":[",
++          e18_n.chain_complete ? "true" : "false");
++   for (unsigned i = 0; i < e18_n.chain_length; i++)
++      printf("%s%u", i ? "," : "", e18_n.chain[i]);
++   printf("],\"cuda_structs\":%u", e18_n.cuda_structs);
++   print_optional("cuda_position", e18_n.cuda_structs, (uint32_t)e18_n.cuda_position);
++   print_optional("cuda_value", e18_n.cuda_structs, e18_n.cuda_value);
++   printf(",\"vulkan12_structs\":%u", e18_n.vulkan12_structs);
++   print_optional("bda_value", e18_n.vulkan12_structs, e18_n.bda_value);
++   printf(",\"enabled_features_null\":%s}",
++          e18_n.enabled_features_null ? "true" : "false");
+ }
+ 
+ int main(int argc, char **argv)
+@@ -231,10 +294,14 @@
+ 
+       printf("{\"case\":\"%s\",\"pass\":%s,\"create_device\":%u,"
+              "\"ext_queries\":%u,\"feature_queries\":%u,\"queue_infos\":%u,"
+-             "\"cuda_structs\":%u,\"bad_args\":%u}\n",
++             "\"cuda_structs\":%u,\"bad_args\":%u",
+              c->name, ok ? "true" : "false", e17_n.create_device,
+              e18_n.ext_queries, e18_n.feature_queries, e18_n.queue_infos,
+              e18_n.cuda_structs, e17_n.bad_args);
++      print_offered_families();
++      printf(",\"create\":");
++      print_create();
++      puts("}");
+       return ok ? 0 : 1;
+    }
+    return 2;
+--- run2/e18_vk.c
++++ fresh/e18_vk.c
+@@ -133,17 +133,26 @@
+    bool chain_ok = true, exact = true;
+    e18_n.cuda_structs = 0;
+    e18_n.cuda_position = -1;
+-   e18_n.cuda_true = false;
+-   for (const VkBaseInStructure *s = info->pNext; s && position < 16;
+-        s = s->pNext, position++) {
++   e18_n.cuda_value = 0;
++   e18_n.vulkan12_structs = 0;
++   e18_n.bda_value = 0;
++   const VkBaseInStructure *s = info->pNext;
++   for (; s && position < E18_RECORD_CHAIN; s = s->pNext, position++) {
++      e18_n.chain[position] = s->sType;
+       if (s->sType == CUDA_FEATURES) {
+          if (!e18_n.cuda_structs++) {
+             e18_n.cuda_position = (int)position;
+-            e18_n.cuda_true =
++            e18_n.cuda_value =
+                ((const VkPhysicalDeviceCudaKernelLaunchFeaturesNV *)(const void *)s)
+-                  ->cudaKernelLaunchFeatures == VK_TRUE;
++                  ->cudaKernelLaunchFeatures;
+          }
+          continue;
++      }
++      if (s->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES) {
++         e18_n.vulkan12_structs++;
++         e18_n.bda_value =
++            ((const VkPhysicalDeviceVulkan12Features *)(const void *)s)
++               ->bufferDeviceAddress;
+       }
+       if (others >= LEN(zink) || s->sType != zink[others++]) {
+          chain_ok = false;
+@@ -168,7 +177,9 @@
+          break;
+       }
+    }
+-   e18_n.zink_chain_ok = chain_ok && others == LEN(zink) && position < 16;
++   e18_n.chain_length = position;
++   e18_n.chain_complete = !s;
++   e18_n.zink_chain_ok = chain_ok && others == LEN(zink) && !s;
+    e18_n.features_exact = exact;
+ }
+ 
+@@ -177,6 +188,8 @@
+                   const VkAllocationCallbacks *alloc, VkDevice *out)
+ {
+    if (info) {
++      e18_n.device_match = pdev == PDEV(0);
++      e18_n.enabled_features_null = !info->pEnabledFeatures;
+       e18_n.header_ok = !info->flags && !info->enabledLayerCount &&
+                         !info->pEnabledFeatures;
+ 
+@@ -187,21 +200,34 @@
+          const VkDeviceQueueCreateInfo *q = &info->pQueueCreateInfos[i];
+          e18_n.queue_family[i] = q->queueFamilyIndex;
+          e18_n.queue_count[i] = q->queueCount;
+-         e18_n.queues_ok &=
+-            q->sType == VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO && !q->flags &&
+-            !q->pNext && q->pQueuePriorities && q->queueCount <= 2;
++         e18_n.queue_flags[i] = q->flags;
+          /* This library is not sanitizer-instrumented, so a short array would
+           * go unnoticed: read no further than the case expects. Any other
+           * queueCount fails the case's count check. */
+-         for (uint32_t j = 0; e18_n.queues_ok && j < q->queueCount &&
+-                              j < e18_scn.expected_queue_count[i]; j++)
+-            e18_n.queues_ok = q->pQueuePriorities[j] == 0.0f;
++         uint32_t read = 0;
++         while (q->pQueuePriorities && read < q->queueCount &&
++                read < e18_scn.expected_queue_count[i] &&
++                read < E18_MAX_PRIORITIES) {
++            e18_n.priorities[i][read] = q->pQueuePriorities[read];
++            read++;
++         }
++         e18_n.priorities_read[i] = read;
++         e18_n.queues_ok &=
++            q->sType == VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO && !q->flags &&
++            !q->pNext && q->pQueuePriorities &&
++            q->queueCount <= E18_MAX_PRIORITIES;
++         for (uint32_t j = 0; j < read; j++)
++            e18_n.queues_ok &= e18_n.priorities[i][j] == 0.0f;
+       }
+ 
+       e18_n.n_names = info->enabledExtensionCount;
+-      for (uint32_t i = 0; i < info->enabledExtensionCount && i < E18_MAX_NAMES; i++)
+-         strncpy(e18_n.names[i], info->ppEnabledExtensionNames[i],
+-                 sizeof(e18_n.names[i]) - 1);
++      e18_n.cuda_names = 0;
++      for (uint32_t i = 0; i < info->enabledExtensionCount; i++) {
++         const char *name = info->ppEnabledExtensionNames[i];
++         e18_n.cuda_names += !strcmp(name, VK_NV_CUDA_KERNEL_LAUNCH_EXTENSION_NAME);
++         if (i < E18_MAX_NAMES)
++            strncpy(e18_n.names[i], name, sizeof(e18_n.names[i]) - 1);
++      }
+ 
+       record_chain(info);
+    }
+--- run2/e18_synth.h
++++ fresh/e18_synth.h
+@@ -14,6 +14,8 @@
+ #define E18_MAX_FAMILIES 6
+ #define E18_MAX_QUEUE_INFOS 4
+ #define E18_MAX_NAMES 16
++#define E18_RECORD_CHAIN 16
++#define E18_MAX_PRIORITIES 2
+ 
+ #pragma GCC visibility push(default)
+ 
+@@ -50,16 +52,29 @@
+    unsigned family_queries;
+    unsigned bad_query; /* CUDA feature struct inside a larger feature chain */
+ 
+-   /* the last vkCreateDevice */
++   /* The last vkCreateDevice, as passed; nothing here comes from the case */
++   bool device_match; /* on the fake's sole device */
+    uint32_t queue_infos;
+    uint32_t queue_family[E18_MAX_QUEUE_INFOS];
+    uint32_t queue_count[E18_MAX_QUEUE_INFOS];
++   uint32_t queue_flags[E18_MAX_QUEUE_INFOS];
++   /* at most min(queueCount, expected_queue_count) */
++   uint32_t priorities_read[E18_MAX_QUEUE_INFOS];
++   float priorities[E18_MAX_QUEUE_INFOS][E18_MAX_PRIORITIES];
+    bool queues_ok; /* sType, no flags or pNext, every priority exactly 0.0 */
+    uint32_t n_names;
+    char names[E18_MAX_NAMES][64];
++   unsigned cuda_names; /* occurrences of the CUDA extension in all of them */
++   /* dci.pNext; incomplete if longer than E18_RECORD_CHAIN */
++   uint32_t chain_length;
++   uint32_t chain[E18_RECORD_CHAIN]; /* sType values */
++   bool chain_complete;
++   uint32_t cuda_value; /* cudaKernelLaunchFeatures of the first CUDA struct */
++   unsigned vulkan12_structs;
++   uint32_t bda_value; /* bufferDeviceAddress of the last one */
++   bool enabled_features_null;
+    unsigned cuda_structs; /* CUDA feature structs in dci.pNext */
+    int cuda_position;     /* chain index of the first, -1 if none */
+-   bool cuda_true;
+    /* besides it: exactly Features2, Vulkan 1.3, 1.2, 1.1 */
+    bool zink_chain_ok;
+    /* every feature bool equals what the fake reported */

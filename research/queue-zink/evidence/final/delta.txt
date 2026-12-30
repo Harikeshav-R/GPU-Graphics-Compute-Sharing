@@ -1,0 +1,7 @@
+# Composed input to the unchanged E16 build.sh: private-zink/mesa.patch, then queue-zink/mesa-e18.patch,
+# then e18_queue.h added as a new file under src/gallium/drivers/zink/. Sources are hashed in sources.sha256.
+1e7e715c6318db722ca22344cd6a7012eabad3b4d05d68c4acb0a4439ffd924f  private-zink/mesa.patch
+47b001a514187c163dc9f6ab02e4eabf6964e37f2f18761b02754ab43028157e  queue-zink/mesa-e18.patch
+c721beff86a2c6d69370d615f93c004042223a4701ea0278ddfe2ff9346e33b0  queue-zink/e18_queue.h
+05315770b08fd9cf25c1d50a8818175549c3db3c89021d804fd23b955f25d0e7  delta.patch (mesa-e18.patch plus the header addition; not copied)
+6523598bc97c69ccf647483a136ae9f450815eec4aff4827aecb987fc7ec4310  composed mesa.patch (not copied)

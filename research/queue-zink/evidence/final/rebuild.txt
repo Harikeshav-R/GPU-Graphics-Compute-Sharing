@@ -1,0 +1,32 @@
+# ninja log entries of the E18 build that the E16 build lacks (summary; raw logs not exported)
+entries 28
+actual/build/.ninja_log sha256 aecff644630bc9c3dacde74c004b589bc30d97cd7980d7972dc9204e6f594245
+actual-rebuilt.ninja_log sha256 368f4ebf0619d13ceaed9b45087a630b8b7e5b2dc7849b444c3e937954c2a8ba
+src/gallium/drivers/zink/libzink.a
+src/gallium/drivers/zink/libzink.a.p/meson-generated_.._zink_device_info.c.o
+src/gallium/drivers/zink/libzink.a.p/meson-generated_.._zink_instance.c.o
+src/gallium/drivers/zink/libzink.a.p/meson-generated_.._zink_nir_algebraic.c.o
+src/gallium/drivers/zink/libzink.a.p/nir_to_spirv_nir_to_spirv.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_batch.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_blit.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_bo.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_clear.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_compiler.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_context.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_descriptors.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_draw.cpp.o
+src/gallium/drivers/zink/libzink.a.p/zink_fence.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_framebuffer.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_kopper.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_pipeline.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_program.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_query.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_render_pass.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_resource.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_screen.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_state.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_surface.c.o
+src/gallium/drivers/zink/libzink.a.p/zink_synchronization.cpp.o
+src/gallium/targets/dri/libgallium-24.2.8.so
+src/gallium/targets/dri/libgallium-24.2.8.so.p/libgallium-24.2.8.so.symbols
+src/git_sha1.h

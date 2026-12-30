@@ -1,0 +1,63 @@
+E18 superseded runs and anomalies. CPU only, synthetic boundaries.
+final/ holds the accepted run; neither superseded run below is it.
+
+superseded/run1: failed at the final check
+- All five stages recorded exit 0 and E16, build and source comparisons passed,
+  then run.sh stopped: "repository status changed".
+- git-before/after differ by one line: research/QUEUE-ZINK.md, created by
+  another worker while the run was in progress.
+- The case-list checks follow that point, so they did not run.
+- Its cases.jsonl files are byte-identical to run2's (see both raw.sha256), so
+  they are stored once, under run2.
+
+superseded/run2: passed, then superseded
+- Same sources as run1 (identical sources.sha256); all five stages and the final
+  checks passed: baseline 38/38, E18 39/39.
+- Superseded so that the E18 case records carry the observed queue layout,
+  enabled feature and handle match per case, for independent reduction. The
+  records of this run hold only counters; layout and features were asserted
+  inside e18_test.c but not written out. Test telemetry is being changed.
+
+Before run1
+- run.sh was changed after a static audit (closed ordered case lists, full build
+  tree digest, zink_screen.c object dependency, rebuilt ninja entries, "candidate"
+  label in the staged load.sh), and e18_vk.c, e18_test.c, e18_synth.h were edited
+  (bounded priority reads). No earlier run of these sources exists.
+
+Change after run2 (superseded/run2/telemetry-change.diff)
+- Pass records of the E18 cases gain trailing fields fake_input_offered_families
+  (fake input) and create (null, or what vkCreateDevice was given). The 39 names,
+  their order, the record prefix and the summary line are unchanged. run.sh is
+  unchanged by this; see below for verify.py. final/ is the fresh run.
+- run.sh also changed: it requires verify.py and runs it on e18/cases.jsonl after
+  the case-list checks. That wiring was briefly removed and restored before the
+  run, on changing instructions; no run used the intermediate script.
+
+Final run (final/)
+- First attempt with these sources; all five stages, final checks, case lists and
+  verify.py passed (final/console.txt). e18/cases.jsonl is byte-identical to the
+  raw record; verify.py is hashed in final/sources.sha256.
+- libEGL_mesa and libglapi are byte-identical to E16's; libgallium differs.
+- The load stage checks the candidate's own hashes: same bytes before and after
+  the arms, not equality with E16 or independent authentication.
+- The whole-build digest differs between runs (the tree holds logs).
+- Synthetic stages print a Meson WARNING about va_driver_init and
+  vdp_imp_device_create_x11 while reconfiguring; the actual build printed no
+  "warning:" line.
+- cases.stderr holds Mesa and libEGL messages that negative cases provoke. Mesa
+  prints the same VK_ERROR_INITIALIZATION_FAILED text for a gate refusal and for
+  the fake's failure; only the counters separate them.
+- fake_input_offered_families is scenario input, not an observation. device_match
+  replaces handles; no handle values are recorded.
+
+Not exported
+- Full stage logs for actual, baseline and e18 (excerpts here), ninja logs
+  (summary), the composed patch and delta.patch. raw.sha256 lists the hashes of
+  every raw evidence file of each run.
+
+Claim limits
+- linux/arm64. Fake vkCreateDevice always fails: no successful device, no queue
+  retrieval at the integrated boundary (only test_queue.c with a fake PFN), no
+  driver, GPU, PTX, Ascend, concurrency or overlap result.
+- The actual libraries receive load controls only; synthetic cases run relinked
+  copies.

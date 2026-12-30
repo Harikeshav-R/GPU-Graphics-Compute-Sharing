@@ -1,0 +1,4 @@
+3dd6d535c613fe382f7fcf9f650cb2538af9a3b67ccb1607220acf8e1af6262c src/egl/main/egldevice.c
+e39adfd60f75629c7435519b38deeaacf2518ee3a7c605770cb004e7c2440264 src/egl/drivers/dri2/platform_device.c
+c78ba0b503d78f2be26473364d7de62b762dcc845eec0ae87042533278eef1e1 src/loader/loader.c
+e50255f4ebf324735e4981bb1fdce973fdde124afe5d5dc435fc435ff525e219 src/gallium/drivers/zink/zink_screen.c

@@ -1,0 +1,70 @@
+--- a/src/gallium/drivers/zink/zink_screen.c
++++ b/src/gallium/drivers/zink/zink_screen.c
+@@ -23,6 +23,7 @@
+ 
+ #include "zink_screen.h"
+ #include "e16_gate.h"
++#include "e18_queue.h"
+ 
+ #include "zink_kopper.h"
+ #include "zink_compiler.h"
+@@ -1740,6 +1741,9 @@
+       VKSCR(GetDeviceQueue)(screen->dev, screen->sparse_queue, 0, &screen->queue_sparse);
+    else
+       screen->queue_sparse = screen->queue;
++   if (screen->have_ptx_queue)
++      screen->queue_ptx = e18_queue(VKSCR(GetDeviceQueue), screen->dev,
++                                    screen->ptx_family, screen->ptx_index);
+ }
+ 
+ static void
+@@ -2687,13 +2691,34 @@
+       return VK_NULL_HANDLE;
+    }
+ 
++   /* E18: unset leaves dci as built above. plan must outlive e16_create(). */
++   const VkDeviceCreateInfo *info = &dci;
++   struct e18_plan plan;
++   const enum e18_mode mode = e18_mode(getenv("ZINK_E18_CUDA_QUEUE"));
++   if (mode != E18_OFF) {
++      const struct e18_dispatch e18 = {
++         .extensions = VKSCR(EnumerateDeviceExtensionProperties),
++         .features = VKSCR(GetPhysicalDeviceFeatures2),
++         .families = VKSCR(GetPhysicalDeviceQueueFamilyProperties),
++      };
++      if (mode != E18_ON || !e18_prepare(&e18, screen->pdev, &dci, &plan)) {
++         mesa_loge("ZINK: E18 refused device creation");
++         return VK_NULL_HANDLE;
++      }
++      info = &plan.info;
++      /* read by init_queue(), which runs only if creation succeeds */
++      screen->have_ptx_queue = true;
++      screen->ptx_family = plan.family;
++      screen->ptx_index = plan.index;
++   }
++
+    const struct e16_dispatch api = {
+       .enumerate = VKSCR(EnumeratePhysicalDevices),
+       .extensions = VKSCR(EnumerateDeviceExtensionProperties),
+       .properties = VKSCR(GetPhysicalDeviceProperties2),
+       .create = VKSCR(CreateDevice),
+    };
+-   VkResult result = e16_create(&api, screen->instance, screen->pdev, &dci, &dev,
++   VkResult result = e16_create(&api, screen->instance, screen->pdev, info, &dev,
+                                 getenv("ZINK_E16_EXPECT_UUID"),
+                                 getenv("ZINK_E16_EXPECT_RDEV"),
+                                 major(st.st_rdev), minor(st.st_rdev));
+--- a/src/gallium/drivers/zink/zink_types.h
++++ b/src/gallium/drivers/zink/zink_types.h
+@@ -1488,6 +1488,11 @@
+    VkDevice dev;
+    VkQueue queue; //gfx+compute
+    VkQueue queue_sparse;
++   /* E18: the added compute-only queue; requested and retained, not used */
++   bool have_ptx_queue;
++   uint32_t ptx_family;
++   uint32_t ptx_index;
++   VkQueue queue_ptx;
+    simple_mtx_t queue_lock;
+    VkDebugUtilsMessengerEXT debugUtilsCallbackHandle;
+ 

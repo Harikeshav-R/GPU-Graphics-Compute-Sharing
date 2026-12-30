@@ -1,0 +1,70 @@
+preflight: ok nproc=10 cpu.max=200000 100000
+6523598bc97c69ccf647483a136ae9f450815eec4aff4827aecb987fc7ec4310  mesa.patch
+acb57ff6ee2f0f76d9e11dafbb3810db92a82d73797a55d4272d585b7f9aa386  e16_gate.h
+patching file src/egl/main/eglapi.c
+patching file src/gallium/drivers/zink/zink_device_info.py
+patching file src/gallium/drivers/zink/zink_instance.py
+patching file src/gallium/drivers/zink/zink_screen.c
+patching file src/gallium/drivers/zink/zink_screen.c
+patching file src/gallium/drivers/zink/zink_types.h
+patching file src/gallium/drivers/zink/e18_queue.h
+updated src/gallium/drivers/zink/e18_queue.h
+updated src/gallium/drivers/zink/zink_screen.c
+updated src/gallium/drivers/zink/zink_types.h
+[1/38] Generating src/git_sha1.h with a custom command
+[2/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/meson-generated_.._zink_instance.c.o
+[3/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/meson-generated_.._zink_nir_algebraic.c.o
+[4/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/meson-generated_.._zink_device_info.c.o
+[5/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_batch.c.o
+[6/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_blit.c.o
+[7/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/nir_to_spirv_nir_to_spirv.c.o
+[8/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_bo.c.o
+[9/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_clear.c.o
+[10/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_context.c.o
+[11/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_kopper.c.o
+[12/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_compiler.c.o
+[13/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_descriptors.c.o
+[14/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_fence.c.o
+[15/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_framebuffer.c.o
+[16/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_pipeline.c.o
+[17/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_program.c.o
+[18/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_query.c.o
+[19/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_render_pass.c.o
+[20/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_resource.c.o
+[21/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_screen.c.o
+[22/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_state.c.o
+[23/29] Compiling C object src/gallium/drivers/zink/libzink.a.p/zink_surface.c.o
+[24/29] Compiling C++ object src/gallium/drivers/zink/libzink.a.p/zink_synchronization.cpp.o
+[25/29] Compiling C++ object src/gallium/drivers/zink/libzink.a.p/zink_draw.cpp.o
+[26/29] Linking static target src/gallium/drivers/zink/libzink.a
+[27/29] Linking target src/gallium/targets/dri/libgallium-24.2.8.so
+[28/29] Generating symbol file src/gallium/targets/dri/libgallium-24.2.8.so.p/libgallium-24.2.8.so.symbols
+object src/egl/libEGL_mesa.so.0.0.0.p/main_eglapi.c.o
+object src/egl/libEGL_mesa.so.0.0.0.p/drivers_dri2_platform_device.c.o
+object src/egl/libEGL_mesa.so.0.0.0.p/drivers_dri2_egl_dri2.c.o
+object src/loader/libloader.a.p/loader.c.o
+object src/gallium/auxiliary/pipe-loader/libpipe_loader_static.a.p/pipe_loader_drm.c.o
+object src/gallium/frontends/dri/libdri.a.p/kopper.c.o
+object src/gallium/drivers/zink/libzink.a.p/zink_screen.c.o
+installed install/lib/libglapi.so.0
+installed install/lib/libglapi.so
+installed install/lib/libEGL_mesa.so.0.0.0
+installed install/lib/libEGL_mesa.so
+installed install/lib/libgallium-24.2.8.so
+installed install/lib/libglapi.so.0.0.0
+installed install/lib/libEGL_mesa.so.0
+installed install/lib/pkgconfig/dri.pc
+installed install/share/glvnd/egl_vendor.d/50_mesa.json
+installed install/share/drirc.d/00-mesa-defaults.conf
+installed install/include/GL/internal/dri_interface.h
+installed install/include/EGL/eglext_angle.h
+installed install/include/EGL/eglmesaext.h
+needed libEGL_mesa.so.0 libgallium-24.2.8.so libglapi.so.0 libexpat.so.1 libdrm.so.2 libm.so.6 libc.so.6
+needed libgallium-24.2.8.so libglapi.so.0 libdrm.so.2 libexpat.so.1 libz.so.1 libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6
+needed libglapi.so.0 libc.so.6
+sha256 b0ecba992fbb32436c60e2a5fca65dfe8e3df61d863f8aca4aff731d81b37bbf libEGL_mesa.so.0
+sha256 c4aec9f7523722b69d4e5491b347d97fdb64a55e71d5066b18f8d84fc716123a libgallium-24.2.8.so
+sha256 4b732020ecd0cb43d89cf832c505133a79d5749fb3f7e23a404a8d62e3ec58f8 libglapi.so.0
+proof: ok
+src/gallium/drivers/zink/libzink.a.p/zink_screen.c.o: #deps 325, deps mtime 1798646373780419435 (VALID)
+    ../mesa-24.2.8/src/gallium/drivers/zink/e18_queue.h

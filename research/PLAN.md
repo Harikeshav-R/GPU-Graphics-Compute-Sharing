@@ -134,3 +134,9 @@ Gate 1's statement that the device EGL platform needs a DRM device for hardware 
 2026-12-30. This takes up E16's offline next step; the limits above stand. [E17](OFFLINE-ZINK.md) passed: the actual E16 libraries can be identified as mapped before display initialization by a test probe, and a separate synthetic rebuild refused in 38/38 cases, three of which made one failing fake `vkCreateDevice` call. This is snapshot provenance, not mediation, with fake DRM and Vulkan and no successful initialization. It does not explain E14 or meet the remaining [trust criteria](PRIVATE-ZINK.md#trust-model-and-acceptance-criteria-for-any-later-use).
 
 **Next, proposed; needs separate approval:** offline only, negotiate a compute-only queue, extension and feature on the same logical device and check them synthetically at the `vkCreateDevice` boundary. No GPU, gate relaxation or live authorization. It is a translated-GL/Vulkan PTX route, not native CUDA.
+
+## E18: offline queue request
+
+2026-12-30. This takes up E17's offline next step, approved by the user; the limits above stand. [E18](QUEUE-ZINK.md) passed: an opt-in request for a compute-only queue, the CUDA-launch extension and its feature reaches the fake `vkCreateDevice` boundary on Zink's device with E16's gate unchanged, and unsupported requests make no creation call. Fake creation always fails.
+
+**Next, proposed; needs separate approval:** a separate offline positive-device ownership test. A fake successful creation carries one logical device through queue retrieval and device-specific resolution of the CUDA commands, checking that each comes from that same device. No real PTX, driver or GPU, and no live authorization.
