@@ -1,0 +1,76 @@
+2026-12-30T00:34:39Z
+study: e07
+Linux 5.14.0-570.154.1.el9_6.x86_64
+Python 3.9.21
+gpu: NVIDIA A100-PCIE-40GB, 580.95.05, Default, 40960 MiB
+PRETTY_NAME="Red Hat Enterprise Linux 9.6 (Plow)"
+5.14.0-570.154.1.el9_6.x86_64
+glibc 2.34
+Cuda compilation tools, release 12.6, V12.6.77
+Build cuda_12.6.r12.6/compiler.34841621_0
+g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+Python 3.9.21
+vulkan-headers-1.4.304.0-1.el9.noarch
+vulkan-loader-1.4.304.0-1.el9.x86_64
+libglvnd-1.3.4-1.el9.x86_64
+libglvnd-1.3.4-1.el9.i686
+#define CUDA_VERSION 12060
+#define VK_HEADER_VERSION 304
+#define VK_NV_CUDA_KERNEL_LAUNCH_SPEC_VERSION 2
+address+undefined sanitizer (replay.cpp, gcc/13.2.0): passed
+env CUDA_LAUNCH_BLOCKING: unset
+env CUDA_DEVICE_MAX_CONNECTIONS: unset
+env CUDA_MODULE_LOADING: unset
+env CUDA_CACHE_DISABLE: unset
+env CUDA_FORCE_PTX_JIT: unset
+env CUDA_DISABLE_PTX_JIT: unset
+env CUDA_AUTO_BOOST: unset
+env CUDA_MPS_PIPE_DIRECTORY: unset
+env CUDA_MPS_ACTIVE_THREAD_PERCENTAGE: unset
+env VK_ICD_FILENAMES: unset
+env VK_DRIVER_FILES: unset
+env VK_INSTANCE_LAYERS: unset
+env VK_LAYER_PATH: unset
+env __GL_THREADED_OPTIMIZATIONS: unset
+env __GL_SYNC_TO_VBLANK: unset
+env LD_PRELOAD: unset
+run.py exit: 0
+976b730b5841ce0b6ccd77d88c1fcecfd2c44117fea1c478e1e79ea29c7b0ad2  out/conditioning/base-compute.csv
+c4f2bcb4d1de56964b515cca6c4fbc74d1b075a97713105069f9f5e39cad650b  out/conditioning/base-compute.stderr
+a455b5621a54696abc7752e41487e314f1297911dcfa79351f4f2855c2320e00  out/provenance.json
+b664d37643b4405da9d02b96307d306dc6f059cc81e90a8810ed05677b8b425f  out/restart0/base-compute.csv
+c4f2bcb4d1de56964b515cca6c4fbc74d1b075a97713105069f9f5e39cad650b  out/restart0/base-compute.stderr
+e8bc665b0758169efe7a1178f3500496c6c0aec66cf2cf6d0d0ee3f5d89fbffb  out/restart0/base-native.csv
+aaeee7035776253cf460e2c46d85741ac3630f2ebf86b4a3ceb1b8a8cd7cba4b  out/restart0/base-native.stderr
+5c319631be1212376f75570e9ff82452063cbe0f9221cee0cbefa1a15334e06a  out/restart0/base-same.csv
+7b588ca989a01bd6b043f746afe147a9bba526baf25ebfa7164d5f5c4d1c0e13  out/restart0/base-same.stderr
+d0e8801bfcd4dbb7c85acef765f986cdb6f5a75e5f98448ecb12459f6591cd49  out/restart0/base-second.csv
+5b9ec94eb5774d1028f732b825b4d6d4c2e5c1ac626f4742af876cc9f6dc4d33  out/restart0/base-second.stderr
+d5418a9ce528b44b3296dd8dab9b7b6520cdabf5368033044ace453e9fc3138f  out/restart1/base-compute.csv
+c4f2bcb4d1de56964b515cca6c4fbc74d1b075a97713105069f9f5e39cad650b  out/restart1/base-compute.stderr
+ba45b1c2a862935c03c8e73496165de3d1aed634653862f61d04df5d5ed9279c  out/restart1/base-native.csv
+aaeee7035776253cf460e2c46d85741ac3630f2ebf86b4a3ceb1b8a8cd7cba4b  out/restart1/base-native.stderr
+e198fd7c55b7dea7e34acf9d386115408f5c68831d27064fb06d47c62f2941e4  out/restart1/base-same.csv
+7b588ca989a01bd6b043f746afe147a9bba526baf25ebfa7164d5f5c4d1c0e13  out/restart1/base-same.stderr
+bb9f1650345c5956d16f468f709a2962b52cc326cb0958028134c37d92191005  out/restart1/base-second.csv
+5b9ec94eb5774d1028f732b825b4d6d4c2e5c1ac626f4742af876cc9f6dc4d33  out/restart1/base-second.stderr
+7c4aa789f3b214cc0db7acffdc4393edad052bed464afa707d29a56d3790918b  out/restart2/base-compute.csv
+bdddf1be879df319820c6474d8f37ca4f401370d635cce5d0234636ce7500463  out/restart2/base-compute.stderr
+c9c1754d9b8100e7349800c80f489b2e86b5846fa87e23286b4060c29d27d8be  out/restart2/base-native.csv
+3e26f3ba030104488a664b8dc2eecc4978357e779c1d5c5ff8e68aedbafbc736  out/restart2/base-native.stderr
+45ed3b37e9499c14e54513191c62139fa4b185cfcb9444d98c43c0931ec5b88b  out/restart2/base-same.csv
+2fc16bd39c4acb0076a8fe97782b50da8eaacf07cc3999998433ab58862cc112  out/restart2/base-same.stderr
+9147d19f81bee55cbd46461c31433e79b66a58b1382e6d7d5e32a4a950afde08  out/restart2/base-second.csv
+065f60d2481c36d0674014427e6d508bb893e0ba6c4cf132242a6bbb29d81c2b  out/restart2/base-second.stderr
+23477bdfac0aa774376ec305a1d0dbca25bee97f9b38008f7337b394c4b70338  out/restart3/base-compute.csv
+c4f2bcb4d1de56964b515cca6c4fbc74d1b075a97713105069f9f5e39cad650b  out/restart3/base-compute.stderr
+2d25de686056ce8cdf50c93556a59e79d2c8a2da5b6c31fdc6dad6cc628f80e2  out/restart3/base-native.csv
+aaeee7035776253cf460e2c46d85741ac3630f2ebf86b4a3ceb1b8a8cd7cba4b  out/restart3/base-native.stderr
+cb8b6240b3f9b7e4018dfd75d21ef9bb52026b6a22be6387b30b4100e9711cf9  out/restart3/base-same.csv
+7b588ca989a01bd6b043f746afe147a9bba526baf25ebfa7164d5f5c4d1c0e13  out/restart3/base-same.stderr
+2ce0a6f26a04d01c847d36a68620614e844d2e2ef7a2a27ece4d50e24e1dafad  out/restart3/base-second.csv
+5b9ec94eb5774d1028f732b825b4d6d4c2e5c1ac626f4742af876cc9f6dc4d33  out/restart3/base-second.stderr
+b67dbeb4dbe1c0fd9ee16ea7ba6722ddf592bfa064cc0a25107d6d24c3f69b3d  out/status.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.stdout
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.stderr
+2026-12-30T00:35:12Z

@@ -1,0 +1,64 @@
+host: mode=clock route=same
+host: uuid_match=1
+host: device="NVIDIA A100-PCIE-40GB" api=1.4.312 driver=2434253120 loader=1.4.304
+host: ext_revision=2 header_revision=2
+host: VK_KHR_shader_clock enumerated=1 required=1
+host: cuda_cc=8.0 vk_compute_code=8.2
+host: features cudaKernelLaunch=1 bufferDeviceAddress=1 fragmentStoresAndAtomics=1 shaderDeviceClock=1
+host: queue_family index=0 flags=0xf count=16
+host: queue_family index=1 flags=0xc count=2
+host: queue_family index=2 flags=0xe count=8
+host: queue_family index=3 flags=0x2c count=5
+host: queue_family index=4 flags=0x10c count=1
+host: chosen gfx_family=0 gfx_index=0 ptx_family=0 ptx_index=0 priority=1.0
+host: backend=embedded launch=VK_NV_cuda_kernel_launch module=clock.ptx function=chain output=host_coherent wait=fence
+host: wrong_seed_rejected side=gfx
+bracket 0 11656581
+host: wrong_seed_rejected side=ptx
+bracket 20815446 31603488
+bracket 44697376 67076616
+bracket 77963544 100327425
+bracket 111132349 133494026
+bracket 144435285 166812402
+bracket 177545671 199944308
+bracket 210775250 233154701
+bracket 243971406 266347000
+bracket 277144199 299538107
+bracket 310354572 321964967
+bracket 326523179 337309748
+bracket 343611903 355216357
+bracket 359792643 382176793
+bracket 393016752 415383339
+bracket 426178183 436951738
+bracket 443314867 465686323
+bracket 476479715 498857392
+bracket 509614977 521217717
+bracket 525807228 548181069
+bracket 559038591 569807797
+bracket 576133667 598514420
+bracket 609390537 631785216
+bracket 642566856 664956807
+bracket 675804711 698195493
+bracket 708909546 719693690
+bracket 726060777 748435178
+bracket 759309362 770915108
+bracket 775503487 797880072
+bracket 808723618 831087660
+bracket 841932198 853537663
+bracket 858122686 868897623
+bracket 875283656 897661223
+bracket 908473129 930837322
+bracket 941699312 964076869
+bracket 974931566 997314834
+bracket 1008168058 1030550134
+bracket 1041386947 1063775094
+bracket 1074593924 1086196985
+bracket 1090766128 1113144236
+bracket 1123998643 1134779541
+bracket 1141061087 1163444215
+bracket 1174309772 1185914106
+bracket 1190492035 1212853763
+bracket 1223665549 1246028138
+bracket 1256850204 1267620051
+bracket 1273970537 1296345509
+bracket 1307171402 1329550963

@@ -60,3 +60,12 @@ The user authorized continuing the experiments with bounded routine GPU jobs. [E
 2. **Gate on a new environment.** On an authorized EPFL environment: confirm permission and whether the GPU is passed through or virtualized, then check the [CIG attribute and external compute queue](SUPPORT.md) together. Access to the RTX VM is pending.
 3. **Translated OpenGL is its own gate.** A Vulkan CIG result does not carry to GL through [Zink](VUDA.md); check rendering correctness and participation separately. Native NVIDIA GL stays the target.
 4. **Not on this evidence:** unapproved VUDA-style work, reruns of the stock cadence studies, or LIBERO/RLinf integration.
+
+## Next direction after E06–E08
+
+2026-12-30. Extends the direction above. [E06](DOMAIN.md#e06-not-established) was not established (blind detector). [E06b](DOMAIN.md) gave a conditional joint-progress candidate for the compute-only family alone (240/240 full 2 ms bins), with no working serial negative control. [E07](DOMAIN.md#e07-only-the-compute-only-route-compresses): a second graphics-family queue does not compress. [E08](DOMAIN.md#e08-criterion-not-met-in-all-four-conditions): no compression with the wider raster and PTX proxy. None of this is proof of simultaneous issue or a native-GL result.
+
+1. **Do not assume** that a common device or an extra queue is sufficient.
+2. **First: qualify a native scheduling path on permitted EPFL hardware.** Check permission, GPU pass-through, the CIG attribute and the external compute queue before building on it.
+3. **On OSC: find why compression was lost under pressure.** Control transfer and barrier work and match solo service times of the two sides before scaling the workload further.
+4. **No integration yet,** and no external contact.

@@ -1,0 +1,956 @@
+{
+ "study": "e06b",
+ "assumption": "conditional on host_ns = a*tick + b +- 2000 ns (a > 0), one map per process and side; no migration guarantee, no shared epoch between sides",
+ "bin_ns": 2000000,
+ "slack_ns": 2000,
+ "routes": {
+  "compute": {
+   "restarts": [
+    {
+     "restart": 0,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999680161902361,
+       "max_ns_per_tick": 1.0000405731858566,
+       "max_width_ns": 44761
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999594115152005,
+       "max_ns_per_tick": 1.0000402713887628,
+       "max_width_ns": 46679
+      }
+     },
+     "arms": {
+      "dual_gp": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30,
+       "ptx": 30,
+       "joint": 30
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30,
+       "ptx": 30,
+       "joint": 30
+      },
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    },
+    {
+     "restart": 1,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999657783953715,
+       "max_ns_per_tick": 1.000043273163055,
+       "max_width_ns": 45474
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999677180218567,
+       "max_ns_per_tick": 1.0000489115450628,
+       "max_width_ns": 48362
+      }
+     },
+     "arms": {
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30,
+       "ptx": 30,
+       "joint": 30
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30,
+       "ptx": 30,
+       "joint": 30
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    },
+    {
+     "restart": 2,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999676511855853,
+       "max_ns_per_tick": 1.000043491336881,
+       "max_width_ns": 48184
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999678137666562,
+       "max_ns_per_tick": 1.000039012148457,
+       "max_width_ns": 43098
+      }
+     },
+     "arms": {
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30,
+       "ptx": 30,
+       "joint": 30
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30,
+       "ptx": 30,
+       "joint": 30
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      }
+     }
+    },
+    {
+     "restart": 3,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999656319573345,
+       "max_ns_per_tick": 1.0000409837291109,
+       "max_width_ns": 47342
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999693707935062,
+       "max_ns_per_tick": 1.0000471406929954,
+       "max_width_ns": 48169
+      }
+     },
+     "arms": {
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30,
+       "ptx": 30,
+       "joint": 30
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30,
+       "ptx": 30,
+       "joint": 30
+      }
+     }
+    }
+   ],
+   "control_qualified": false
+  },
+  "same": {
+   "restarts": [
+    {
+     "restart": 0,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999715928958314,
+       "max_ns_per_tick": 1.0000378635249538,
+       "max_width_ns": 46893
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999697377490055,
+       "max_ns_per_tick": 1.0000377054761114,
+       "max_width_ns": 47947
+      }
+     },
+     "arms": {
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    },
+    {
+     "restart": 1,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999705648215396,
+       "max_ns_per_tick": 1.0000385368931044,
+       "max_width_ns": 47802
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999697837704942,
+       "max_ns_per_tick": 1.0000398946576274,
+       "max_width_ns": 46602
+      }
+     },
+     "arms": {
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    },
+    {
+     "restart": 2,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999720003436263,
+       "max_ns_per_tick": 1.000039608586464,
+       "max_width_ns": 49044
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999692270071459,
+       "max_ns_per_tick": 1.0000401475388954,
+       "max_width_ns": 49427
+      }
+     },
+     "arms": {
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      }
+     }
+    },
+    {
+     "restart": 3,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.999972333534707,
+       "max_ns_per_tick": 1.0000368406097984,
+       "max_width_ns": 47569
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999700597410921,
+       "max_ns_per_tick": 1.000041637700067,
+       "max_width_ns": 48134
+      }
+     },
+     "arms": {
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    }
+   ],
+   "control_qualified": false
+  },
+  "second": {
+   "restarts": [
+    {
+     "restart": 0,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999705274736138,
+       "max_ns_per_tick": 1.0000379895096179,
+       "max_width_ns": 47727
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.999965050606206,
+       "max_ns_per_tick": 1.0000478963372228,
+       "max_width_ns": 56192
+      }
+     },
+     "arms": {
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 35,
+       "joint": 5
+      }
+     }
+    },
+    {
+     "restart": 1,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999662076894883,
+       "max_ns_per_tick": 1.0000412503604832,
+       "max_width_ns": 52233
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999685763655861,
+       "max_ns_per_tick": 1.0000425818597272,
+       "max_width_ns": 52616
+      }
+     },
+     "arms": {
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 34,
+       "joint": 4
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    },
+    {
+     "restart": 2,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999664385507311,
+       "max_ns_per_tick": 1.000040868583056,
+       "max_width_ns": 53120
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999697870157996,
+       "max_ns_per_tick": 1.0000409339243188,
+       "max_width_ns": 50987
+      }
+     },
+     "arms": {
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 34,
+       "joint": 4
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      }
+     }
+    },
+    {
+     "restart": 3,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999706223458815,
+       "max_ns_per_tick": 1.0000379019601855,
+       "max_width_ns": 49943
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.999970190072771,
+       "max_ns_per_tick": 1.0000421231362002,
+       "max_width_ns": 50691
+      }
+     },
+     "arms": {
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    }
+   ],
+   "control_qualified": false
+  },
+  "native": {
+   "restarts": [
+    {
+     "restart": 0,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999865749174084,
+       "max_ns_per_tick": 1.0000269076609742,
+       "max_width_ns": 27688
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999921624068336,
+       "max_ns_per_tick": 1.0000183118495616,
+       "max_width_ns": 20229
+      }
+     },
+     "arms": {
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    },
+    {
+     "restart": 1,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999872504803843,
+       "max_ns_per_tick": 1.000023969852282,
+       "max_width_ns": 27479
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999921424025858,
+       "max_ns_per_tick": 1.0000179849802637,
+       "max_width_ns": 19919
+      }
+     },
+     "arms": {
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    },
+    {
+     "restart": 2,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999851212703895,
+       "max_ns_per_tick": 1.0000245461001938,
+       "max_width_ns": 28920
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999925703773099,
+       "max_ns_per_tick": 1.0000180155987446,
+       "max_width_ns": 19587
+      }
+     },
+     "arms": {
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      }
+     }
+    },
+    {
+     "restart": 3,
+     "control_qualified": false,
+     "fits": {
+      "gfx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999874956041443,
+       "max_ns_per_tick": 1.0000218824831288,
+       "max_width_ns": 27059
+      },
+      "ptx": {
+       "status": "fitted",
+       "min_ns_per_tick": 0.9999922521563864,
+       "max_ns_per_tick": 1.0000175206607331,
+       "max_width_ns": 19666
+      }
+     },
+     "arms": {
+      "gfx": {
+       "rows": 6,
+       "full": 30,
+       "gfx": 30
+      },
+      "dual_pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "pg": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "ptx": {
+       "rows": 6,
+       "full": 30,
+       "ptx": 30
+      },
+      "gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      },
+      "dual_gp": {
+       "rows": 6,
+       "full": 66,
+       "gfx": 36,
+       "ptx": 36,
+       "joint": 6
+      }
+     }
+    }
+   ],
+   "control_qualified": false
+  }
+ }
+}

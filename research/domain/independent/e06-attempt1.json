@@ -1,0 +1,1696 @@
+{
+ "study": "e06",
+ "outdir": "../data/e06-attempt1/out",
+ "rows_replayed": 780,
+ "evidence_checks": {
+  "SHA256SUMS": 57,
+  "manifest": 31,
+  "provenance": 32,
+  "not_in_SHA256SUMS": [
+   "analysis.sha256",
+   "out/summary.json"
+  ]
+ },
+ "problems": [],
+ "anomalies": [
+  "restart0 clock compute: warm-up outlier block 0 dual_pg 22424806 ns vs median 11615988",
+  "restart2 clock compute: warm-up outlier block 0 dual_pg 22382155 ns vs median 11605768",
+  "restart0 base compute: warm-up outlier block 0 dual_pg 22312895 ns vs median 11579528",
+  "restart2 base compute: warm-up outlier block 0 dual_pg 22305391 ns vs median 11578782"
+ ],
+ "clock_snapshots": [
+  {
+   "process": "conditioning/base-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:32:57.404",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "210 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "35.42 W",
+   "temperature.gpu": "20",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "conditioning/base-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:32:58.614",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "80.98 W",
+   "temperature.gpu": "22",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/clock-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:32:58.657",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "84.21 W",
+   "temperature.gpu": "22",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/clock-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:00.515",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.72 W",
+   "temperature.gpu": "23",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/clock-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:00.544",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.72 W",
+   "temperature.gpu": "23",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/clock-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:02.754",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.55 W",
+   "temperature.gpu": "24",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/base-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:02.787",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.55 W",
+   "temperature.gpu": "24",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/base-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:04.420",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.80 W",
+   "temperature.gpu": "24",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/base-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:04.449",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.80 W",
+   "temperature.gpu": "24",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/base-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:06.543",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "85.19 W",
+   "temperature.gpu": "24",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/clock-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:06.574",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "84.82 W",
+   "temperature.gpu": "24",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/clock-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:08.887",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.92 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/base-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:08.922",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.92 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/base-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:10.604",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "84.23 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/base-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:10.634",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "84.23 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/base-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:12.747",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "85.41 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/clock-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:12.776",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "85.02 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/clock-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:14.568",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.83 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/base-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:14.599",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.83 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/base-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:16.249",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "84.73 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/base-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:16.308",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "83.92 W",
+   "temperature.gpu": "25",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/base-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:18.389",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "87.06 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/clock-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:18.418",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "87.06 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/clock-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:20.134",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.20 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/clock-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:20.164",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.20 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/clock-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:22.377",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.37 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/base-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:22.414",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.37 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/base-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:24.567",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.56 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/clock-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:24.596",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.39 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/clock-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:26.391",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.56 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/clock-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:26.420",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.56 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/clock-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:28.628",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.67 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/base-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/29 19:33:28.658",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.67 W",
+   "temperature.gpu": "26",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/base-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/29 19:33:30.305",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "86.57 W",
+   "temperature.gpu": "27",
+   "mig.mode.current": "Disabled"
+  }
+ ],
+ "conditions": {
+  "clock compute": {
+   "label": "Candidate compression",
+   "restarts": [
+    {
+     "median_ns": {
+      "gfx": 11613492.5,
+      "ptx": 10776342.5,
+      "gp": 22392600.0,
+      "pg": 22387796.5,
+      "dual_gp": 11617725.5,
+      "dual_pg": 11615987.5
+     },
+     "C": 0.5189311730611809,
+     "Q": 0.5188839265675697,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 8556,
+      "dual_pg": 8045
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11609245.0,
+      "ptx": 10773261.5,
+      "gp": 22389249.0,
+      "pg": 22379595.0,
+      "dual_gp": 11610687.5,
+      "dual_pg": 11607611.0
+     },
+     "C": 0.5188068640205509,
+     "Q": 0.5187393780048718,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 9047,
+      "dual_pg": 12213
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11604180.0,
+      "ptx": 10768327.0,
+      "gp": 22374375.5,
+      "pg": 22373068.5,
+      "dual_gp": 11602577.0,
+      "dual_pg": 11605768.5
+     },
+     "C": 0.5187383438261944,
+     "Q": 0.5187513630010262,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 8856,
+      "dual_pg": 9888
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11604600.5,
+      "ptx": 10768938.5,
+      "gp": 22372763.0,
+      "pg": 22370754.0,
+      "dual_gp": 11602822.0,
+      "dual_pg": 11606855.0
+     },
+     "C": 0.5188405808762637,
+     "Q": 0.5187759969488958,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 8326,
+      "dual_pg": 9578
+     }
+    }
+   ],
+   "clock": {
+    "restarts": [
+     {
+      "sides": {
+       "gfx": {
+        "r_length": 0.9999985869370198,
+        "abs_r_previous": 0.5100714464557126,
+        "rate_ticks_per_ns": 1.046848452534663,
+        "solo_ticks_per_ns": [
+         0.996778359667284,
+         0.9968785457371241,
+         0.9968509329698589,
+         0.9969222353297208,
+         0.9969985262234886,
+         0.9967474135019233
+        ]
+       },
+       "ptx": {
+        "r_length": 0.9999990018356066,
+        "abs_r_previous": 0.5064910326763093,
+        "rate_ticks_per_ns": 1.046562953884942,
+        "solo_ticks_per_ns": [
+         0.9966844845031976,
+         0.9964934758608429,
+         0.996611661688765,
+         0.9967266227475637,
+         0.9959796440491496,
+         0.9966083216068762
+        ]
+       }
+      },
+      "bins": {
+       "dual_gp": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 66,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_pg": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 66,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      },
+      "median_bound_width_ns": {
+       "dual_gp:gfx": 556795.0214266763,
+       "dual_gp:ptx": 1360066.647912745,
+       "dual_pg:gfx": 559561.2192062305,
+       "dual_pg:ptx": 1358157.8092648864,
+       "gfx:gfx": 558563.1863603145,
+       "gp:gfx": 11334235.761881594,
+       "gp:ptx": 12133825.113759553,
+       "pg:gfx": 11332136.330660332,
+       "pg:ptx": 12132048.665298346,
+       "ptx:ptx": 518354.61396555766
+      },
+      "bins_sensitivity_1.10": {
+       "dual_gp": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_pg": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      }
+     },
+     {
+      "sides": {
+       "gfx": {
+        "r_length": 0.9999990197789428,
+        "abs_r_previous": 0.5105625974288044,
+        "rate_ticks_per_ns": 1.0469212128473175,
+        "solo_ticks_per_ns": [
+         0.9961304687182462,
+         0.9961954056207414,
+         0.99706782175935,
+         0.9967507515648032,
+         0.996729510588035,
+         0.9965832057612514
+        ]
+       },
+       "ptx": {
+        "r_length": 0.999999168553758,
+        "abs_r_previous": 0.4918300403657089,
+        "rate_ticks_per_ns": 1.0466944012459014,
+        "solo_ticks_per_ns": [
+         0.9958350440280633,
+         0.9941992532382632,
+         0.9967318731886561,
+         0.9968518107103822,
+         0.9966413519686044,
+         0.9966194617892058
+        ]
+       }
+      },
+      "bins": {
+       "dual_pg": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 66,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 66,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      },
+      "median_bound_width_ns": {
+       "dual_gp:gfx": 558642.3256967239,
+       "dual_gp:ptx": 1357724.362334039,
+       "dual_pg:gfx": 560524.602698849,
+       "dual_pg:ptx": 1357477.618542756,
+       "gfx:gfx": 561512.4514211896,
+       "gp:gfx": 11338286.599800985,
+       "gp:ptx": 12136073.660932006,
+       "pg:gfx": 11333433.713714808,
+       "pg:ptx": 12129431.046104457,
+       "ptx:ptx": 519291.2775362317
+      },
+      "bins_sensitivity_1.10": {
+       "dual_pg": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      }
+     },
+     {
+      "sides": {
+       "gfx": {
+        "r_length": 0.9999991164926157,
+        "abs_r_previous": 0.5077756646803211,
+        "rate_ticks_per_ns": 1.0469369311518988,
+        "solo_ticks_per_ns": [
+         0.9963292834299616,
+         0.99702888044047,
+         0.9970827915732369,
+         0.9966771764055142,
+         0.9970314624300982,
+         0.9967602884901966
+        ]
+       },
+       "ptx": {
+        "r_length": 0.9999992263452453,
+        "abs_r_previous": 0.5407004706948417,
+        "rate_ticks_per_ns": 1.046733541297199,
+        "solo_ticks_per_ns": [
+         0.9967034182429801,
+         0.9963912470124718,
+         0.9967419044688834,
+         0.9968890869497132,
+         0.9967249018803188,
+         0.9966280293090497
+        ]
+       }
+      },
+      "bins": {
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_pg": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 66,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 66,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      },
+      "median_bound_width_ns": {
+       "dual_gp:gfx": 557200.8095238104,
+       "dual_gp:ptx": 1352918.760770401,
+       "dual_pg:gfx": 560392.3095238104,
+       "dual_pg:ptx": 1356018.5468850497,
+       "gfx:gfx": 558666.2654218546,
+       "gp:gfx": 11329136.853625767,
+       "gp:ptx": 12124656.118180167,
+       "pg:gfx": 11327646.461489826,
+       "pg:ptx": 12123211.547352139,
+       "ptx:ptx": 518577.04688504944
+      },
+      "bins_sensitivity_1.10": {
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_pg": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      }
+     },
+     {
+      "sides": {
+       "gfx": {
+        "r_length": 0.999999034660758,
+        "abs_r_previous": 0.5078672324574443,
+        "rate_ticks_per_ns": 1.0469395902904817,
+        "solo_ticks_per_ns": [
+         0.9968248349318309,
+         0.9966906400686375,
+         0.9970853240861729,
+         0.9968479333359186,
+         0.9968295346431053,
+         0.9969847500021115
+        ]
+       },
+       "ptx": {
+        "r_length": 0.9999992515138847,
+        "abs_r_previous": 0.5048076639062342,
+        "rate_ticks_per_ns": 1.0465878951145688,
+        "solo_ticks_per_ns": [
+         0.9967387863218289,
+         0.9966949955416335,
+         0.9966171617085102,
+         0.9964396371345011,
+         0.9967503762995894,
+         0.9964495542771071
+        ]
+       }
+      },
+      "bins": {
+       "dual_pg": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 66,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 66,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      },
+      "median_bound_width_ns": {
+       "dual_gp:gfx": 557479.1566500114,
+       "dual_gp:ptx": 1351680.9688646917,
+       "dual_pg:gfx": 561338.7649798701,
+       "dual_pg:ptx": 1355586.3788919128,
+       "gfx:gfx": 559337.374010833,
+       "gp:gfx": 11327369.026093297,
+       "gp:ptx": 12121601.393315185,
+       "pg:gfx": 11325528.13512426,
+       "pg:ptx": 12119592.393315185,
+       "ptx:ptx": 517776.89331518556
+      },
+      "bins_sensitivity_1.10": {
+       "dual_pg": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 66,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      }
+     }
+    ],
+    "failures": [],
+    "gates_pass": true
+   }
+  },
+  "clock native": {
+   "label": "Criterion not met",
+   "restarts": [
+    {
+     "median_ns": {
+      "gfx": 11743487.0,
+      "ptx": 10758254.0,
+      "gp": 22533986.0,
+      "pg": 22509846.0,
+      "dual_gp": 22978001.5,
+      "dual_pg": 23000634.0
+     },
+     "C": 1.021803258893908,
+     "Q": 1.0221713066557827,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 16321,
+      "dual_pg": 14127
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11735712.0,
+      "ptx": 10821122.0,
+      "gp": 22655345.0,
+      "pg": 22507877.0,
+      "dual_gp": 22958830.5,
+      "dual_pg": 22982464.5
+     },
+     "C": 1.021085396014915,
+     "Q": 1.0188692482287187,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 14127,
+      "dual_pg": 13255
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11733122.5,
+      "ptx": 10893262.5,
+      "gp": 22560801.5,
+      "pg": 22479669.0,
+      "dual_gp": 22957202.5,
+      "dual_pg": 22978673.0
+     },
+     "C": 1.0221980136807174,
+     "Q": 1.0155697872196552,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 11341,
+      "dual_pg": 48712
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11732752.0,
+      "ptx": 10744312.5,
+      "gp": 22632747.0,
+      "pg": 22479223.0,
+      "dual_gp": 22881220.0,
+      "dual_pg": 23127367.5
+     },
+     "C": 1.0288330472988323,
+     "Q": 1.02893184739493,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 19507,
+      "dual_pg": 15650
+     }
+    }
+   ],
+   "clock": {
+    "restarts": [
+     {
+      "sides": {
+       "gfx": {
+        "r_length": 0.9999985970718448,
+        "abs_r_previous": 0.48728852415312585,
+        "rate_ticks_per_ns": 1.0484725894384603,
+        "solo_ticks_per_ns": [
+         0.9858268204567695,
+         0.9816238149116304,
+         0.983365096628106,
+         0.9857944165302945,
+         0.9857688283752658,
+         0.9985453232747241
+        ]
+       },
+       "ptx": {
+        "r_length": 0.9999987610932213,
+        "abs_r_previous": 0.5050724907701385,
+        "rate_ticks_per_ns": 1.048967626887319,
+        "solo_ticks_per_ns": [
+         0.9989947734732953,
+         0.9984346726239425,
+         0.9849976652523736,
+         0.9854283977659782,
+         0.9990167875117323,
+         0.9989874317818791
+        ]
+       }
+      },
+      "bins": {
+       "dual_gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_pg": {
+        "full": 136,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      },
+      "median_bound_width_ns": {
+       "dual_gp:gfx": 11944205.352662085,
+       "dual_gp:ptx": 12413576.206555877,
+       "dual_pg:gfx": 11964787.926199147,
+       "dual_pg:ptx": 1091416.2697170759,
+       "gfx:gfx": 706038.3791365833,
+       "gp:gfx": 11498948.721782878,
+       "gp:ptx": 12296739.535723753,
+       "pg:gfx": 11472811.658554297,
+       "pg:ptx": 12274750.221733667,
+       "ptx:ptx": 519323.6655990472
+      },
+      "bins_sensitivity_1.10": {
+       "dual_gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_pg": {
+        "full": 136,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      }
+     },
+     {
+      "sides": {
+       "gfx": {
+        "r_length": 0.9999988880313999,
+        "abs_r_previous": 0.5520429120221069,
+        "rate_ticks_per_ns": 1.0483455341643984,
+        "solo_ticks_per_ns": [
+         0.9856781064923383,
+         0.998424318251808,
+         0.9857348418688564,
+         0.98345641807256,
+         0.9984126074458999,
+         0.985721853634237
+        ]
+       },
+       "ptx": {
+        "r_length": 0.9999993108152471,
+        "abs_r_previous": 0.5288767330509971,
+        "rate_ticks_per_ns": 1.0487191291032663,
+        "solo_ticks_per_ns": [
+         0.9987801229554916,
+         0.9850720159198545,
+         0.985044444120161,
+         0.984993409338925,
+         0.9987249880566499,
+         0.9987245347790157
+        ]
+       }
+      },
+      "bins": {
+       "dual_pg": {
+        "full": 134,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      },
+      "median_bound_width_ns": {
+       "dual_gp:gfx": 11928285.473564148,
+       "dual_gp:ptx": 12404060.575140895,
+       "dual_pg:gfx": 11951492.133545613,
+       "dual_pg:ptx": 1085096.094867831,
+       "gfx:gfx": 704968.5656983985,
+       "gp:gfx": 11624632.089985436,
+       "gp:ptx": 12424963.16968332,
+       "pg:gfx": 11477148.827841919,
+       "pg:ptx": 12277540.939802952,
+       "ptx:ptx": 590785.939802953
+      },
+      "bins_sensitivity_1.10": {
+       "dual_pg": {
+        "full": 134,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      }
+     },
+     {
+      "sides": {
+       "gfx": {
+        "r_length": 0.9999990530961682,
+        "abs_r_previous": 0.5159105260252956,
+        "rate_ticks_per_ns": 1.0484908046253834,
+        "solo_ticks_per_ns": [
+         0.9985626710717936,
+         0.9984844188783457,
+         0.9858885399453684,
+         0.985967803577206,
+         0.9858692010728256,
+         0.985865024840028
+        ]
+       },
+       "ptx": {
+        "r_length": 0.9999992362028838,
+        "abs_r_previous": 0.494324621101359,
+        "rate_ticks_per_ns": 1.0489155985968717,
+        "solo_ticks_per_ns": [
+         0.9962910691961211,
+         0.9850931257443525,
+         0.9851962918444536,
+         0.9989672367589254,
+         0.9853781068217874,
+         0.9849109754802778
+        ]
+       }
+      },
+      "bins": {
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_pg": {
+        "full": 134,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      },
+      "median_bound_width_ns": {
+       "dual_gp:gfx": 11928008.451081542,
+       "dual_gp:ptx": 12404653.101609606,
+       "dual_pg:gfx": 11949540.811399654,
+       "dual_pg:ptx": 1087359.3725528205,
+       "gfx:gfx": 704106.3314574906,
+       "gp:gfx": 11531770.07142857,
+       "gp:ptx": 12332382.40512011,
+       "pg:gfx": 11450607.051370732,
+       "pg:ptx": 12251112.620480437,
+       "ptx:ptx": 664797.6435735521
+      },
+      "bins_sensitivity_1.10": {
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_pg": {
+        "full": 134,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      }
+     },
+     {
+      "sides": {
+       "gfx": {
+        "r_length": 0.999998950034059,
+        "abs_r_previous": 0.47505812606127884,
+        "rate_ticks_per_ns": 1.0484542326761026,
+        "solo_ticks_per_ns": [
+         0.998527618673089,
+         0.9855868044609919,
+         0.9858668030687747,
+         0.9985278406439072,
+         0.9860518242656354,
+         0.9858478924554364
+        ]
+       },
+       "ptx": {
+        "r_length": 0.9999992779209654,
+        "abs_r_previous": 0.49030188129224817,
+        "rate_ticks_per_ns": 1.0489492876344124,
+        "solo_ticks_per_ns": [
+         0.9852131160000712,
+         0.9988748374377415,
+         0.9989638956926281,
+         0.9989368398352888,
+         0.9989559058703257,
+         0.9989993215565832
+        ]
+       }
+      },
+      "bins": {
+       "dual_pg": {
+        "full": 137,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 133,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      },
+      "median_bound_width_ns": {
+       "dual_gp:gfx": 11851788.459098682,
+       "dual_gp:ptx": 12328812.621172272,
+       "dual_pg:gfx": 12097737.571802873,
+       "dual_pg:ptx": 1236858.8564603152,
+       "gfx:gfx": 703350.9802211141,
+       "gp:gfx": 11603376.501343545,
+       "gp:ptx": 12404595.52563745,
+       "pg:gfx": 11449791.459098682,
+       "pg:ptx": 12251178.299150068,
+       "ptx:ptx": 516176.2789963953
+      },
+      "bins_sensitivity_1.10": {
+       "dual_pg": {
+        "full": 137,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "pg": {
+        "full": 133,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       },
+       "dual_gp": {
+        "full": 132,
+        "joint": 0,
+        "gfx": 0,
+        "ptx": 0,
+        "fraction": 0.0
+       }
+      }
+     }
+    ],
+    "failures": [],
+    "gates_pass": true
+   }
+  },
+  "base compute": {
+   "label": "Candidate compression",
+   "restarts": [
+    {
+     "median_ns": {
+      "gfx": 11578807.0,
+      "ptx": 10743460.5,
+      "gp": 22322248.0,
+      "pg": 22328635.0,
+      "dual_gp": 11576182.5,
+      "dual_pg": 11579528.5
+     },
+     "C": 0.5187438335063744,
+     "Q": 0.518743380348793,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 10841,
+      "dual_pg": 10339
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11570020.5,
+      "ptx": 10729870.0,
+      "gp": 22301869.5,
+      "pg": 22300021.5,
+      "dual_gp": 11568818.5,
+      "dual_pg": 11572395.0
+     },
+     "C": 0.5189409794963651,
+     "Q": 0.5189440279987025,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 8036,
+      "dual_pg": 8226
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11574008.5,
+      "ptx": 10729639.5,
+      "gp": 22304639.5,
+      "pg": 22303001.0,
+      "dual_gp": 11572765.5,
+      "dual_pg": 11578782.0
+     },
+     "C": 0.5191580272089841,
+     "Q": 0.5191429671056501,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 7905,
+      "dual_pg": 9348
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11562682.0,
+      "ptx": 10725577.0,
+      "gp": 22287787.5,
+      "pg": 22284832.5,
+      "dual_gp": 11564069.0,
+      "dual_pg": 11564079.5
+     },
+     "C": 0.5189215355331928,
+     "Q": 0.5188417587932732,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 11792,
+      "dual_pg": 8616
+     }
+    }
+   ]
+  },
+  "base native": {
+   "label": "Criterion not met",
+   "restarts": [
+    {
+     "median_ns": {
+      "gfx": 11695546.5,
+      "ptx": 10702899.5,
+      "gp": 22421019.0,
+      "pg": 22423198.0,
+      "dual_gp": 22873690.0,
+      "dual_pg": 22907624.5
+     },
+     "C": 1.021703094761215,
+     "Q": 1.0227327601209477,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 17643,
+      "dual_pg": 46498
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11692922.0,
+      "ptx": 10790649.5,
+      "gp": 22872789.0,
+      "pg": 22399678.0,
+      "dual_gp": 22872072.0,
+      "dual_pg": 22896022.5
+     },
+     "C": 1.022158555136373,
+     "Q": 1.0183445499306016,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 25879,
+      "dual_pg": 14808
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11694174.0,
+      "ptx": 10852576.0,
+      "gp": 22497658.0,
+      "pg": 22422711.5,
+      "dual_gp": 22874411.0,
+      "dual_pg": 22898066.0
+     },
+     "C": 1.0211996885390064,
+     "Q": 1.0155816691984432,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 36368,
+      "dual_pg": 19467
+     }
+    },
+    {
+     "median_ns": {
+      "gfx": 11693017.0,
+      "ptx": 10702714.0,
+      "gp": 22569688.5,
+      "pg": 22423062.5,
+      "dual_gp": 22807250.0,
+      "dual_pg": 23046295.0
+     },
+     "C": 1.0277942631609756,
+     "Q": 1.0290485718014741,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 37240,
+      "dual_pg": 17864
+     }
+    }
+   ]
+  }
+ },
+ "e06": {
+  "primary": [
+   {
+    "dual_gp": false,
+    "dual_pg": false
+   },
+   {
+    "dual_gp": false,
+    "dual_pg": false
+   },
+   {
+    "dual_gp": false,
+    "dual_pg": false
+   },
+   {
+    "dual_gp": false,
+    "dual_pg": false
+   }
+  ],
+  "both_compress": true,
+  "solo_within_1.25": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "clock_gates": true
+ },
+ "verdict": "Not established"
+}

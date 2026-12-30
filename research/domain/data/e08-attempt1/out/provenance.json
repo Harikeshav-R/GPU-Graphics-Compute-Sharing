@@ -1,0 +1,96 @@
+{
+ "study": "e08",
+ "sha256": {
+  "analyze.py": "d9a1ebc0811716bef5082164b433c71fb214ceb13afde808338ec897fefdd418",
+  "base.frag.spv": "4546066fa5ad27aa0f48169e9cc48afc4e32d7bd307727114881326f5565d80a",
+  "base.ptx": "957618b74c279c93519794d2b4ffd7ba4ceb2eac380eacc8c0af869c929f7a22",
+  "base.vert.spv": "4f1297aa4b0f738d59bbb7bf6a9c68ad1a3c418bc7636f1e2ccee1bbf9f2c4cb",
+  "build.sh": "13d71ffad8e57417cc5d627f316ebb88f46fdcb9195843950417a0ad20a0f001",
+  "build_shaders.sh": "d521b691e0a9533b9fcea53733364cbf4b514fc3be03228545184a3f48cceac4",
+  "clock.cu": "60702326f3f64fef89eebad84ea862fe4d828dbf2d317985e566cd31b94cdafb",
+  "clock.frag": "c776961f99bec5a1af5f7f6bb7c4a836813aca0bfda36d1daf6f6687d18e2603",
+  "clock.frag.spv": "06edc213784285f9a6bcf4cc9ca7708ca80b492327e7f4c1c5b5f67b54a9364a",
+  "clock.ptx": "daa45ef4a2bf7c3e993fd3222db632d2445bf525e8d2ef307afcbc75dd5f71cd",
+  "common.hpp": "c58672b3e1aa0a670e8fa717442002f2f4ef909a97e5cce3f91550ded7bae2ab",
+  "graphics.cpp": "f3155afa1d2cbaa495f2db96dcad37960d612d46545ca76602a751300690f901",
+  "host": "0ddcbd0f32b41522ec03039826f3d172d06bb4fbd3c59d7744277daaf82a94e5",
+  "host.cpp": "cd1ea0ade286fdbd1157aecf7e3e676f38598aab99d5e815c081d81f2f4676dc",
+  "job.sh": "3f05a69332c1a883e187fd8b286eb59feb5e9be977cf1042d24e2af5f1557064",
+  "native.hpp": "0ad9551e1d0f6be3ec265f7c98f67d85bd9c4ee2b1179d8923fe65ef9c6eaf8a",
+  "oracle.hpp": "01f6e8a9cda9c97d35716cbd45200c58a9ec1d5511d1dc1bd8feff84babcec55",
+  "ptx.cpp": "4eedb78adf97a12b76dc66523fcf2e57df6dca8f67fe23bc3218c087d34add34",
+  "replay.cpp": "d6c730e67d4ea2a731c74df1c62ab310a62580666fec25fe92bbee48b535a599",
+  "run.py": "aa6bd2b0d13cb16a98f3fdc283feab525c5660179295baf4ce77fb6a7f93df7d",
+  "test_analyze.py": "006e747f54d03e7abd141d082afbee9fc1c0225576faf4f16e53d9e71a2eb583",
+  "test_run.py": "4dd5baeffdc2dcf6f2516a486531c0ec4fa82082dab4e50c0ddae858c1b476e9",
+  "wide.cu": "94488de5ebac16e07c4c27f245b70ab8406cc4d02de3e1eb127d63964666cb40",
+  "wide.frag": "e6be3c911f8456491cab39caf1dbaf6f9e396dc3fa1bb1cab7142337627d09db",
+  "wide.frag.spv": "16c80e04bf026278dc9abcaca18899ac4db910cfc7a34b35059dfd26081684bd",
+  "wide.ptx": "9bfd03231fe7e4ab09e2624d8a31127878ccf2f8397ddec45743e67b91dbfb40",
+  "../queue/kernel.cu": "83dc634eeb07bf9c0f888d8d87cafc385018e7e70ad99179b30636709de2d3f3",
+  "../queue/quad.vert": "713a4d7f2404ab631f92529d524ae4455c2c0b327446a7bacc36277d57f71a30",
+  "../queue/chain.frag": "bb104e5991add4c112ffd7a67d8125f9551e172deb7508481689b7e0ef1f7835",
+  "../queue/oracle.cpp": "e295d219a4aa220162e01414a774fb5ec6a7b3253f5d2839273c06c3aa1cf5cf",
+  "../queue/analyze.py": "5fa9035dd68a69ad591e6ecae1c16955a3093a6670d9a3bd29240abd7d89dd0c",
+  "../queue/run.py": "69efb0c03a37ad947122a0acc3cde1a0fbe0fdbe9addc648cc291276297e40ca"
+ },
+ "platform": "Linux-5.14.0-570.154.1.el9_6.x86_64-x86_64-with-glibc2.34",
+ "python": "3.9.21",
+ "revision": {
+  "exit": 128
+ },
+ "local_changes": {
+  "exit": 128
+ },
+ "gxx": {
+  "exit": 0,
+  "output": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+ },
+ "protocol": {
+  "master_seed": 42,
+  "restarts": 4,
+  "blocks": 8,
+  "warmup_blocks": 2,
+  "rounds": {
+   "wide": 65536,
+   "heavy": 65536
+  },
+  "conditions": [
+   [
+    "wide",
+    "compute"
+   ],
+   [
+    "wide",
+    "native"
+   ],
+   [
+    "heavy",
+    "compute"
+   ],
+   [
+    "heavy",
+    "native"
+   ]
+  ],
+  "order": [
+   "conditioning/base-compute",
+   "restart0/wide-compute",
+   "restart0/wide-native",
+   "restart0/heavy-compute",
+   "restart0/heavy-native",
+   "restart1/wide-native",
+   "restart1/heavy-compute",
+   "restart1/heavy-native",
+   "restart1/wide-compute",
+   "restart2/heavy-compute",
+   "restart2/heavy-native",
+   "restart2/wide-compute",
+   "restart2/wide-native",
+   "restart3/heavy-native",
+   "restart3/wide-compute",
+   "restart3/wide-native",
+   "restart3/heavy-compute"
+  ]
+ }
+}

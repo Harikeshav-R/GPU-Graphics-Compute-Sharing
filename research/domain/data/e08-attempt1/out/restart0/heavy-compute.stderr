@@ -1,0 +1,16 @@
+host: mode=heavy route=compute
+host: uuid_match=1
+host: device="NVIDIA A100-PCIE-40GB" api=1.4.312 driver=2434253120 loader=1.4.304
+host: ext_revision=2 header_revision=2
+host: VK_KHR_shader_clock enumerated=1 required=0
+host: cuda_cc=8.0 vk_compute_code=8.2
+host: features cudaKernelLaunch=1 bufferDeviceAddress=1 fragmentStoresAndAtomics=1
+host: queue_family index=0 flags=0xf count=16
+host: queue_family index=1 flags=0xc count=2
+host: queue_family index=2 flags=0xe count=8
+host: queue_family index=3 flags=0x2c count=5
+host: queue_family index=4 flags=0x10c count=1
+host: chosen gfx_family=0 gfx_index=0 ptx_family=2 ptx_index=0 priority=1.0
+host: backend=embedded launch=VK_NV_cuda_kernel_launch module=wide.ptx function=chain output=host_coherent wait=fence
+host: wrong_seed_rejected side=gfx
+host: wrong_seed_rejected side=ptx

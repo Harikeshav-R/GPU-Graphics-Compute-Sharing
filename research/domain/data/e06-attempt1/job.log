@@ -1,0 +1,76 @@
+2026-12-30T00:32:57Z
+study: e06
+Linux 5.14.0-570.154.1.el9_6.x86_64
+Python 3.9.21
+gpu: NVIDIA A100-PCIE-40GB, 580.95.05, Default, 40960 MiB
+PRETTY_NAME="Red Hat Enterprise Linux 9.6 (Plow)"
+5.14.0-570.154.1.el9_6.x86_64
+glibc 2.34
+Cuda compilation tools, release 12.6, V12.6.77
+Build cuda_12.6.r12.6/compiler.34841621_0
+g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+Python 3.9.21
+vulkan-headers-1.4.304.0-1.el9.noarch
+vulkan-loader-1.4.304.0-1.el9.x86_64
+libglvnd-1.3.4-1.el9.x86_64
+libglvnd-1.3.4-1.el9.i686
+#define CUDA_VERSION 12060
+#define VK_HEADER_VERSION 304
+#define VK_NV_CUDA_KERNEL_LAUNCH_SPEC_VERSION 2
+address+undefined sanitizer (replay.cpp, gcc/13.2.0): passed
+env CUDA_LAUNCH_BLOCKING: unset
+env CUDA_DEVICE_MAX_CONNECTIONS: unset
+env CUDA_MODULE_LOADING: unset
+env CUDA_CACHE_DISABLE: unset
+env CUDA_FORCE_PTX_JIT: unset
+env CUDA_DISABLE_PTX_JIT: unset
+env CUDA_AUTO_BOOST: unset
+env CUDA_MPS_PIPE_DIRECTORY: unset
+env CUDA_MPS_ACTIVE_THREAD_PERCENTAGE: unset
+env VK_ICD_FILENAMES: unset
+env VK_DRIVER_FILES: unset
+env VK_INSTANCE_LAYERS: unset
+env VK_LAYER_PATH: unset
+env __GL_THREADED_OPTIMIZATIONS: unset
+env __GL_SYNC_TO_VBLANK: unset
+env LD_PRELOAD: unset
+run.py exit: 0
+1913beefe0499162ea6d96c44695e45fa1fb125c5903f4c6768ed13e0d7c61c0  out/conditioning/base-compute.csv
+c4f2bcb4d1de56964b515cca6c4fbc74d1b075a97713105069f9f5e39cad650b  out/conditioning/base-compute.stderr
+38d9a5d1affc306109694bff48713302f20869606ba287f3e5ec0d725988350f  out/provenance.json
+575a48c6d4c490bca334ca4185cf85293a3b45949bad52585b172914d238645d  out/restart0/base-compute.csv
+c4f2bcb4d1de56964b515cca6c4fbc74d1b075a97713105069f9f5e39cad650b  out/restart0/base-compute.stderr
+b637ea74f1c700ace6b49ac9728b3011e65acc20ba2147052a98858395c233d0  out/restart0/base-native.csv
+aaeee7035776253cf460e2c46d85741ac3630f2ebf86b4a3ceb1b8a8cd7cba4b  out/restart0/base-native.stderr
+a248e9983ae1441d1407997f2747634debce36307adcc7a6144dac7afeb9a93f  out/restart0/clock-compute.csv
+485ae42f79263a4d322138bc26e970f49fc9917bd5faca6a78790baf80e9b36c  out/restart0/clock-compute.stderr
+d729d76e7351db3c40318db78adf701fab490715628477fa19d78e5543859bde  out/restart0/clock-native.csv
+d26d4dfebb14c87143812e4a158b071490d6fc0a227b8b4e6f95efd39c095db9  out/restart0/clock-native.stderr
+b6f2208e94dd515b89a37e7ebce2fd74b22e1189c3d066b67716729e1e5ec656  out/restart1/base-compute.csv
+c4f2bcb4d1de56964b515cca6c4fbc74d1b075a97713105069f9f5e39cad650b  out/restart1/base-compute.stderr
+1f392af155841730fd15bea555c168cd31df3d49b92940d4cc76a0aded7cacf2  out/restart1/base-native.csv
+aaeee7035776253cf460e2c46d85741ac3630f2ebf86b4a3ceb1b8a8cd7cba4b  out/restart1/base-native.stderr
+218d940af53aac564890d42ba8447ae4ecdd7212e9de85c3fb55f567c6fe98d7  out/restart1/clock-compute.csv
+485ae42f79263a4d322138bc26e970f49fc9917bd5faca6a78790baf80e9b36c  out/restart1/clock-compute.stderr
+abf863f6aab71b0aceae593cc3f5130f1a9c5f542aeb44d4e796b5f1c3dd0dc5  out/restart1/clock-native.csv
+d26d4dfebb14c87143812e4a158b071490d6fc0a227b8b4e6f95efd39c095db9  out/restart1/clock-native.stderr
+0a4d6fedfb14aa1f2e2d8bfbb7ea2f445c58993d722804a303a5d8bfde6ac9ef  out/restart2/base-compute.csv
+bdddf1be879df319820c6474d8f37ca4f401370d635cce5d0234636ce7500463  out/restart2/base-compute.stderr
+96f4eba695ddcf0eee869d2f24c01f90d1db007b71e23d259dd334bdc7c9cc03  out/restart2/base-native.csv
+3e26f3ba030104488a664b8dc2eecc4978357e779c1d5c5ff8e68aedbafbc736  out/restart2/base-native.stderr
+1736d03b0d70ab659130d4e2dd7a767a7a562982012c96a7fb0636aa7cdf893e  out/restart2/clock-compute.csv
+44fa4d77389640b51b179e59ecc3b8b55bfe96dd0de6a8908c434d92e29f780d  out/restart2/clock-compute.stderr
+45162fd6ef4aecd21f16866e7a7eb3ef04363c2dae8e8116022e81acd2a9c052  out/restart2/clock-native.csv
+fe4e6f041108d085bd6880a357b042dc6f601187408bffb773e3dce2a7ee546f  out/restart2/clock-native.stderr
+d107260ec5bf2b0470a7a3460624a4d56805b971db517b9934982104495cebcb  out/restart3/base-compute.csv
+c4f2bcb4d1de56964b515cca6c4fbc74d1b075a97713105069f9f5e39cad650b  out/restart3/base-compute.stderr
+5e3febcaa1dfc22f6e45408839279b95fcd8d8edaff34150ca4aea8b8cd946c2  out/restart3/base-native.csv
+aaeee7035776253cf460e2c46d85741ac3630f2ebf86b4a3ceb1b8a8cd7cba4b  out/restart3/base-native.stderr
+a68f01fdcab68c4e65d14af5dc90488a0d0c033da25102f578a2500bc9d6c236  out/restart3/clock-compute.csv
+485ae42f79263a4d322138bc26e970f49fc9917bd5faca6a78790baf80e9b36c  out/restart3/clock-compute.stderr
+ee19c333a1cfff58c87fff5c0ada1d235e5def3b2edaa96340641e999e9a1b56  out/restart3/clock-native.csv
+d26d4dfebb14c87143812e4a158b071490d6fc0a227b8b4e6f95efd39c095db9  out/restart3/clock-native.stderr
+d84389f66897fc4fc52d60fbd91db48b7eaeeecbb0fa1abbf3fb3339edbec5ff  out/status.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.stdout
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.stderr
+2026-12-30T00:33:30Z

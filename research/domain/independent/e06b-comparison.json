@@ -1,0 +1,24 @@
+{
+ "study": "e06b",
+ "attempt": 1,
+ "primary_sha256": {
+  "out/summary.json": "f7d0decc2729b4925502e3c2af8c8081292fea011fbdfd260ec606981eb30442",
+  "out/affine.json": "bde8c468c420edf23d29d3b4dae712fd70ab0815f405e5867a4ce9f328d07c89"
+ },
+ "primary_digests_match_recorded": true,
+ "evidence_checks": {
+  "SHA256SUMS": 57,
+  "manifest": 33,
+  "provenance": 34,
+  "not_in_SHA256SUMS": [
+   "affine.sha256",
+   "analysis.sha256",
+   "out/affine.json",
+   "out/summary.json"
+  ]
+ },
+ "compared_values": 1068,
+ "mismatches": [],
+ "compared": "route verdicts/labels, C, Q, medians, skew counts, clock correlations and rates, joint/full bins (1.05 and 1.10), affine clipped arm bins, fit ranges, serial control, H ranges, blind rows, sample gaps",
+ "not_compared": "affine bound widths (primary reports per-fit max width, reducer per-row medians)"
+}

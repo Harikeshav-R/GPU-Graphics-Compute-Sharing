@@ -1,0 +1,64 @@
+host: mode=clock route=native
+host: uuid_match=1
+host: device="NVIDIA A100-PCIE-40GB" api=1.4.312 driver=2434253120 loader=1.4.304
+host: ext_revision=2 header_revision=2
+host: VK_KHR_shader_clock enumerated=1 required=1
+host: cuda_cc=8.0 vk_compute_code=8.2
+host: features cudaKernelLaunch=1 bufferDeviceAddress=1 fragmentStoresAndAtomics=1 shaderDeviceClock=1
+host: queue_family index=0 flags=0xf count=16
+host: queue_family index=1 flags=0xc count=2
+host: queue_family index=2 flags=0xe count=8
+host: queue_family index=3 flags=0x2c count=5
+host: queue_family index=4 flags=0x10c count=1
+host: chosen gfx_family=0 gfx_index=0 ptx_family=2 ptx_index=native priority=1.0
+host: backend=native context=primary stream_flags=0x1 cuda_driver=13000 module=clock.ptx function=chain output=mapped_pinned_host wait=poll
+host: wrong_seed_rejected side=ptx
+bracket 0 10776771
+host: wrong_seed_rejected side=gfx
+bracket 23941492 46933612
+bracket 61874796 84511340
+bracket 95256451 118206753
+bracket 128937567 151417707
+bracket 162088689 173673636
+bracket 178258278 200892277
+bracket 211691600 223276416
+bracket 227884422 251032365
+bracket 261794438 284761141
+bracket 295516231 306272733
+bracket 312372679 335021255
+bracket 345803766 368450528
+bracket 379182906 389937785
+bracket 396031729 419011006
+bracket 429705201 452661775
+bracket 463434688 485914027
+bracket 496638169 508223266
+bracket 512790215 523685338
+bracket 529771397 552752296
+bracket 563515491 586481102
+bracket 597312796 619819235
+bracket 630487642 642073290
+bracket 646644167 669140016
+bracket 679826337 702822385
+bracket 713502604 725236871
+bracket 729794703 740711356
+bracket 746804689 769781130
+bracket 780548954 803040776
+bracket 813827104 836313356
+bracket 847083704 857827433
+bracket 863915496 875650094
+bracket 880225729 903351490
+bracket 914053761 936533300
+bracket 947278301 969764792
+bracket 980517778 1003498056
+bracket 1014174178 1037146982
+bracket 1047861406 1070850511
+bracket 1081562740 1093294703
+bracket 1097880918 1120524975
+bracket 1131203422 1142110928
+bracket 1148202738 1170851724
+bracket 1181635939 1193367270
+bracket 1197933658 1220740491
+bracket 1231498987 1253975360
+bracket 1264735770 1275629300
+bracket 1281742580 1304377410
+bracket 1315094880 1338074196
