@@ -1,0 +1,13 @@
+# Disposable linux/arm64 toolchain for the private Mesa 24.2.8 Zink compile.
+# Takes no build context: docker build --platform linux/arm64 -t e16-zink-toolchain - < Containerfile
+# The base is pinned by digest. Debian package versions are not pinned; those
+# actually installed are recorded in toolchain.txt.
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      bison flex gcc g++ libc6-dev meson ninja-build patch pkgconf xz-utils \
+      python3 python3-mako python3-packaging python3-setuptools python3-yaml \
+      libdrm-dev libegl-dev libexpat1-dev libglvnd-core-dev libglvnd-dev \
+      libvulkan-dev zlib1g-dev \
+ && rm -rf /var/lib/apt/lists/*

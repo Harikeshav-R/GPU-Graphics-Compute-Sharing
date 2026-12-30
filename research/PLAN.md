@@ -120,3 +120,11 @@ Gate 1's statement that the device EGL platform needs a DRM device for hardware 
 1. **Preferred:** obtain the user's permission to ask OSC whether it can provide one assigned GPU as the only one visible throughout Vulkan initialization, and matching downstream source provenance. No contact yet. Still require no alternate ICD, CPU device or other path, the existing single-device gate, and a separate new proposal and approval.
 2. **Backup, design only:** a private Zink final veto before `CreateDevice`, including the compute-only queue, extension and feature on the same device. Separate approval. An optional layer does not mediate creation.
 3. **Native objective:** unchanged. [Vulkan CUDA-in-Graphics](SELECTION.md#native-objective-retained) remains a gated candidate beside Vulkan graphics, with no Linux or framework guarantee and no native-GL result.
+
+## E16: private Zink gate, offline
+
+2026-12-30. The user forbids OSC contact and approved private Mesa/Zink development with offline CPU testing only. This supersedes item 1 above and takes up item 2 in that limited form. No GPU run, gate change or queue integration is approved; other limits above stand.
+
+[E16](PRIVATE-ZINK.md): a final singleton veto before Zink's `vkCreateDevice`, with fallbacks removed. CPU tests against fake dispatch and a compile-only Linux arm64 build pass. It does not establish loaded-library identity, global mediation or runtime behavior. Using it would need the [trust criteria](PRIVATE-ZINK.md#trust-model-and-acceptance-criteria-for-any-later-use) and a new approved proposal.
+
+**Next, offline:** loader and vendor provenance before initialization, then synthetic adapter and negative testing. No GPU permission follows.
