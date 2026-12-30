@@ -1,6 +1,6 @@
 # Current state
 
-Last meaningful update: 2026-12-30 · [E16](PRIVATE-ZINK.md) private Zink gate: offline build and CPU gate tests pass; no runtime assurance. No GPU run; the user has forbidden OSC contact. Repository records are canonical.
+Last meaningful update: 2026-12-30 · [E17](OFFLINE-ZINK.md): offline loader-mapping checks and synthetic EGL initialization failures pass; no successful initialization or runtime authorization. No GPU run; the user has forbidden OSC contact. Repository records are canonical.
 
 ## Objective and status
 
@@ -17,6 +17,7 @@ Investigate true simultaneous execution of native CUDA and OpenGL rendering on o
 **E09 produced candidate compression in 10/18 cells, criterion not met in 5, mixed in 1, and inconclusive in 2. Readback-path comparisons found no material improvement: 9/12 were not material and 3/12 inconclusive. E09b and E09c both left the width-256 reservation decision inconclusive. Their descriptive ready-time ratios were 0.832–0.864 and 0.817–0.845, respectively. Native CUDA with OpenGL remains unresolved.**
 
 - [E16](PRIVATE-ZINK.md): private Mesa 24.2.8 veto before Zink's `vkCreateDevice`. Linux arm64 compile checks and local synthetic gate tests (180 labelled cases, not Vulkan calls) pass. The adapter was not executed, loaded-library identity is unproven and nothing ran on Ascend.
+- [E17](OFFLINE-ZINK.md): CPU only. The actual E16 libraries passed 10/10 pre-initialization mapping arms; a separate synthetic DRM/Vulkan rebuild passed 38/38 refusal cases. Mapping checks are snapshots in test probes, not mediation; no device was created and E14 stays unexplained.
 - [E15](SELECTION.md): source reading only, decision C. Upstream Mesa 24.2.8's explicit Mesa DRM route is conditionally matched-or-stop; its ordinary software retry stays on that match. Downstream `-5` source, ICD DRM numbers and global creation coverage are unestablished.
 - [E14](INSTANCE-RESULTS.md) ([preregistration](INSTANCE.md)): selector-associated loss; 24 arms, 16 available, 4 GPU missing, 4 instance failures; strict single device 0/24. Independent reduction agrees. One job, one run per arm.
 - [E13a, E13r and E13b](ZINK-RESULTS.md) ([E13a](ZINK.md), [E13r/E13b](TRANSLATED.md) preregistrations): Inconclusive; discovery pass; hardware-gate stop (`vk-instance`, `VkResult` not retained). Gate 2 is not established.
@@ -45,7 +46,7 @@ Earlier native-GL evidence is unchanged. [E02](PROGRESS.md) found 1, 3 and 9 lon
 
 ## Next actions and ownership
 
-1. **E16 follow-on, offline only** ([plan](PLAN.md#e16-private-zink-gate-offline)): loader/vendor provenance before initialization, then synthetic adapter and negative tests. **No OSC contact** (user instruction, superseding E15's preferred next step). Any run needs a trusted handoff from the unchanged E13b gate and a new approved proposal. Queue integration, GPU use and gate changes are not approved.
+1. **E17 follow-on, proposed and not yet approved** ([plan](PLAN.md#e17-offline-provenance-and-initialization-failures)): offline-only same-logical-device compute-only queue, extension and feature request with synthetic `vkCreateDevice` boundary checks. **No OSC contact** (user instruction). No GPU use, gate change or live authorization; not native CUDA.
 2. **EPFL native-path gates remain open:** confirm permission and whether the GPU is passed through or virtualized; then check both the CUDA Vulkan CIG attribute and `VK_NV_external_compute_queue` before building or claiming a supported native scheduling path. A Vulkan proxy result does not establish native CUDA/OpenGL overlap. No job remains running.
 3. Preserve the existing no-integration gate: confirm the intended RLinf configuration, package and asset revisions, and trace independent work without changing observation age only after a viable mechanism and native correctness evidence exist. No unsupported driver work or external contact without approval.
 
@@ -71,4 +72,5 @@ Earlier native-GL evidence is unchanged. [E02](PROGRESS.md) found 1, 3 and 9 lon
 - E13–E14: `PVTSU_lAHOA8xKD84BxjvPzgAGT3Y` (`AT_RISK`, 2026-12-30 06:32:38 UTC). GitHub MCP confirmed private Project, public repository, zero items and thirteen mapped updates, E12 latest, with no divergence on pre-write check. Appended high-level objective, E13–E14 status and the planned safety review only. Exact body verified by ID (SHA-256 prefix `f16653ca421d`); the thirteen prior entries unchanged from the pre-write fetch. No pending status sync.
 - E15: `PVTSU_lAHOA8xKD84BxjvPzgAGUmk` (`AT_RISK`, 2026-12-30 14:48:49 UTC). GitHub MCP confirmed identity, private Project, public repository, 11 fields, zero items and 14 mapped updates, E13–E14 latest, all paginated to the end and identical to the earlier read; no conflict. Appended the approved E15 summary only. Exact body verified by ID (SHA-256 prefix `c45a2e76aa6c`); the 14 prior entries unchanged. No pending status sync.
 - E16: `PVTSU_lAHOA8xKD84BxjvPzgAGUrE` (`AT_RISK`, 2026-12-30 15:22:52 UTC). GitHub MCP confirmed private Project, public repository, 11 fields, zero items and 15 mapped updates, E15 latest, all paginated to the end and identical to the earlier read; no conflict. Appended the approved E16 status only. Exact body verified by ID (SHA-256 prefix `bf683d764406`); the 15 prior entries unchanged. No pending status sync.
+- E17: `PVTSU_lAHOA8xKD84BxjvPzgAGUtc` (`AT_RISK`, 2026-12-30 15:41:03 UTC). GitHub MCP confirmed private Project, public repository, 11 fields, zero items and 16 mapped updates, E16 latest, all paginated to the end and identical to the earlier read; no conflict. Appended the approved E17 summary only. Exact body verified by ID (SHA-256 prefix `394346e49bc2`); the 16 prior entries unchanged. No pending status sync.
 - Individual milestone items remain pending: MCP `add_project_item` accepts existing issues or PRs, not drafts. Do not create public issues or mirror other material without approval.

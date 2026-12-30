@@ -1,0 +1,4 @@
+lib/libEGL_mesa.so.0.0.0: OK
+lib/libgallium-24.2.8.so: OK
+lib/libglapi.so.0.0.0: OK
+share/glvnd/egl_vendor.d/50_mesa.json: OK

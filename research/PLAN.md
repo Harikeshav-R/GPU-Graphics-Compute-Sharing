@@ -128,3 +128,9 @@ Gate 1's statement that the device EGL platform needs a DRM device for hardware 
 [E16](PRIVATE-ZINK.md): a final singleton veto before Zink's `vkCreateDevice`, with fallbacks removed. CPU tests against fake dispatch and a compile-only Linux arm64 build pass. It does not establish loaded-library identity, global mediation or runtime behavior. Using it would need the [trust criteria](PRIVATE-ZINK.md#trust-model-and-acceptance-criteria-for-any-later-use) and a new approved proposal.
 
 **Next, offline:** loader and vendor provenance before initialization, then synthetic adapter and negative testing. No GPU permission follows.
+
+## E17: offline provenance and initialization failures
+
+2026-12-30. This takes up E16's offline next step; the limits above stand. [E17](OFFLINE-ZINK.md) passed: the actual E16 libraries can be identified as mapped before display initialization by a test probe, and a separate synthetic rebuild refused in 38/38 cases, three of which made one failing fake `vkCreateDevice` call. This is snapshot provenance, not mediation, with fake DRM and Vulkan and no successful initialization. It does not explain E14 or meet the remaining [trust criteria](PRIVATE-ZINK.md#trust-model-and-acceptance-criteria-for-any-later-use).
+
+**Next, proposed; needs separate approval:** offline only, negotiate a compute-only queue, extension and feature on the same logical device and check them synthetically at the `vkCreateDevice` boundary. No GPU, gate relaxation or live authorization. It is a translated-GL/Vulkan PTX route, not native CUDA.

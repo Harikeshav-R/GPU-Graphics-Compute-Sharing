@@ -1,0 +1,28 @@
+Superseded runs (kept as history; not evidence for the current sources)
+- run1: 10/10 load arms, 37/37 cases. Review then found blockers in the synthetic
+  sources; those source bytes are not preserved, only their hashes.
+- run2: 37/37 cases after the first fixes. It ran before a hold on reruns was
+  received. e17_maps.h, load_probe.c, run.sh, preflight.sh and the synthetic
+  sources changed afterwards.
+
+Observations on the final run
+- no-drm-device prints no fd_delta line.
+- In the synthetic clone, libglapi also has NEEDED libe17synth.so.
+- cases.stderr holds Mesa refusal messages that the negative cases provoke.
+- The full Meson/ninja log is not exported; audit.txt records its SHA-256.
+
+Process
+- The load stage was also run by hand twice during development, without saved logs.
+- run.sh and preflight.sh were first written to the home directory by mistake
+  and moved; both were new files there.
+- Host git status was compared around the final run (unchanged) but not around
+  the superseded runs.
+
+Claim limits
+- linux/arm64, synthetic DRM and Vulkan boundaries only. No driver, GPU, Ascend
+  or rendering behaviour. No case reaches a successful initialization, and the
+  master-fd route is not covered.
+- Input pins cover the install, patched source and inputs trees and the build
+  files selected by run.sh's "build-used" filter. This is not a hermetic check
+  of every file a build might read. The whole-build digest is only recorded and
+  checked unchanged.
