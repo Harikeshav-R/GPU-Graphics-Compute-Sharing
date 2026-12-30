@@ -1,0 +1,231 @@
+{
+ "verdict": "Candidate launch-path contrast",
+ "backends": {
+  "embedded": "compressed",
+  "native": "near serial or worse"
+ },
+ "reasons": [],
+ "pairs": [
+  {
+   "restart": 0,
+   "outcome": "Candidate launch-path contrast",
+   "solo_ratio_across_backends": {
+    "gfx": 1.011430787991434,
+    "ptx": 1.0022415522242236
+   },
+   "embedded": {
+    "medians_ns": {
+     "gfx": 11561014.0,
+     "ptx": 10725948.0,
+     "gp": 22288239.0,
+     "pg": 22286596.0,
+     "dual_gp": 11561064.0,
+     "dual_pg": 11564575.5
+    },
+    "dual_over_serial": 0.5189027296945662,
+    "dual_over_sum": 0.5188942081922157,
+    "max_skew_ns": 11472,
+    "median_skew_ns": 7248.5,
+    "compressed": true,
+    "near_serial": false,
+    "fast_dual_over_slow_serial": 0.5187069287977395,
+    "fast_dual_over_sum": 0.5187366497057787
+   },
+   "native": {
+    "medians_ns": {
+     "gfx": 11693165.5,
+     "ptx": 10701959.0,
+     "gp": 22724571.0,
+     "pg": 22395621.5,
+     "dual_gp": 22871261.0,
+     "dual_pg": 22897846.5
+    },
+    "dual_over_serial": 1.0224251423431139,
+    "dual_over_sum": 1.0224478323395791,
+    "max_skew_ns": 48992,
+    "median_skew_ns": 9242.5,
+    "compressed": false,
+    "near_serial": true,
+    "fast_dual_over_slow_serial": 1.00645512735972,
+    "fast_dual_over_sum": 1.0212607212788658
+   }
+  },
+  {
+   "restart": 1,
+   "outcome": "Candidate launch-path contrast",
+   "solo_ratio_across_backends": {
+    "gfx": 1.0114147226246968,
+    "ptx": 1.0022797253676636
+   },
+   "embedded": {
+    "medians_ns": {
+     "gfx": 11560771.5,
+     "ptx": 10725685.0,
+     "gp": 22286300.5,
+     "pg": 22288680.0,
+     "dual_gp": 11560210.5,
+     "dual_pg": 11563731.5
+    },
+    "dual_over_serial": 0.5188717391655021,
+    "dual_over_sum": 0.5188681071842892,
+    "max_skew_ns": 7965,
+    "median_skew_ns": 7334.0,
+    "compressed": true,
+    "near_serial": false,
+    "fast_dual_over_slow_serial": 0.5186583727703928,
+    "fast_dual_over_sum": 0.518710118856266
+   },
+   "native": {
+    "medians_ns": {
+     "gfx": 11692734.5,
+     "ptx": 10701289.0,
+     "gp": 22869513.0,
+     "pg": 22398211.5,
+     "dual_gp": 22870575.0,
+     "dual_pg": 22894745.5
+    },
+    "dual_over_serial": 1.0221684664420638,
+    "dual_over_sum": 1.022359626442296,
+    "max_skew_ns": 13045,
+    "median_skew_ns": 8857.0,
+    "compressed": false,
+    "near_serial": true,
+    "fast_dual_over_slow_serial": 1.0000464373683864,
+    "fast_dual_over_sum": 1.0212802982903004
+   }
+  },
+  {
+   "restart": 2,
+   "outcome": "Candidate launch-path contrast",
+   "solo_ratio_across_backends": {
+    "gfx": 1.0113829003186279,
+    "ptx": 1.011731642631842
+   },
+   "embedded": {
+    "medians_ns": {
+     "gfx": 11560981.5,
+     "ptx": 10724542.5,
+     "gp": 22289591.5,
+     "pg": 22285945.0,
+     "dual_gp": 11560896.5,
+     "dual_pg": 11563897.0
+    },
+    "dual_over_serial": 0.5188874422870559,
+    "dual_over_sum": 0.5188972446867303,
+    "max_skew_ns": 8577,
+    "median_skew_ns": 7379.0,
+    "compressed": true,
+    "near_serial": false,
+    "fast_dual_over_slow_serial": 0.5186679396973246,
+    "fast_dual_over_sum": 0.5187626057166078
+   },
+   "native": {
+    "medians_ns": {
+     "gfx": 11692579.0,
+     "ptx": 10850359.0,
+     "gp": 22866838.0,
+     "pg": 22394619.5,
+     "dual_gp": 22871236.5,
+     "dual_pg": 22894845.5
+    },
+    "dual_over_serial": 1.0223368831964303,
+    "dual_over_sum": 1.0156105428671276,
+    "max_skew_ns": 35517,
+    "median_skew_ns": 8516.0,
+    "compressed": false,
+    "near_serial": true,
+    "fast_dual_over_slow_serial": 1.0001923527861614,
+    "fast_dual_over_sum": 1.0145632525804755
+   }
+  },
+  {
+   "restart": 3,
+   "outcome": "Candidate launch-path contrast",
+   "solo_ratio_across_backends": {
+    "gfx": 1.0113997434910664,
+    "ptx": 1.0023379229702625
+   },
+   "embedded": {
+    "medians_ns": {
+     "gfx": 11560611.0,
+     "ptx": 10725755.0,
+     "gp": 22285288.5,
+     "pg": 22286636.5,
+     "dual_gp": 11560576.0,
+     "dual_pg": 11562940.0
+    },
+    "dual_over_serial": 0.5188597850101874,
+    "dual_over_sum": 0.5188346992057835,
+    "max_skew_ns": 8486,
+    "median_skew_ns": 7434.0,
+    "compressed": true,
+    "near_serial": false,
+    "fast_dual_over_slow_serial": 0.5187223294102724,
+    "fast_dual_over_sum": 0.5187286253846859
+   },
+   "native": {
+    "medians_ns": {
+     "gfx": 11692399.0,
+     "ptx": 10700737.5,
+     "gp": 22793359.5,
+     "pg": 22394454.0,
+     "dual_gp": 22725527.0,
+     "dual_pg": 23042704.0
+    },
+    "dual_over_serial": 1.0289468990849253,
+    "dual_over_sum": 1.0290074371671873,
+    "max_skew_ns": 13635,
+    "median_skew_ns": 8851.5,
+    "compressed": false,
+    "near_serial": true,
+    "fast_dual_over_slow_serial": 0.99702402359775,
+    "fast_dual_over_sum": 1.0148434097206527
+   }
+  },
+  {
+   "restart": 4,
+   "outcome": "Candidate launch-path contrast",
+   "solo_ratio_across_backends": {
+    "gfx": 1.0112233236379553,
+    "ptx": 1.0024389062146437
+   },
+   "embedded": {
+    "medians_ns": {
+     "gfx": 11562038.5,
+     "ptx": 10727413.0,
+     "gp": 22286686.5,
+     "pg": 22288770.0,
+     "dual_gp": 11561458.0,
+     "dual_pg": 11564518.0
+    },
+    "dual_over_serial": 0.5188980425600728,
+    "dual_over_sum": 0.5188336734082487,
+    "max_skew_ns": 11942,
+    "median_skew_ns": 7454.0,
+    "compressed": true,
+    "near_serial": false,
+    "fast_dual_over_slow_serial": 0.5187122483654325,
+    "fast_dual_over_sum": 0.5186963887379642
+   },
+   "native": {
+    "medians_ns": {
+     "gfx": 11691803.0,
+     "ptx": 10701313.5,
+     "gp": 22870650.0,
+     "pg": 22396102.5,
+     "dual_gp": 22868090.5,
+     "dual_pg": 22894865.5
+    },
+    "dual_over_serial": 1.0222700802516866,
+    "dual_over_sum": 1.0224063943935628,
+    "max_skew_ns": 14768,
+    "median_skew_ns": 9257.5,
+    "compressed": false,
+    "near_serial": true,
+    "fast_dual_over_slow_serial": 0.9998880880079928,
+    "fast_dual_over_sum": 1.0212107144621876
+   }
+  }
+ ],
+ "scope": "Elapsed-time comparison only. It proves no concurrency and isolates no queue effect: the backends also differ in context, code generation, memory and synchronization."
+}

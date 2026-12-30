@@ -1,0 +1,221 @@
+{
+ "complete": true,
+ "error": null,
+ "processes": [
+  {
+   "name": "embedded/restart0",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:40.267, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 690 MHz, 1215 MHz, 44.12 W, 30, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "009f01c1ccbd6a9729435ee40ff300049a857f35927b8029316b670c84f12105",
+   "stderr_sha256": "10dc7a2d05f9d570d730a5ded3ecdfa9ac410a7ea99b3859a528f8b68cb5d44b",
+   "timing_sha256": "e1da146550533bb70c1dce39ef6087ffd42d84d4ecc61e481a34a9d582a00290",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:41.651, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.57 W, 32, Disabled"
+   }
+  },
+  {
+   "name": "native/restart0",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:41.685, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.57 W, 32, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768",
+    "--native"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "18addcd0bd7b38fbe2565f0dc4aec3e9de14864198612b6dced7962226fca32e",
+   "stderr_sha256": "9d672254ed78e28b012eb84cbfdcc249d73fab6c4e4098433c329bfa43db985e",
+   "timing_sha256": "875bd3680f96c92169e3c1f862530a205ea092b44a9218eade7d883b734ed62f",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:43.161, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.36 W, 33, Disabled"
+   }
+  },
+  {
+   "name": "native/restart1",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:43.196, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.36 W, 33, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768",
+    "--native"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "50746335d3d198641c0fac7ff4d184480be515797610414faa6dd8646c594403",
+   "stderr_sha256": "9d672254ed78e28b012eb84cbfdcc249d73fab6c4e4098433c329bfa43db985e",
+   "timing_sha256": "521056b7c7e844230bfe16c83bc38def2cba732f7011358bf1a5fc87afa93762",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:44.589, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 91.15 W, 33, Disabled"
+   }
+  },
+  {
+   "name": "embedded/restart1",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:44.623, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.57 W, 33, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "422fa89dd303f88ec38677371b26ba10bb1dafd690da54a6b7ba4441190fd731",
+   "stderr_sha256": "10dc7a2d05f9d570d730a5ded3ecdfa9ac410a7ea99b3859a528f8b68cb5d44b",
+   "timing_sha256": "d3702d3eeba1f20ac53449aba83b8f0178a7e8121e10c0f2009cc855ae40f886",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:45.711, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.47 W, 34, Disabled"
+   }
+  },
+  {
+   "name": "embedded/restart2",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:45.746, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.47 W, 34, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "b3ff627074bb2b32c8b935850912dc2184d14dce088031eb3fdfc8b4a02f1b12",
+   "stderr_sha256": "ae120a18c2b52c6b5b4811368409a9ae7ce01eaf38ea70d2f5723deb72d208ae",
+   "timing_sha256": "cff937ddb493f925a0694193b1a14e3cf54567e2ab4953f8bb97f8afc42a0a27",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:46.815, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.57 W, 34, Disabled"
+   }
+  },
+  {
+   "name": "native/restart2",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:46.851, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.57 W, 34, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768",
+    "--native"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "ff84ae91fab5fba535803f1d5d23612918cb34ea5279328936e1aa63dbaf347e",
+   "stderr_sha256": "bac6c23dfa40915d5039a0ccb020947cbd2413f33ee1b7a383b0206ee03dde25",
+   "timing_sha256": "e8dd2fc66a3bb66882e8ac64db8fdce9f70a9bba8bb0a16e45746f2ff7fed6f7",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:48.307, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.57 W, 34, Disabled"
+   }
+  },
+  {
+   "name": "native/restart3",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:48.348, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.57 W, 34, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768",
+    "--native"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "91b52b384784813b9c700b720a79e4fe63ef779bb4b0dba07b6a57c65ad0aa5a",
+   "stderr_sha256": "9d672254ed78e28b012eb84cbfdcc249d73fab6c4e4098433c329bfa43db985e",
+   "timing_sha256": "fe5b2121a6dec1354052fdb22222f0c8a00ad3d1805bf5684e6068d386bcfc52",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:49.789, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.96 W, 34, Disabled"
+   }
+  },
+  {
+   "name": "embedded/restart3",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:49.822, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.76 W, 34, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "c59d9b1a70cfd62b8de75f64d8bec229af6141b8bdc9855718826973351e7cd2",
+   "stderr_sha256": "10dc7a2d05f9d570d730a5ded3ecdfa9ac410a7ea99b3859a528f8b68cb5d44b",
+   "timing_sha256": "eab52167e5567be514070ca273d04dacde12f2a8ee4b871add72aae65ef7579d",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:50.862, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 91.05 W, 34, Disabled"
+   }
+  },
+  {
+   "name": "embedded/restart4",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:50.897, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 91.05 W, 34, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "10b75c08e5ccb6b51f1aae26e614e2eb2c825289b324aca88ec19856973d7c30",
+   "stderr_sha256": "10dc7a2d05f9d570d730a5ded3ecdfa9ac410a7ea99b3859a528f8b68cb5d44b",
+   "timing_sha256": "0f908603742f7c0b25a6530aed4eb2320e493f885a3eccf3ccfc53e973ffe287",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:51.906, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 91.35 W, 35, Disabled"
+   }
+  },
+  {
+   "name": "native/restart4",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:51.941, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 90.86 W, 35, Disabled"
+   },
+   "argv": [
+    "./host",
+    "32768",
+    "32768",
+    "--native"
+   ],
+   "exit": 0,
+   "rows": 588,
+   "csv_sha256": "3d63cedb061600ec4e0e595b0542b174ba9b3292e39bc4419fbf9997e63b4e61",
+   "stderr_sha256": "9d672254ed78e28b012eb84cbfdcc249d73fab6c4e4098433c329bfa43db985e",
+   "timing_sha256": "ec7e1290160d1b03d706c619726eaba6a1f38cd5c28d9583b5740beee67cdf44",
+   "clocks_after": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 19:08:53.393, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 1410 MHz, 1215 MHz, 91.65 W, 35, Disabled"
+   }
+  }
+ ]
+}

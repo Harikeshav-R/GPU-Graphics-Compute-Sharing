@@ -1,0 +1,65 @@
+2026-12-29T23:58:01Z
+Linux 5.14.0-570.154.1.el9_6.x86_64
+Python 3.9.21
+gpu: NVIDIA A100-PCIE-40GB, 580.95.05, Default, 40960 MiB
+PRETTY_NAME="Red Hat Enterprise Linux 9.6 (Plow)"
+5.14.0-570.154.1.el9_6.x86_64
+glibc 2.34
+Cuda compilation tools, release 12.6, V12.6.77
+Build cuda_12.6.r12.6/compiler.34841621_0
+g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+Python 3.9.21
+vulkan-headers-1.4.304.0-1.el9.noarch
+vulkan-loader-1.4.304.0-1.el9.x86_64
+libglvnd-1.3.4-1.el9.x86_64
+libglvnd-1.3.4-1.el9.i686
+#define CUDA_VERSION 12060
+#define VK_HEADER_VERSION 304
+#define VK_NV_CUDA_KERNEL_LAUNCH_SPEC_VERSION 2
+address+undefined sanitizer (oracle.cpp, gcc/13.2.0): passed
+env CUDA_LAUNCH_BLOCKING: unset
+env CUDA_DEVICE_MAX_CONNECTIONS: unset
+env CUDA_MODULE_LOADING: unset
+env CUDA_CACHE_DISABLE: unset
+env CUDA_FORCE_PTX_JIT: unset
+env CUDA_DISABLE_PTX_JIT: unset
+env CUDA_AUTO_BOOST: unset
+env CUDA_MPS_PIPE_DIRECTORY: unset
+env CUDA_MPS_ACTIVE_THREAD_PERCENTAGE: unset
+env VK_ICD_FILENAMES: unset
+env VK_DRIVER_FILES: unset
+env VK_INSTANCE_LAYERS: unset
+env VK_LAYER_PATH: unset
+env __GL_THREADED_OPTIMIZATIONS: unset
+env __GL_SYNC_TO_VBLANK: unset
+env LD_PRELOAD: unset
+compare.py exit: 0
+20e418c747abd51b443d4c2b051b1dda8c1ced16cd656fe747f3241cd5899a76  out/embedded/conditioning.csv
+ae120a18c2b52c6b5b4811368409a9ae7ce01eaf38ea70d2f5723deb72d208ae  out/embedded/conditioning.stderr
+a202b6fa56ef779a044b8f3e72bfc3e545e6c9d90643df835ef354c7db47ef28  out/embedded/restart0.csv
+10dc7a2d05f9d570d730a5ded3ecdfa9ac410a7ea99b3859a528f8b68cb5d44b  out/embedded/restart0.stderr
+a6744c2fbbd2eacff6b7c5e0bfc49022e06ef606cf3212c9b17eb14dd126b004  out/embedded/restart1.csv
+10dc7a2d05f9d570d730a5ded3ecdfa9ac410a7ea99b3859a528f8b68cb5d44b  out/embedded/restart1.stderr
+e408b83d782d1210aa636dd02d03e0bf974fb585e678991058b635fb44e9ab80  out/embedded/restart2.csv
+ae120a18c2b52c6b5b4811368409a9ae7ce01eaf38ea70d2f5723deb72d208ae  out/embedded/restart2.stderr
+3d5c7a1fe1ad00b66a0ed86c4e450ced327c8cdc2c169218a37fc65edaec57d8  out/embedded/restart3.csv
+10dc7a2d05f9d570d730a5ded3ecdfa9ac410a7ea99b3859a528f8b68cb5d44b  out/embedded/restart3.stderr
+f924c7c6ca81c6280bbfb44ff39cbdd122df1f72ee17ccfd460e66d9ff7317da  out/embedded/restart4.csv
+10dc7a2d05f9d570d730a5ded3ecdfa9ac410a7ea99b3859a528f8b68cb5d44b  out/embedded/restart4.stderr
+9c4755e137a654864ac9db66b3e1a0ee816f9973f6401562a1cfd1762186046b  out/native/conditioning.csv
+bac6c23dfa40915d5039a0ccb020947cbd2413f33ee1b7a383b0206ee03dde25  out/native/conditioning.stderr
+1fb6f484783512f0781eefcfa950bdf530b224eab59877c0270d47ca08ac17d1  out/native/restart0.csv
+9d672254ed78e28b012eb84cbfdcc249d73fab6c4e4098433c329bfa43db985e  out/native/restart0.stderr
+8cd5ac2ada38d90588a7dd4f83fe65da0758909e6b84559e015ea179ec50a35f  out/native/restart1.csv
+9d672254ed78e28b012eb84cbfdcc249d73fab6c4e4098433c329bfa43db985e  out/native/restart1.stderr
+e4f4d4e5f5f682f3e4a817d5f02a5e8b5bc002e4a438fd8af207eb6806451669  out/native/restart2.csv
+bac6c23dfa40915d5039a0ccb020947cbd2413f33ee1b7a383b0206ee03dde25  out/native/restart2.stderr
+63900febf75c097f982665f5a9ea582275ef407c29d90369d6c8458e788c649f  out/native/restart3.csv
+9d672254ed78e28b012eb84cbfdcc249d73fab6c4e4098433c329bfa43db985e  out/native/restart3.stderr
+dcdb586b6084317657d7d22433e206ba04eb5de54e8c481c2bdb7c4db0b1b046  out/native/restart4.csv
+9d672254ed78e28b012eb84cbfdcc249d73fab6c4e4098433c329bfa43db985e  out/native/restart4.stderr
+1445a11cb3069ba9849b4b13492b7567daf627669f0d53a3004810963e7e6b2d  out/provenance.json
+73edc51971072ebcad5a6dbd7becae223b8d15a6962c7eae4cf060d655a0e6bb  out/status.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.stdout
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.stderr
+2026-12-29T23:58:28Z

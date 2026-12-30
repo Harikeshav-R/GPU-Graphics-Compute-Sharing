@@ -1,0 +1,111 @@
+{
+ "verdict": "Inconclusive",
+ "reasons": [
+  "restart0: solo ratio above 2",
+  "restart1: solo ratio above 2",
+  "restart2: solo ratio above 2",
+  "restart3: solo ratio above 2",
+  "restart4: solo ratio above 2"
+ ],
+ "locked": [
+  1048576,
+  524288
+ ],
+ "restarts": [
+  {
+   "restart": 0,
+   "medians_ns": {
+    "gfx": 11561675.5,
+    "ptx": 5382172.5,
+    "gp": 16942130.0,
+    "pg": 16943066.5,
+    "dual_gp": 11562973.0,
+    "dual_pg": 11565858.5
+   },
+   "dual_over_serial": 0.6826685015402432,
+   "dual_over_sum": 0.6825992832324747,
+   "max_skew_ns": 13466,
+   "median_skew_ns": 7208.5,
+   "failures": [
+    "solo ratio above 2"
+   ],
+   "passes": true
+  },
+  {
+   "restart": 1,
+   "medians_ns": {
+    "gfx": 11560788.5,
+    "ptx": 5382478.0,
+    "gp": 16943047.5,
+    "pg": 16944404.5,
+    "dual_gp": 11564275.5,
+    "dual_pg": 11566119.5
+   },
+   "dual_over_serial": 0.6826469382205297,
+   "dual_over_sum": 0.6826381146752311,
+   "max_skew_ns": 8256,
+   "median_skew_ns": 7203.5,
+   "failures": [
+    "solo ratio above 2"
+   ],
+   "passes": true
+  },
+  {
+   "restart": 2,
+   "medians_ns": {
+    "gfx": 11561985.5,
+    "ptx": 5381301.5,
+    "gp": 16944084.0,
+    "pg": 16943057.0,
+    "dual_gp": 11564265.5,
+    "dual_pg": 11568057.5
+   },
+   "dual_over_serial": 0.6827609385956738,
+   "dual_over_sum": 0.6827516703222934,
+   "max_skew_ns": 11702,
+   "median_skew_ns": 7353.5,
+   "failures": [
+    "solo ratio above 2"
+   ],
+   "passes": true
+  },
+  {
+   "restart": 3,
+   "medians_ns": {
+    "gfx": 11560929.5,
+    "ptx": 5380294.0,
+    "gp": 16940111.5,
+    "pg": 16940953.0,
+    "dual_gp": 11564014.5,
+    "dual_pg": 11567140.5
+   },
+   "dual_over_serial": 0.6828255233148849,
+   "dual_over_sum": 0.6827807035306511,
+   "max_skew_ns": 11041,
+   "median_skew_ns": 7239.0,
+   "failures": [
+    "solo ratio above 2"
+   ],
+   "passes": true
+  },
+  {
+   "restart": 4,
+   "medians_ns": {
+    "gfx": 11563209.0,
+    "ptx": 5384262.0,
+    "gp": 16943332.0,
+    "pg": 16948152.0,
+    "dual_gp": 11564516.0,
+    "dual_pg": 11570597.5
+   },
+   "dual_over_serial": 0.6828997684752917,
+   "dual_over_sum": 0.6827329871223854,
+   "max_skew_ns": 14598,
+   "median_skew_ns": 9653.0,
+   "failures": [
+    "solo ratio above 2"
+   ],
+   "passes": true
+  }
+ ]
+}

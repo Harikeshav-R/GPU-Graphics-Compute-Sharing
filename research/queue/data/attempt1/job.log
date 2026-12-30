@@ -1,0 +1,28 @@
+2026-12-29T23:45:52Z
+Linux 5.14.0-570.154.1.el9_6.x86_64
+Python 3.9.21
+gpu: NVIDIA A100-PCIE-40GB, 580.95.05, Default, 40960 MiB
+PRETTY_NAME="Red Hat Enterprise Linux 9.6 (Plow)"
+5.14.0-570.154.1.el9_6.x86_64
+glibc 2.34
+Cuda compilation tools, release 12.6, V12.6.77
+Build cuda_12.6.r12.6/compiler.34841621_0
+g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+Python 3.9.21
+vulkan-headers-1.4.304.0-1.el9.noarch
+vulkan-loader-1.4.304.0-1.el9.x86_64
+libglvnd-1.3.4-1.el9.x86_64
+libglvnd-1.3.4-1.el9.i686
+#define CUDA_VERSION 12060
+#define VK_HEADER_VERSION 304
+#define VK_NV_CUDA_KERNEL_LAUNCH_SPEC_VERSION 2
+address+undefined sanitizer (oracle.cpp, gcc/13.2.0): passed
+run: stopped: host closed stdout
+run.py exit: 1
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  out/pilot.csv
+00a4754fce98107f16e6c6b23fe86011ee5d5a428249b2be4cdbb9e6993ff5a0  out/pilot.stderr
+458f383b5d04fd7e05797bbf72ed0467191c1f8c13edd800f83a8cf44f34dcdc  out/provenance.json
+acf6f939f1b333f93445bf1d2b4c1bb0c5c839ecd1c097fbc428520f394b2ba7  out/status.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.stdout
+768c5ff6c48d44da600c1f19e2f8b31de2f7c181509c14dc93c7fc3bbbfb62f7  run.stderr
+2026-12-29T23:45:52Z

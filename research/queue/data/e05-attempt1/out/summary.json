@@ -1,0 +1,537 @@
+{
+ "backends": {
+  "embedded": {
+   "status": {
+    "turnover": "Valid",
+    "compression": "Valid",
+    "both": "Valid"
+   },
+   "restarts_meeting": {
+    "turnover": 5,
+    "compression": 5,
+    "both": 5
+   },
+   "every_restart": {
+    "turnover": true,
+    "compression": true,
+    "both": true
+   },
+   "reasons": [],
+   "skew_reasons": [],
+   "processes": [
+    {
+     "restart": 0,
+     "turnover": true,
+     "compression": true,
+     "both": true,
+     "interval_ns": {
+      "gfx": 672657.0,
+      "ptx": 750046.6363636364,
+      "gp": 1237212.4090909092,
+      "pg": 1343164.8636363635,
+      "dual_gp": 829533.8636363636,
+      "dual_pg": 900845.6363636364
+     },
+     "tiny_medians_ns": {
+      "gfx": 33548.0,
+      "ptx": 34380.0
+     },
+     "compression_overhead_sensitivity": true,
+     "medians_ns": {
+      "gfx": 460416.0,
+      "ptx": 428546.0,
+      "gp": 762529.5,
+      "pg": 763816.0,
+      "dual_gp": 394762.0,
+      "dual_pg": 398504.5
+     },
+     "dual_over_serial": 0.5226086335020481,
+     "dual_over_sum": 0.44828069141313126,
+     "serial_over_sum": {
+      "gp": 0.8577751354951055,
+      "pg": 0.8592223289634427
+     },
+     "solo_ratio": 1.0743677458195853,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 0,
+       "median_ns": 9448.0,
+       "max_ns": 14237
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 2,
+       "median_ns": 9623.0,
+       "max_ns": 1380967
+      }
+     },
+     "skew_failures": []
+    },
+    {
+     "restart": 1,
+     "turnover": true,
+     "compression": true,
+     "both": true,
+     "interval_ns": {
+      "gfx": 610235.9090909091,
+      "ptx": 690307.4545454546,
+      "gp": 1237748.8636363635,
+      "pg": 1237595.4090909092,
+      "dual_gp": 844245.5454545454,
+      "dual_pg": 834988.1363636364
+     },
+     "tiny_medians_ns": {
+      "gfx": 33323.0,
+      "ptx": 44103.0
+     },
+     "compression_overhead_sensitivity": true,
+     "medians_ns": {
+      "gfx": 397928.0,
+      "ptx": 377224.5,
+      "gp": 769107.0,
+      "pg": 774156.0,
+      "dual_gp": 407557.0,
+      "dual_pg": 404355.5
+     },
+     "dual_over_serial": 0.5299093624164128,
+     "dual_over_sum": 0.5257765407452082,
+     "serial_over_sum": {
+      "gp": 0.9922008895023883,
+      "pg": 0.9987144465121379
+     },
+     "solo_ratio": 1.0548837628520946,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 9733.0,
+       "max_ns": 1615669
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 9794.0,
+       "max_ns": 2691683
+      }
+     },
+     "skew_failures": []
+    },
+    {
+     "restart": 2,
+     "turnover": true,
+     "compression": true,
+     "both": true,
+     "interval_ns": {
+      "gfx": 610606.1818181818,
+      "ptx": 688765.0,
+      "gp": 1238275.8181818181,
+      "pg": 1236527.0454545454,
+      "dual_gp": 844766.5909090909,
+      "dual_pg": 837114.4545454546
+     },
+     "tiny_medians_ns": {
+      "gfx": 33227.5,
+      "ptx": 43732.0
+     },
+     "compression_overhead_sensitivity": true,
+     "medians_ns": {
+      "gfx": 397222.0,
+      "ptx": 375566.5,
+      "gp": 777267.0,
+      "pg": 778138.5,
+      "dual_gp": 409595.5,
+      "dual_pg": 400227.5
+     },
+     "dual_over_serial": 0.5269688536886296,
+     "dual_over_sum": 0.5300227681959553,
+     "serial_over_sum": {
+      "gp": 1.0057952466942766,
+      "pg": 1.0069229808673394
+     },
+     "solo_ratio": 1.057660893610053,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 9888.5,
+       "max_ns": 1162427
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 0,
+       "median_ns": 9843.0,
+       "max_ns": 12263
+      }
+     },
+     "skew_failures": []
+    },
+    {
+     "restart": 3,
+     "turnover": true,
+     "compression": true,
+     "both": true,
+     "interval_ns": {
+      "gfx": 601784.5909090909,
+      "ptx": 687293.0909090909,
+      "gp": 1233927.1818181819,
+      "pg": 1233760.9545454546,
+      "dual_gp": 828601.1818181818,
+      "dual_pg": 835455.4090909091
+     },
+     "tiny_medians_ns": {
+      "gfx": 35416.5,
+      "ptx": 35506.5
+     },
+     "compression_overhead_sensitivity": true,
+     "medians_ns": {
+      "gfx": 394978.0,
+      "ptx": 369505.0,
+      "gp": 762474.0,
+      "pg": 762905.0,
+      "dual_gp": 394056.0,
+      "dual_pg": 398219.0
+     },
+     "dual_over_serial": 0.5222722348565328,
+     "dual_over_sum": 0.5208997453180777,
+     "serial_over_sum": {
+      "gp": 0.9973720802163031,
+      "pg": 0.9979358599210185
+     },
+     "solo_ratio": 1.068938174043653,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 0,
+       "median_ns": 9738.0,
+       "max_ns": 17523
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 0,
+       "median_ns": 9748.0,
+       "max_ns": 12313
+      }
+     },
+     "skew_failures": []
+    },
+    {
+     "restart": 4,
+     "turnover": true,
+     "compression": true,
+     "both": true,
+     "interval_ns": {
+      "gfx": 601944.8181818182,
+      "ptx": 681083.2727272727,
+      "gp": 1225093.2727272727,
+      "pg": 1224854.2272727273,
+      "dual_gp": 823211.0454545454,
+      "dual_pg": 829294.7272727273
+     },
+     "tiny_medians_ns": {
+      "gfx": 34545.0,
+      "ptx": 35165.5
+     },
+     "compression_overhead_sensitivity": true,
+     "medians_ns": {
+      "gfx": 394417.0,
+      "ptx": 369475.0,
+      "gp": 762143.5,
+      "pg": 762129.0,
+      "dual_gp": 393855.0,
+      "dual_pg": 397718.0
+     },
+     "dual_over_serial": 0.5218512876429056,
+     "dual_over_sum": 0.5206468977289983,
+     "serial_over_sum": {
+      "gp": 0.9977110638676672,
+      "pg": 0.9976920821267928
+     },
+     "solo_ratio": 1.0675065971987279,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 9428.0,
+       "max_ns": 1317097
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 9628.0,
+       "max_ns": 2932826
+      }
+     },
+     "skew_failures": []
+    }
+   ]
+  },
+  "native": {
+   "status": {
+    "turnover": "Valid",
+    "compression": "Valid",
+    "both": "Valid"
+   },
+   "restarts_meeting": {
+    "turnover": 5,
+    "compression": 0,
+    "both": 0
+   },
+   "every_restart": {
+    "turnover": true,
+    "compression": false,
+    "both": false
+   },
+   "reasons": [],
+   "skew_reasons": [],
+   "processes": [
+    {
+     "restart": 0,
+     "turnover": true,
+     "compression": false,
+     "both": false,
+     "interval_ns": {
+      "gfx": 622518.5454545454,
+      "ptx": 655236.9090909091,
+      "gp": 1521316.3181818181,
+      "pg": 1518867.5909090908,
+      "dual_gp": 1496951.0,
+      "dual_pg": 1511011.0454545454
+     },
+     "tiny_medians_ns": {
+      "gfx": 179082.0,
+      "ptx": 162125.0
+     },
+     "compression_overhead_sensitivity": false,
+     "medians_ns": {
+      "gfx": 379238.0,
+      "ptx": 346802.0,
+      "gp": 1043137.0,
+      "pg": 1024972.5,
+      "dual_gp": 1028995.5,
+      "dual_pg": 1014353.0
+     },
+     "dual_over_serial": 1.003924983353212,
+     "dual_over_sum": 1.4172710869924523,
+     "serial_over_sum": {
+      "gp": 1.4367486639854554,
+      "pg": 1.4117300699685968
+     },
+     "solo_ratio": 1.0935288723825123,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 13470.0,
+       "max_ns": 2631690
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 0,
+       "median_ns": 13189.5,
+       "max_ns": 21631
+      }
+     },
+     "skew_failures": []
+    },
+    {
+     "restart": 1,
+     "turnover": true,
+     "compression": false,
+     "both": false,
+     "interval_ns": {
+      "gfx": 616458.5,
+      "ptx": 656152.3181818182,
+      "gp": 1521199.7272727273,
+      "pg": 1527388.2272727273,
+      "dual_gp": 1501823.2727272727,
+      "dual_pg": 1511284.2727272727
+     },
+     "tiny_medians_ns": {
+      "gfx": 168056.5,
+      "ptx": 162981.0
+     },
+     "compression_overhead_sensitivity": false,
+     "medians_ns": {
+      "gfx": 378797.5,
+      "ptx": 346817.0,
+      "gp": 1039715.5,
+      "pg": 1024797.5,
+      "dual_gp": 1028955.5,
+      "dual_pg": 1014303.0
+     },
+     "dual_over_serial": 1.0040573869471774,
+     "dual_over_sum": 1.4180470483982885,
+     "serial_over_sum": {
+      "gp": 1.4328758590132915,
+      "pg": 1.4123167329208555
+     },
+     "solo_ratio": 1.0922114544558081,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 0,
+       "median_ns": 13275.0,
+       "max_ns": 20950
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 13280.0,
+       "max_ns": 56086
+      }
+     },
+     "skew_failures": []
+    },
+    {
+     "restart": 2,
+     "turnover": true,
+     "compression": false,
+     "both": false,
+     "interval_ns": {
+      "gfx": 584833.0909090909,
+      "ptx": 655232.3636363636,
+      "gp": 1502688.5909090908,
+      "pg": 1494642.5,
+      "dual_gp": 1494275.0,
+      "dual_pg": 1482287.9090909092
+     },
+     "tiny_medians_ns": {
+      "gfx": 167535.5,
+      "ptx": 162445.5
+     },
+     "compression_overhead_sensitivity": false,
+     "medians_ns": {
+      "gfx": 378587.5,
+      "ptx": 346892.5,
+      "gp": 1029421.0,
+      "pg": 1024297.0,
+      "dual_gp": 1029236.0,
+      "dual_pg": 1013927.0
+     },
+     "dual_over_serial": 1.004821843664484,
+     "dual_over_sum": 1.41869658708717,
+     "serial_over_sum": {
+      "gp": 1.418951590671004,
+      "pg": 1.4118886805976734
+     },
+     "solo_ratio": 1.0913683633978826,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 0,
+       "median_ns": 12874.5,
+       "max_ns": 16681
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 13014.0,
+       "max_ns": 2913189
+      }
+     },
+     "skew_failures": []
+    },
+    {
+     "restart": 3,
+     "turnover": true,
+     "compression": false,
+     "both": false,
+     "interval_ns": {
+      "gfx": 598376.8181818182,
+      "ptx": 655147.2272727273,
+      "gp": 1509627.9545454546,
+      "pg": 1490709.6818181819,
+      "dual_gp": 1501214.4545454546,
+      "dual_pg": 1493964.4090909092
+     },
+     "tiny_medians_ns": {
+      "gfx": 167675.0,
+      "ptx": 162295.5
+     },
+     "compression_overhead_sensitivity": false,
+     "medians_ns": {
+      "gfx": 378502.0,
+      "ptx": 346677.5,
+      "gp": 1029762.0,
+      "pg": 1024251.5,
+      "dual_gp": 1028950.5,
+      "dual_pg": 1013992.5
+     },
+     "dual_over_serial": 1.0045877404133652,
+     "dual_over_sum": 1.41889077118148,
+     "serial_over_sum": {
+      "gp": 1.4200098044691003,
+      "pg": 1.4124109961740507
+     },
+     "solo_ratio": 1.0917985736022673,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 0,
+       "median_ns": 12714.0,
+       "max_ns": 14557
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 12934.5,
+       "max_ns": 2778616
+      }
+     },
+     "skew_failures": []
+    },
+    {
+     "restart": 4,
+     "turnover": true,
+     "compression": false,
+     "both": false,
+     "interval_ns": {
+      "gfx": 587367.9090909091,
+      "ptx": 655085.7272727273,
+      "gp": 1501435.7727272727,
+      "pg": 1496144.4090909092,
+      "dual_gp": 1507800.9090909092,
+      "dual_pg": 1485896.0454545454
+     },
+     "tiny_medians_ns": {
+      "gfx": 167630.0,
+      "ptx": 162225.0
+     },
+     "compression_overhead_sensitivity": false,
+     "medians_ns": {
+      "gfx": 378692.0,
+      "ptx": 346902.0,
+      "gp": 1029486.5,
+      "pg": 1024441.5,
+      "dual_gp": 1029381.0,
+      "dual_pg": 1014137.0
+     },
+     "dual_over_serial": 1.004821651602361,
+     "dual_over_sum": 1.4186735281714016,
+     "serial_over_sum": {
+      "gp": 1.4188189262866011,
+      "pg": 1.4118660021995773
+     },
+     "solo_ratio": 1.0916397138096638,
+     "skew": {
+      "dual_gp": {
+       "rows": 72,
+       "rows_over_limit": 0,
+       "median_ns": 13044.0,
+       "max_ns": 18886
+      },
+      "dual_pg": {
+       "rows": 72,
+       "rows_over_limit": 1,
+       "median_ns": 13084.0,
+       "max_ns": 3092958
+      }
+     },
+     "skew_failures": []
+    }
+   ]
+  }
+ },
+ "scope": "Host-clock turnover bound and elapsed-time comparison only. Forced serial arms can pass turnover too. It proves no concurrency and no preemption at dispatch boundaries."
+}

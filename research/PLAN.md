@@ -51,3 +51,12 @@ The user authorized continuing the experiments with bounded routine GPU jobs. [E
 - **Next measurement:** obtain a second, GL-side measure of productive work. First qualify the fragment clock's scope and rate; the advertised local clock cannot be presumed comparable to CUDA. A release-phase sweep can separately challenge the ~2 ms cadence but cannot certify sharing. Do not use system-wide collection to fill the gap without site clearance.
 - **Mechanism:** [the two Vulkan CIG gates](SUPPORT.md) failed on the tested device. Recheck on a different authorized stack before considering [Zink](VUDA.md); no Mesa build is warranted here for CIG. Vulkan-recorded CUDA kernels are a possible *separate* control, not a route for unmodified framework streams. VUDA v2 is conceptually less tied to Vulkan queue provisioning than v1, but still lacks an approved implementation path. Keep native OpenGL as the target.
 - **Comparison gate:** an enabled candidate still needs two-sided execution evidence, exact output checks and its own matched async reference. Measure placement, per-side latency, aggregate performance and eventually learning outcomes separately.
+
+## Next direction after E03–E05
+
+2026-12-29. One comparator milestone is closed; this supersedes the "Next measurement" item above. [E03](QUEUE.md#outcomes) was inconclusive despite working dispatch. [E04](LAUNCH.md#outcomes) found a candidate contrast in all five pairs: PTX embedded in the Vulkan device compresses, CUDA from its own context does not. [E05](BURSTS.md#outcomes) turnover passed even when forced serial, so it is not concurrency evidence; only embedded compressed. This is not proof of simultaneous issue or of context causation, and not a native-GL result.
+
+1. **Supported native scheduling-domain path first.** Keep E04's embedded arm as the positive comparison a candidate has to approach with native CUDA.
+2. **Gate on a new environment.** On an authorized EPFL environment: confirm permission and whether the GPU is passed through or virtualized, then check the [CIG attribute and external compute queue](SUPPORT.md) together. Access to the RTX VM is pending.
+3. **Translated OpenGL is its own gate.** A Vulkan CIG result does not carry to GL through [Zink](VUDA.md); check rendering correctness and participation separately. Native NVIDIA GL stays the target.
+4. **Not on this evidence:** unapproved VUDA-style work, reruns of the stock cadence studies, or LIBERO/RLinf integration.

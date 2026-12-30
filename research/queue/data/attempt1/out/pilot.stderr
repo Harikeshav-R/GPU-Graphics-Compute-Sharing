@@ -1,0 +1,5 @@
+host: uuid_match=1
+host: device="NVIDIA A100-PCIE-40GB" api=1.4.312 driver=2434253120 loader=1.4.304
+host: ext_revision=2 header_revision=2
+host: cc=8.2
+host: gate failed: compute capability 8.0

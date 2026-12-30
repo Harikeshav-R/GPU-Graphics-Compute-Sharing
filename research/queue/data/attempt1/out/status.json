@@ -1,0 +1,20 @@
+{
+ "complete": false,
+ "error": "host closed stdout",
+ "processes": [
+  {
+   "name": "pilot",
+   "clocks_before": {
+    "exit": 0,
+    "output": "timestamp, name, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, mig.mode.current\n2026/12/29 18:45:52.441, NVIDIA A100-PCIE-40GB, 580.95.05, P0, 810 MHz, 1215 MHz, 46.85 W, 24, Disabled"
+   },
+   "argv": [
+    "./host",
+    "16",
+    "16"
+   ],
+   "exit": 2,
+   "rows": 0
+  }
+ ]
+}
