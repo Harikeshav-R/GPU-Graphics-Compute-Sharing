@@ -1,0 +1,1313 @@
+{
+ "verdict": "selector-associated-loss",
+ "gates": {
+  "seed": true,
+  "base_revision": true,
+  "preflight": true,
+  "discovery": true,
+  "library_trust": true,
+  "cuda_mask": true,
+  "no_inherited_loader_variable": true,
+  "complete": true,
+  "ld_library_path_inherited": true,
+  "rows_24_unique_ordered": true,
+  "every_row_valid": true
+ },
+ "artifacts": {
+  "SHA256SUMS": true,
+  "tar_equals_manifest": true,
+  "run_records_manifest": true,
+  "run_records_probe": true,
+  "submitted_record_equals_staged": true,
+  "local_code_equals_staged": true
+ },
+ "primary_L0V1Z1_available_E012": [
+  true,
+  false,
+  true
+ ],
+ "e13r_closest_L0V1Z1E1": {
+  "endpoint": "instance-failed",
+  "instance_result": -9,
+  "enumerate_result": null,
+  "device_count": null,
+  "matched_count": null,
+  "nvidia_count": null
+ },
+ "default_like_L1V0Z0E0": {
+  "endpoint": "available",
+  "instance_result": 0,
+  "enumerate_result": 0,
+  "device_count": 3,
+  "matched_count": 1,
+  "nvidia_count": 2
+ },
+ "endpoint_counts": {
+  "available": 16,
+  "gpu-missing": 4,
+  "instance-failed": 4
+ },
+ "strict_single_device_arms": 0,
+ "available_device_counts": [
+  2,
+  3
+ ],
+ "default_vs_nvidia_only": {
+  "E0": {
+   "V0": [
+    {
+     "device_count": 3,
+     "endpoint": "available",
+     "enumerate_result": 0,
+     "instance_result": 0,
+     "matched_count": 1,
+     "nvidia_count": 2
+    }
+   ],
+   "V1": [
+    {
+     "device_count": 2,
+     "endpoint": "available",
+     "enumerate_result": 0,
+     "instance_result": 0,
+     "matched_count": 1,
+     "nvidia_count": 2
+    }
+   ]
+  },
+  "E1": {
+   "V0": [
+    {
+     "device_count": 1,
+     "endpoint": "gpu-missing",
+     "enumerate_result": 0,
+     "instance_result": 0,
+     "matched_count": 0,
+     "nvidia_count": 0
+    }
+   ],
+   "V1": [
+    {
+     "device_count": null,
+     "endpoint": "instance-failed",
+     "enumerate_result": null,
+     "instance_result": -9,
+     "matched_count": null,
+     "nvidia_count": null
+    }
+   ]
+  },
+  "E2": {
+   "V0": [
+    {
+     "device_count": 3,
+     "endpoint": "available",
+     "enumerate_result": 0,
+     "instance_result": 0,
+     "matched_count": 1,
+     "nvidia_count": 2
+    }
+   ],
+   "V1": [
+    {
+     "device_count": 2,
+     "endpoint": "available",
+     "enumerate_result": 0,
+     "instance_result": 0,
+     "matched_count": 1,
+     "nvidia_count": 2
+    }
+   ]
+  }
+ },
+ "contrasts": {
+  "L:0-1": {
+   "pairs": 12,
+   "differ": 0,
+   "differing": []
+  },
+  "V:0-1": {
+   "pairs": 12,
+   "differ": 12,
+   "differing": [
+    {
+     "at": {
+      "L": 0,
+      "Z": 0,
+      "E": 0
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "Z": 0,
+      "E": 1
+     },
+     "0": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "Z": 0,
+      "E": 2
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "Z": 1,
+      "E": 0
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "Z": 1,
+      "E": 1
+     },
+     "0": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "Z": 1,
+      "E": 2
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "Z": 0,
+      "E": 0
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "Z": 0,
+      "E": 1
+     },
+     "0": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "Z": 0,
+      "E": 2
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "Z": 1,
+      "E": 0
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "Z": 1,
+      "E": 1
+     },
+     "0": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "Z": 1,
+      "E": 2
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    }
+   ]
+  },
+  "Z:0-1": {
+   "pairs": 12,
+   "differ": 0,
+   "differing": []
+  },
+  "E:0-1": {
+   "pairs": 8,
+   "differ": 8,
+   "differing": [
+    {
+     "at": {
+      "L": 0,
+      "V": 0,
+      "Z": 0
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "V": 0,
+      "Z": 1
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "V": 1,
+      "Z": 0
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "V": 1,
+      "Z": 1
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "V": 0,
+      "Z": 0
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "V": 0,
+      "Z": 1
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "V": 1,
+      "Z": 0
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "V": 1,
+      "Z": 1
+     },
+     "0": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     }
+    }
+   ]
+  },
+  "E:0-2": {
+   "pairs": 8,
+   "differ": 0,
+   "differing": []
+  },
+  "E:1-2": {
+   "pairs": 8,
+   "differ": 8,
+   "differing": [
+    {
+     "at": {
+      "L": 0,
+      "V": 0,
+      "Z": 0
+     },
+     "1": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     },
+     "2": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "V": 0,
+      "Z": 1
+     },
+     "1": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     },
+     "2": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "V": 1,
+      "Z": 0
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     },
+     "2": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 0,
+      "V": 1,
+      "Z": 1
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     },
+     "2": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "V": 0,
+      "Z": 0
+     },
+     "1": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     },
+     "2": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "V": 0,
+      "Z": 1
+     },
+     "1": {
+      "endpoint": "gpu-missing",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 1,
+      "matched_count": 0,
+      "nvidia_count": 0
+     },
+     "2": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 3,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "V": 1,
+      "Z": 0
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     },
+     "2": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    },
+    {
+     "at": {
+      "L": 1,
+      "V": 1,
+      "Z": 1
+     },
+     "1": {
+      "endpoint": "instance-failed",
+      "instance_result": -9,
+      "enumerate_result": null,
+      "device_count": null,
+      "matched_count": null,
+      "nvidia_count": null
+     },
+     "2": {
+      "endpoint": "available",
+      "instance_result": 0,
+      "enumerate_result": 0,
+      "device_count": 2,
+      "matched_count": 1,
+      "nvidia_count": 2
+     }
+    }
+   ]
+  }
+ },
+ "table": [
+  {
+   "L": 0,
+   "V": 0,
+   "Z": 0,
+   "E": 0,
+   "index": 1,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 3,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 0,
+   "V": 0,
+   "Z": 0,
+   "E": 1,
+   "index": 21,
+   "endpoint": "gpu-missing",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 1,
+   "matched_count": 0,
+   "nvidia_count": 0,
+   "strict_single_device": false,
+   "errors": 1,
+   "warnings": 0,
+   "matched": null
+  },
+  {
+   "L": 0,
+   "V": 0,
+   "Z": 0,
+   "E": 2,
+   "index": 0,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 3,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 0,
+   "V": 0,
+   "Z": 1,
+   "E": 0,
+   "index": 5,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 3,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 0,
+   "V": 0,
+   "Z": 1,
+   "E": 1,
+   "index": 11,
+   "endpoint": "gpu-missing",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 1,
+   "matched_count": 0,
+   "nvidia_count": 0,
+   "strict_single_device": false,
+   "errors": 1,
+   "warnings": 0,
+   "matched": null
+  },
+  {
+   "L": 0,
+   "V": 0,
+   "Z": 1,
+   "E": 2,
+   "index": 20,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 3,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 0,
+   "V": 1,
+   "Z": 0,
+   "E": 0,
+   "index": 2,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 2,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 0,
+   "V": 1,
+   "Z": 0,
+   "E": 1,
+   "index": 14,
+   "endpoint": "instance-failed",
+   "instance_result": -9,
+   "enumerate_result": null,
+   "device_count": null,
+   "matched_count": null,
+   "nvidia_count": null,
+   "strict_single_device": false,
+   "errors": 2,
+   "warnings": 0,
+   "matched": null
+  },
+  {
+   "L": 0,
+   "V": 1,
+   "Z": 0,
+   "E": 2,
+   "index": 16,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 2,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 0,
+   "V": 1,
+   "Z": 1,
+   "E": 0,
+   "index": 6,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 2,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 0,
+   "V": 1,
+   "Z": 1,
+   "E": 1,
+   "index": 10,
+   "endpoint": "instance-failed",
+   "instance_result": -9,
+   "enumerate_result": null,
+   "device_count": null,
+   "matched_count": null,
+   "nvidia_count": null,
+   "strict_single_device": false,
+   "errors": 2,
+   "warnings": 0,
+   "matched": null
+  },
+  {
+   "L": 0,
+   "V": 1,
+   "Z": 1,
+   "E": 2,
+   "index": 4,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 2,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 1,
+   "V": 0,
+   "Z": 0,
+   "E": 0,
+   "index": 7,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 3,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 1,
+   "V": 0,
+   "Z": 0,
+   "E": 1,
+   "index": 18,
+   "endpoint": "gpu-missing",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 1,
+   "matched_count": 0,
+   "nvidia_count": 0,
+   "strict_single_device": false,
+   "errors": 1,
+   "warnings": 0,
+   "matched": null
+  },
+  {
+   "L": 1,
+   "V": 0,
+   "Z": 0,
+   "E": 2,
+   "index": 22,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 3,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 1,
+   "V": 0,
+   "Z": 1,
+   "E": 0,
+   "index": 19,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 3,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 1,
+   "V": 0,
+   "Z": 1,
+   "E": 1,
+   "index": 9,
+   "endpoint": "gpu-missing",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 1,
+   "matched_count": 0,
+   "nvidia_count": 0,
+   "strict_single_device": false,
+   "errors": 1,
+   "warnings": 0,
+   "matched": null
+  },
+  {
+   "L": 1,
+   "V": 0,
+   "Z": 1,
+   "E": 2,
+   "index": 12,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 3,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 1,
+   "V": 1,
+   "Z": 0,
+   "E": 0,
+   "index": 13,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 2,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 1,
+   "V": 1,
+   "Z": 0,
+   "E": 1,
+   "index": 15,
+   "endpoint": "instance-failed",
+   "instance_result": -9,
+   "enumerate_result": null,
+   "device_count": null,
+   "matched_count": null,
+   "nvidia_count": null,
+   "strict_single_device": false,
+   "errors": 2,
+   "warnings": 0,
+   "matched": null
+  },
+  {
+   "L": 1,
+   "V": 1,
+   "Z": 0,
+   "E": 2,
+   "index": 17,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 2,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 1,
+   "V": 1,
+   "Z": 1,
+   "E": 0,
+   "index": 8,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 2,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  },
+  {
+   "L": 1,
+   "V": 1,
+   "Z": 1,
+   "E": 1,
+   "index": 3,
+   "endpoint": "instance-failed",
+   "instance_result": -9,
+   "enumerate_result": null,
+   "device_count": null,
+   "matched_count": null,
+   "nvidia_count": null,
+   "strict_single_device": false,
+   "errors": 2,
+   "warnings": 0,
+   "matched": null
+  },
+  {
+   "L": 1,
+   "V": 1,
+   "Z": 1,
+   "E": 2,
+   "index": 23,
+   "endpoint": "available",
+   "instance_result": 0,
+   "enumerate_result": 0,
+   "device_count": 2,
+   "matched_count": 1,
+   "nvidia_count": 2,
+   "strict_single_device": false,
+   "errors": 0,
+   "warnings": 0,
+   "matched": {
+    "driver_info": "580.95.05",
+    "driver_name": "NVIDIA",
+    "physical_device_drm": true,
+    "render_advertised": true,
+    "render_matches": true
+   }
+  }
+ ],
+ "inputs_sha256": {
+  "run.json": "409bebacf940a40abb4a5b9ce1d840a105785d091fa2293a45949291b4a9d256",
+  "e13a/result.json": "fab1c8bffc606b3f26a52d5da7dcb70a2b80efb27510f0e5bc2562ef5edd588f",
+  "reduce.py": "b74b02327d4493aca0830225d4f6fd009966b98dacf605f9bb24059a38bc56d6"
+ }
+}

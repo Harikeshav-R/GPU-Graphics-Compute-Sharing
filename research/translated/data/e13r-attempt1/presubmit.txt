@@ -1,0 +1,30 @@
+2026-12-30T06:16:06Z
+## manifest
+TRANSLATED.md: OK
+translated/job.sh: OK
+translated/run.py: OK
+translated/assess.py: OK
+translated/build.sh: OK
+translated/guard.cpp: OK
+translated/probe.hpp: OK
+translated/render.cpp: OK
+ZINK.md: OK
+zink/job.sh: OK
+zink/run.py: OK
+zink/device.py: OK
+zink/libraries.py: OK
+zink/data/e13a-attempt1/manifest.sha256: OK
+base-revision: OK
+## env
+launcher-refused variables: none set; BASH_ENV: site Lmod init, unwritable; LD_LIBRARY_PATH entries=12, all absolute
+## scheduler, project, partition
+own queue: 0
+prior e13r jobs: 0
+project status ACTIVE type CLASSROOM balance sufficient True
+debug-nextgen: up 1:00:00
+SLURM_VERSION=26.05.6
+ConstrainDevices=yes
+## submit
+Submitted batch job <withheld>
+submit exit: 0
+probe after submit: 74ed7bacade35ca80224f4e8c128be0ffbcefe627158d20fa01a4517d67c5689  probe

@@ -1,0 +1,8 @@
+guard.args=ok
+guard.env=ok
+guard.cuda_device_count=1
+guard.cuda_uuid=obtained
+guard.pci_vendor=nvidia
+guard.render_node=match
+guard.stop=vk-instance
+probe.result=fail

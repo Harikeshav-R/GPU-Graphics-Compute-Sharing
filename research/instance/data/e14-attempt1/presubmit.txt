@@ -1,0 +1,36 @@
+2026-12-30T06:27:30Z
+## manifest
+INSTANCE.md: OK
+instance/job.sh: OK
+instance/run.py: OK
+instance/assess.py: OK
+instance/build.sh: OK
+instance/probe.cpp: OK
+translated/run.py: OK
+translated/data/e13r-attempt1/manifest.sha256: OK
+ZINK.md: OK
+zink/job.sh: OK
+zink/run.py: OK
+zink/device.py: OK
+zink/libraries.py: OK
+zink/data/e13a-attempt1/manifest.sha256: OK
+base-revision: OK
+## env
+launcher-refused and display variables: none set; BASH_ENV: site Lmod init, unwritable; LD_LIBRARY_PATH entries=12, all absolute
+## driver files (login)
+/usr/share/glvnd/egl_vendor.d/50_mesa.json root, unwritable, sha256 prefix cd3881df4227c13c
+/usr/share/glvnd/egl_vendor.d/10_nvidia.json root, unwritable, sha256 prefix 9e6f14afaa752337
+/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json root, unwritable, sha256 prefix 85a8b7e33478dfc8
+/usr/lib64/libGLX_nvidia.so.0 root, unwritable, sha256 prefix ffcafdde84c33cd1
+## scheduler, project, partition
+own queue: 0
+prior e14 jobs: 0
+project status ACTIVE type CLASSROOM balance sufficient True
+debug-nextgen: up 1:00:00
+SLURM_VERSION=26.05.6
+ConstrainDevices=yes
+## submit
+Submitted batch job <withheld>
+submit exit: 0
+probe after submit: afd43bb4a4e918f5bea7ee75006ae2146e4975f88eb9777da39e9b9d63550590  probe
+build warnings/errors: 0

@@ -1,0 +1,31 @@
+{
+ "discovery_decision": "pass",
+ "discovery_reason": "both-inventories-passed",
+ "e13a_original_decision": "inconclusive",
+ "environment": {
+  "cuda_visible_devices_set": true,
+  "ld_library_path_was_set": true,
+  "loader_variables_set": []
+ },
+ "gate3_enabled": false,
+ "gates": {
+  "correctness": "not-reached",
+  "discovery": "pass",
+  "egl_init": "not-reached",
+  "gl_identity": "not-reached",
+  "hardware": "fail",
+  "preflight": "pass"
+ },
+ "not_shown": [
+  "simultaneous execution",
+  "unchanged CUDA programs",
+  "CUDA and GL reaching one VkDevice",
+  "performance"
+ ],
+ "reason": "vk-instance",
+ "schema": 1,
+ "stage_manifest_sha256": "d16f6fa3835860b9eda78f3a0a3916c77e6f19298f35c796134866cda90b8dff",
+ "study": "e13r",
+ "verdict": "hardware-gate-stop"
+}
+assess exit 0

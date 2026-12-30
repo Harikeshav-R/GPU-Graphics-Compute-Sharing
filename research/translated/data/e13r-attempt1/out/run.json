@@ -1,0 +1,39 @@
+{
+ "discovery": {
+  "decision": "pass",
+  "exit_status": 0,
+  "result_sha256": "fab1c8bffc606b3f26a52d5da7dcb70a2b80efb27510f0e5bc2562ef5edd588f",
+  "stray_bytes": 0,
+  "timed_out": false
+ },
+ "environment": {
+  "cuda_visible_devices_set": true,
+  "ld_library_path_was_set": true,
+  "loader_variables_set": []
+ },
+ "icd_library": {
+  "package": "nvidia-driver-libs 580.95.05-1.el9 x86_64",
+  "realpath": "/usr/lib64/libGLX_nvidia.so.580.95.05",
+  "reason": "trusted",
+  "status": "pass"
+ },
+ "outcome": "probe-failed",
+ "preflight": {
+  "failed": [],
+  "status": "pass"
+ },
+ "probe": {
+  "exit_status": 1,
+  "launched": true,
+  "stderr_bytes": 0,
+  "stdout_sha256": "3ff5b62b9c845512038d75b7248ab56f66957b0e7bfefde73509d254724b3cb5",
+  "stdout_withheld": false,
+  "timed_out": false
+ },
+ "probe_sha256": "74ed7bacade35ca80224f4e8c128be0ffbcefe627158d20fa01a4517d67c5689",
+ "reason": "probe-exit-nonzero",
+ "schema": 1,
+ "stage": "complete",
+ "stage_manifest_sha256": "d16f6fa3835860b9eda78f3a0a3916c77e6f19298f35c796134866cda90b8dff",
+ "study": "e13r"
+}

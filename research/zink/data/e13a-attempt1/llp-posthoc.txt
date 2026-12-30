@@ -1,0 +1,15 @@
+# POST HOC, after collection; login node, not the compute job. Does not change the frozen decision.
+# LD_LIBRARY_PATH entries of a clean login shell, and ELF class of each name result.json lists as shadowed.
+entry 1 class=apps libc=absent system-dir=no literal=withheld
+entry 2 class=apps libc=absent system-dir=no literal=withheld
+entry 3 class=apps libc=absent system-dir=no literal=withheld
+entry 4 class=apps libc=absent system-dir=no literal=withheld
+entry 5 class=apps libc=absent system-dir=no literal=withheld
+entry 6 class=apps libc=absent system-dir=no literal=withheld
+entry 7 class=apps libc=absent system-dir=no literal=withheld
+entry 8 class=apps libc=absent system-dir=no literal=withheld
+entry 9 class=apps libc=absent system-dir=no literal=withheld
+entry 10 class=apps libc=absent system-dir=no literal=withheld
+entry 11 class=other libc=different system-dir=no literal=/usr/lib
+entry 12 class=other libc=absent system-dir=no literal=/usr/lib/ucx
+entry 11 ELFCLASS32: 36 names: libEGL.so.1 libEGL_mesa.so.0 libGLdispatch.so.0 libLLVM.so.19.1 libX11-xcb.so.1 libXau.so.6 libc.so.6 libdrm.so.2 libdrm_amdgpu.so.1 libdrm_radeon.so.1 libedit.so.0 libelf.so.1 libexpat.so.1 libffi.so.8 libgallium-24.2.8.so libgbm.so.1 libgcc_s.so.1 libglapi.so.0 liblzma.so.5 libm.so.6 libstdc++.so.6 libtinfo.so.6 libwayland-client.so.0 libwayland-server.so.0 libxcb-dri2.so.0 libxcb-dri3.so.0 libxcb-present.so.0 libxcb-randr.so.0 libxcb-shm.so.0 libxcb-sync.so.1 libxcb-xfixes.so.0 libxcb.so.1 libxml2.so.2 libxshmfence.so.1 libz.so.1 libzstd.so.1 

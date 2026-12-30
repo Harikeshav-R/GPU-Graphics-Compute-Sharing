@@ -1,0 +1,16 @@
+# Private account, login, remote directory and job ID are replaced by <...>.
+# workstation, in research
+bash translated/job.sh stage NEWDIR/tree f494aabf83746576481a5ac05215fd29b9edb5e3
+# in NEWDIR/tree: every file in manifest.sha256, plus the manifest
+COPYFILE_DISABLE=1 tar --no-mac-metadata --no-xattrs --uid 0 --gid 0 --uname '' --gname '' -cf ../stage.tar <files> manifest.sha256
+# ssh: BatchMode=yes, StrictHostKeyChecking=yes, pinned UserKnownHostsFile, no forwarding
+ssh <login> "cd <remote>/stage && umask 077 && tar --no-same-owner -xpf - && sha256sum -c manifest.sha256" < stage.tar
+# separate copy <remote>/buildcheck, before review close: bash build.sh (exit 0, no warnings)
+# one fresh 'bash -ls' login shell: gates (output in presubmit.txt), then in <remote>/stage/translated, once
+ACCOUNT=<account> bash job.sh submit
+# after the queue drained
+sacct -j <jobid> -n -P -o JobName,State,ExitCode,Elapsed,Timelimit,Partition,AllocTRES,Submit,Start,End
+# post.txt: manifest, probe and E13a hash checks; evidence hashes; file names; build.log size; queue and job counts
+# transfer back: translated/job.log, translated/out, post.txt only (private.* logs and probe stay on the cluster)
+# offline, in this directory
+python3 -B ../../assess.py out

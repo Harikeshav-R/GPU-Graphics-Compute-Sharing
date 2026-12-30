@@ -1,0 +1,14 @@
+# Private account, login, remote directory and job ID are replaced by <...>.
+# workstation, in research/zink
+bash job.sh stage NEWDIR/tree f494aabf83746576481a5ac05215fd29b9edb5e3
+# in NEWDIR/tree
+COPYFILE_DISABLE=1 tar --no-mac-metadata --no-xattrs --uid 0 --gid 0 --uname '' --gname '' -cf ../stage.tar \
+    ZINK.md base-revision manifest.sha256 zink/job.sh zink/run.py zink/device.py zink/libraries.py
+# ssh: BatchMode=yes, StrictHostKeyChecking=yes, pinned UserKnownHostsFile, no forwarding
+ssh <login> "cd <remote> && umask 077 && tar --no-same-owner -xpf - && sha256sum -c manifest.sha256" < stage.tar
+# one fresh 'bash -ls' login shell: gates (output in presubmit.txt), then in <remote>/zink, once
+ACCOUNT=<account> bash job.sh submit
+# after the queue drained
+sacct -j <jobid> -n -P -o JobName,State,ExitCode,Elapsed,Timelimit,Partition,AllocTRES,Submit,Start,End
+# post.txt (in <remote>): sha256sum -c manifest.sha256; file list; evidence hashes; own queue and e13a job counts
+# transfer back: tar -cf - post.txt zink/job.log zink/out zink/submitted

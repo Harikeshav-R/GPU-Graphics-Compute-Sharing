@@ -1,0 +1,52 @@
+## post-collection checks
+TRANSLATED.md: OK
+translated/job.sh: OK
+translated/run.py: OK
+translated/assess.py: OK
+translated/build.sh: OK
+translated/guard.cpp: OK
+translated/probe.hpp: OK
+translated/render.cpp: OK
+ZINK.md: OK
+zink/job.sh: OK
+zink/run.py: OK
+zink/device.py: OK
+zink/libraries.py: OK
+zink/data/e13a-attempt1/manifest.sha256: OK
+base-revision: OK
+d16f6fa3835860b9eda78f3a0a3916c77e6f19298f35c796134866cda90b8dff  manifest.sha256
+probe: OK
+74ed7bacade35ca80224f4e8c128be0ffbcefe627158d20fa01a4517d67c5689  probe
+ZINK.md: OK
+zink/job.sh: OK
+zink/run.py: OK
+zink/device.py: OK
+zink/libraries.py: OK
+## evidence hashes
+6ed59f4dce52ea562cd00afda36cde602b972e68f5a6ea330269fb1dcb19eab9  translated/job.log
+fab1c8bffc606b3f26a52d5da7dcb70a2b80efb27510f0e5bc2562ef5edd588f  translated/out/e13a/result.json
+3ff5b62b9c845512038d75b7248ab56f66957b0e7bfefde73509d254724b3cb5  translated/out/probe.stdout
+74e99ac7bc2c3e50b87df736a9d863da2969a03b7f209b246ec99b6e52954ba8  translated/out/run.json
+## translated files
+translated/assess.py
+translated/build.log
+translated/build.sh
+translated/guard.cpp
+translated/job.log
+translated/job.sh
+translated/out/e13a/result.json
+translated/out/probe.stdout
+translated/out/run.json
+translated/private.discovery.log
+translated/private.probe.err
+translated/private.probe.out
+translated/probe
+translated/probe.hpp
+translated/probe.sha256
+translated/render.cpp
+translated/run.py
+translated/submitted
+## build.log bytes
+0
+own queue: 0
+e13r jobs: 1

@@ -1,0 +1,25 @@
+## post-collection manifest check
+ZINK.md: OK
+zink/job.sh: OK
+zink/run.py: OK
+zink/device.py: OK
+zink/libraries.py: OK
+base-revision: OK
+718252a9aece39d4dd74d8a4936c0c4247007825cd4703933862fc5c4933aff8  manifest.sha256
+## files
+./ZINK.md
+./base-revision
+./manifest.sha256
+./post.txt
+./zink/device.py
+./zink/job.log
+./zink/job.sh
+./zink/libraries.py
+./zink/out/result.json
+./zink/run.py
+./zink/submitted
+## evidence hashes
+8479e7404f73ac8e183fb07298b0cb22cf1c5c94df5d262cd40b6e461238f61c  zink/job.log
+5447cb954d2bda43a5b949568de44da957595868cdb06869c653078faba7328c  zink/out/result.json
+own queue: 0
+e13a jobs: 1

@@ -1,0 +1,20 @@
+2026-12-30T06:05:36Z
+## manifest
+ZINK.md: OK
+zink/job.sh: OK
+zink/run.py: OK
+zink/device.py: OK
+zink/libraries.py: OK
+base-revision: OK
+## env
+LD_PRELOAD/LD_AUDIT/ENV/CUDA_VISIBLE_DEVICES/GPU_DEVICE_ORDINAL/SLURM job vars/SBATCH_*: unset; BASH_ENV: site Lmod init, unwritable; LD_LIBRARY_PATH entries=12, all absolute
+## scheduler and funds
+own queue: 0
+prior e13a jobs: 0
+project status ACTIVE type CLASSROOM balance sufficient True
+debug-nextgen: up 1:00:00
+SLURM_VERSION=26.05.6
+ConstrainDevices=yes
+## submit
+Submitted batch job <withheld>
+submit exit: 0

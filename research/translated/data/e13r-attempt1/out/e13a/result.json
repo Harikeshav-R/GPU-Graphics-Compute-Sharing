@@ -1,0 +1,493 @@
+{
+ "decision": "pass",
+ "device": {
+  "evidence": {
+   "allocation": {
+    "cuda_visible": "single-index",
+    "job_gpus": "single-index"
+   },
+   "cuda": {
+    "device_count": 1,
+    "pci_bus_id": "obtained",
+    "uuid": "obtained",
+    "visibility_token_match": "not-applicable"
+   },
+   "nvidia_smi": {
+    "driver_version": "580.95.05",
+    "gpu_model": "NVIDIA A100-PCIE-40GB",
+    "mig": "Disabled",
+    "pci_bus_id_match": true,
+    "uuid_match": true
+   },
+   "pci": {
+    "sysfs_dir": "directory",
+    "vendor": "0x10de"
+   },
+   "render_node": {
+    "fstat_match": true,
+    "lstat": "match",
+    "open": "ok",
+    "sysfs_dev": "obtained",
+    "sysfs_entries": 1
+   }
+  },
+  "identity_verified": true,
+  "reason": "assigned-render-node-opened",
+  "status": "pass"
+ },
+ "e13b_enabled": true,
+ "libraries": {
+  "evidence": {
+   "components": {
+    "egl_loader": {
+     "dependencies": [
+      {
+       "name": "libm.so.6",
+       "path": "/usr/lib64/libm.so.6"
+      },
+      {
+       "name": "libGLdispatch.so.0",
+       "path": "/usr/lib64/libGLdispatch.so.0.0.0"
+      },
+      {
+       "name": "libc.so.6",
+       "path": "/usr/lib64/libc.so.6"
+      }
+     ],
+     "links": [
+      [
+       "/usr/lib64/libEGL.so.1",
+       "libEGL.so.1.1.0"
+      ]
+     ],
+     "package": "libglvnd-egl 1.3.4-1.el9 x86_64",
+     "path": "/usr/lib64/libEGL.so.1",
+     "realpath": "/usr/lib64/libEGL.so.1.1.0",
+     "reason": "present",
+     "status": "pass"
+    },
+    "egl_manifest": {
+     "path": "/usr/share/glvnd/egl_vendor.d/50_mesa.json",
+     "reason": "present",
+     "status": "pass"
+    },
+    "egl_mesa": {
+     "dependencies": [
+      {
+       "name": "libgallium-24.2.8.so",
+       "path": "/usr/lib64/libgallium-24.2.8.so"
+      },
+      {
+       "name": "libgbm.so.1",
+       "path": "/usr/lib64/libgbm.so.1.0.0"
+      },
+      {
+       "name": "libglapi.so.0",
+       "path": "/usr/lib64/libglapi.so.0.0.0"
+      },
+      {
+       "name": "libexpat.so.1",
+       "path": "/usr/lib64/libexpat.so.1.8.10"
+      },
+      {
+       "name": "libX11-xcb.so.1",
+       "path": "/usr/lib64/libX11-xcb.so.1.0.0"
+      },
+      {
+       "name": "libxcb.so.1",
+       "path": "/usr/lib64/libxcb.so.1.1.0"
+      },
+      {
+       "name": "libxcb-dri2.so.0",
+       "path": "/usr/lib64/libxcb-dri2.so.0.0.0"
+      },
+      {
+       "name": "libxcb-randr.so.0",
+       "path": "/usr/lib64/libxcb-randr.so.0.1.0"
+      },
+      {
+       "name": "libxcb-xfixes.so.0",
+       "path": "/usr/lib64/libxcb-xfixes.so.0.0.0"
+      },
+      {
+       "name": "libxcb-shm.so.0",
+       "path": "/usr/lib64/libxcb-shm.so.0.0.0"
+      },
+      {
+       "name": "libdrm.so.2",
+       "path": "/usr/lib64/libdrm.so.2.123.0"
+      },
+      {
+       "name": "libwayland-client.so.0",
+       "path": "/usr/lib64/libwayland-client.so.0.21.0"
+      },
+      {
+       "name": "libwayland-server.so.0",
+       "path": "/usr/lib64/libwayland-server.so.0.21.0"
+      },
+      {
+       "name": "libxcb-dri3.so.0",
+       "path": "/usr/lib64/libxcb-dri3.so.0.0.0"
+      },
+      {
+       "name": "libxcb-present.so.0",
+       "path": "/usr/lib64/libxcb-present.so.0.0.0"
+      },
+      {
+       "name": "libxcb-sync.so.1",
+       "path": "/usr/lib64/libxcb-sync.so.1.0.0"
+      },
+      {
+       "name": "libxshmfence.so.1",
+       "path": "/usr/lib64/libxshmfence.so.1.0.0"
+      },
+      {
+       "name": "libm.so.6",
+       "path": "/usr/lib64/libm.so.6"
+      },
+      {
+       "name": "libc.so.6",
+       "path": "/usr/lib64/libc.so.6"
+      },
+      {
+       "name": "libLLVM.so.19.1",
+       "path": "/usr/lib64/libLLVM.so.19.1"
+      },
+      {
+       "name": "libz.so.1",
+       "path": "/usr/lib64/libz.so.1.2.11"
+      },
+      {
+       "name": "libzstd.so.1",
+       "path": "/usr/lib64/libzstd.so.1.5.5"
+      },
+      {
+       "name": "libdrm_radeon.so.1",
+       "path": "/usr/lib64/libdrm_radeon.so.1.123.0"
+      },
+      {
+       "name": "libdrm_amdgpu.so.1",
+       "path": "/usr/lib64/libdrm_amdgpu.so.1.123.0"
+      },
+      {
+       "name": "libelf.so.1",
+       "path": "/usr/lib64/libelf-0.192.so"
+      },
+      {
+       "name": "libstdc++.so.6",
+       "path": "/usr/lib64/libstdc++.so.6.0.29"
+      },
+      {
+       "name": "libgcc_s.so.1",
+       "path": "/usr/lib64/libgcc_s-11-20240719.so.1"
+      },
+      {
+       "name": "libXau.so.6",
+       "path": "/usr/lib64/libXau.so.6.0.0"
+      },
+      {
+       "name": "libffi.so.8",
+       "path": "/usr/lib64/libffi.so.8.1.0"
+      },
+      {
+       "name": "libedit.so.0",
+       "path": "/usr/lib64/libedit.so.0.0.64"
+      },
+      {
+       "name": "libxml2.so.2",
+       "path": "/usr/lib64/libxml2.so.2.9.13"
+      },
+      {
+       "name": "libtinfo.so.6",
+       "path": "/usr/lib64/libtinfo.so.6.2"
+      },
+      {
+       "name": "liblzma.so.5",
+       "path": "/usr/lib64/liblzma.so.5.2.5"
+      }
+     ],
+     "links": [
+      [
+       "/usr/lib64/libEGL_mesa.so.0",
+       "libEGL_mesa.so.0.0.0"
+      ]
+     ],
+     "package": "mesa-libEGL 24.2.8-5.el9_6 x86_64",
+     "path": "/usr/lib64/libEGL_mesa.so.0",
+     "realpath": "/usr/lib64/libEGL_mesa.so.0.0.0",
+     "reason": "present",
+     "status": "pass"
+    },
+    "gl_loader": {
+     "dependencies": [
+      {
+       "name": "libGLdispatch.so.0",
+       "path": "/usr/lib64/libGLdispatch.so.0.0.0"
+      },
+      {
+       "name": "libc.so.6",
+       "path": "/usr/lib64/libc.so.6"
+      }
+     ],
+     "links": [
+      [
+       "/usr/lib64/libOpenGL.so.0",
+       "libOpenGL.so.0.0.0"
+      ]
+     ],
+     "package": "libglvnd-opengl 1.3.4-1.el9 x86_64",
+     "path": "/usr/lib64/libOpenGL.so.0",
+     "realpath": "/usr/lib64/libOpenGL.so.0.0.0",
+     "reason": "present",
+     "status": "pass"
+    },
+    "vulkan_loader": {
+     "dependencies": [
+      {
+       "name": "libc.so.6",
+       "path": "/usr/lib64/libc.so.6"
+      }
+     ],
+     "links": [
+      [
+       "/usr/lib64/libvulkan.so.1",
+       "libvulkan.so.1.4.304"
+      ]
+     ],
+     "package": "vulkan-loader 1.4.304.0-1.el9 x86_64",
+     "path": "/usr/lib64/libvulkan.so.1",
+     "realpath": "/usr/lib64/libvulkan.so.1.4.304",
+     "reason": "present",
+     "status": "pass"
+    },
+    "zink_dri": {
+     "dependencies": [
+      {
+       "name": "libgbm.so.1",
+       "path": "/usr/lib64/libgbm.so.1.0.0"
+      },
+      {
+       "name": "libc.so.6",
+       "path": "/usr/lib64/libc.so.6"
+      },
+      {
+       "name": "libgallium-24.2.8.so",
+       "path": "/usr/lib64/libgallium-24.2.8.so"
+      },
+      {
+       "name": "libwayland-server.so.0",
+       "path": "/usr/lib64/libwayland-server.so.0.21.0"
+      },
+      {
+       "name": "libdrm.so.2",
+       "path": "/usr/lib64/libdrm.so.2.123.0"
+      },
+      {
+       "name": "libexpat.so.1",
+       "path": "/usr/lib64/libexpat.so.1.8.10"
+      },
+      {
+       "name": "libxcb-randr.so.0",
+       "path": "/usr/lib64/libxcb-randr.so.0.1.0"
+      },
+      {
+       "name": "libm.so.6",
+       "path": "/usr/lib64/libm.so.6"
+      },
+      {
+       "name": "libglapi.so.0",
+       "path": "/usr/lib64/libglapi.so.0.0.0"
+      },
+      {
+       "name": "libLLVM.so.19.1",
+       "path": "/usr/lib64/libLLVM.so.19.1"
+      },
+      {
+       "name": "libz.so.1",
+       "path": "/usr/lib64/libz.so.1.2.11"
+      },
+      {
+       "name": "libzstd.so.1",
+       "path": "/usr/lib64/libzstd.so.1.5.5"
+      },
+      {
+       "name": "libxcb.so.1",
+       "path": "/usr/lib64/libxcb.so.1.1.0"
+      },
+      {
+       "name": "libX11-xcb.so.1",
+       "path": "/usr/lib64/libX11-xcb.so.1.0.0"
+      },
+      {
+       "name": "libxcb-dri3.so.0",
+       "path": "/usr/lib64/libxcb-dri3.so.0.0.0"
+      },
+      {
+       "name": "libxcb-present.so.0",
+       "path": "/usr/lib64/libxcb-present.so.0.0.0"
+      },
+      {
+       "name": "libxcb-xfixes.so.0",
+       "path": "/usr/lib64/libxcb-xfixes.so.0.0.0"
+      },
+      {
+       "name": "libxcb-sync.so.1",
+       "path": "/usr/lib64/libxcb-sync.so.1.0.0"
+      },
+      {
+       "name": "libxshmfence.so.1",
+       "path": "/usr/lib64/libxshmfence.so.1.0.0"
+      },
+      {
+       "name": "libdrm_radeon.so.1",
+       "path": "/usr/lib64/libdrm_radeon.so.1.123.0"
+      },
+      {
+       "name": "libdrm_amdgpu.so.1",
+       "path": "/usr/lib64/libdrm_amdgpu.so.1.123.0"
+      },
+      {
+       "name": "libelf.so.1",
+       "path": "/usr/lib64/libelf-0.192.so"
+      },
+      {
+       "name": "libxcb-dri2.so.0",
+       "path": "/usr/lib64/libxcb-dri2.so.0.0.0"
+      },
+      {
+       "name": "libstdc++.so.6",
+       "path": "/usr/lib64/libstdc++.so.6.0.29"
+      },
+      {
+       "name": "libgcc_s.so.1",
+       "path": "/usr/lib64/libgcc_s-11-20240719.so.1"
+      },
+      {
+       "name": "libffi.so.8",
+       "path": "/usr/lib64/libffi.so.8.1.0"
+      },
+      {
+       "name": "libXau.so.6",
+       "path": "/usr/lib64/libXau.so.6.0.0"
+      },
+      {
+       "name": "libedit.so.0",
+       "path": "/usr/lib64/libedit.so.0.0.64"
+      },
+      {
+       "name": "libxml2.so.2",
+       "path": "/usr/lib64/libxml2.so.2.9.13"
+      },
+      {
+       "name": "libtinfo.so.6",
+       "path": "/usr/lib64/libtinfo.so.6.2"
+      },
+      {
+       "name": "liblzma.so.5",
+       "path": "/usr/lib64/liblzma.so.5.2.5"
+      }
+     ],
+     "links": [
+      [
+       "/usr/lib64/dri/zink_dri.so",
+       "libdril_dri.so"
+      ]
+     ],
+     "package": "mesa-dri-drivers 24.2.8-5.el9_6 x86_64",
+     "path": "/usr/lib64/dri/zink_dri.so",
+     "realpath": "/usr/lib64/dri/libdril_dri.so",
+     "reason": "present",
+     "status": "pass"
+    }
+   },
+   "egl_manifests": [
+    {
+     "library_path": "libEGL_nvidia.so.0",
+     "links": [],
+     "path": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+     "realpath": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+     "reason": "present",
+     "status": "pass"
+    },
+    {
+     "library_path": "libEGL_mesa.so.0",
+     "links": [],
+     "path": "/usr/share/glvnd/egl_vendor.d/50_mesa.json",
+     "realpath": "/usr/share/glvnd/egl_vendor.d/50_mesa.json",
+     "reason": "present",
+     "status": "pass"
+    }
+   ],
+   "environment_set": [],
+   "limits": [
+    "Only the listed system paths were searched; module trees and private installs were not.",
+    "Presence, ownership and link-time dependencies only: nothing was loaded, so Zink initialization, dlopened dependencies and hardware rendering are untested.",
+    "vulkan_icds is informational and does not affect status.",
+    "Components describe default system paths, not the active environment."
+   ],
+   "searched": [
+    "/usr/lib64",
+    "/etc/glvnd/egl_vendor.d",
+    "/usr/share/glvnd/egl_vendor.d",
+    "/etc/vulkan/icd.d",
+    "/usr/share/vulkan/icd.d"
+   ],
+   "shadowed_by_library_path": [],
+   "vulkan_icds": [
+    {
+     "library_path": "/usr/lib64/libvulkan_intel_hasvk.so",
+     "links": [],
+     "path": "/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json",
+     "realpath": "/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json",
+     "reason": "present",
+     "status": "pass"
+    },
+    {
+     "library_path": "/usr/lib64/libvulkan_intel.so",
+     "links": [],
+     "path": "/usr/share/vulkan/icd.d/intel_icd.x86_64.json",
+     "realpath": "/usr/share/vulkan/icd.d/intel_icd.x86_64.json",
+     "reason": "present",
+     "status": "pass"
+    },
+    {
+     "library_path": "/usr/lib64/libvulkan_lvp.so",
+     "links": [],
+     "path": "/usr/share/vulkan/icd.d/lvp_icd.x86_64.json",
+     "realpath": "/usr/share/vulkan/icd.d/lvp_icd.x86_64.json",
+     "reason": "present",
+     "status": "pass"
+    },
+    {
+     "library_path": "/usr/lib64/libGLX_nvidia.so.580.95.05",
+     "links": [],
+     "path": "/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json",
+     "realpath": "/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json",
+     "reason": "present",
+     "status": "pass"
+    },
+    {
+     "library_path": "/usr/lib64/libvulkan_radeon.so",
+     "links": [],
+     "path": "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json",
+     "realpath": "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json",
+     "reason": "present",
+     "status": "pass"
+    }
+   ]
+  },
+  "reason": "all required components present in searched system paths",
+  "status": "pass"
+ },
+ "modules": {
+  "mesa_or_zink": [],
+  "related": [
+   "virtualgl/",
+   "virtualgl/3.1.1"
+  ],
+  "status": "listed"
+ },
+ "reason": "both-inventories-passed",
+ "schema": 1,
+ "study": "e13a"
+}

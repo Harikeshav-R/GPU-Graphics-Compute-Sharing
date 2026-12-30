@@ -1,0 +1,1250 @@
+{
+ "base_revision": "f494aabf83746576481a5ac05215fd29b9edb5e3",
+ "discovery": {
+  "decision": "pass",
+  "exit_status": 0,
+  "result_sha256": "fab1c8bffc606b3f26a52d5da7dcb70a2b80efb27510f0e5bc2562ef5edd588f",
+  "stray_bytes": 0,
+  "timed_out": false
+ },
+ "environment": {
+  "cuda_visible_devices_set": true,
+  "display_was_set": false,
+  "egl_vendor_filenames_was_set": false,
+  "ld_library_path_was_set": true,
+  "loader_variables_set": [],
+  "mesa_override_was_set": false,
+  "vk_driver_files_was_set": false,
+  "wayland_display_was_set": false
+ },
+ "libraries_trust": {
+  "egl_nvidia": {
+   "package": "nvidia-driver-libs 580.95.05-1.el9 x86_64",
+   "realpath": "/usr/lib64/libEGL_nvidia.so.580.95.05",
+   "reason": "trusted",
+   "status": "pass"
+  },
+  "vulkan_nvidia": {
+   "package": "nvidia-driver-libs 580.95.05-1.el9 x86_64",
+   "realpath": "/usr/lib64/libGLX_nvidia.so.580.95.05",
+   "reason": "trusted",
+   "status": "pass"
+  }
+ },
+ "order": [
+  [
+   0,
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   1,
+   1,
+   2
+  ],
+  [
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   1,
+   1
+  ],
+  [
+   0,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   0,
+   1,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   2
+  ],
+  [
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   0,
+   2
+  ],
+  [
+   1,
+   1,
+   0,
+   2
+  ],
+  [
+   1,
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   2
+  ],
+  [
+   1,
+   1,
+   1,
+   2
+  ]
+ ],
+ "outcome": "complete",
+ "preflight": {
+  "failed": [],
+  "status": "pass"
+ },
+ "probe_sha256": "afd43bb4a4e918f5bea7ee75006ae2146e4975f88eb9777da39e9b9d63550590",
+ "reason": "all-rows-run",
+ "rows": [
+  {
+   "E": 2,
+   "L": 0,
+   "V": 0,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa+nvidia"
+   },
+   "exit_status": 0,
+   "index": 0,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 2,
+    "L": 0,
+    "V": 0,
+    "Z": 0,
+    "device_count": 3,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "2ff59b2902f0733d0d8e9a561a622b024f357d3d752895a20c9ca0464711c998",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 0,
+   "L": 0,
+   "V": 0,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "unset"
+   },
+   "exit_status": 0,
+   "index": 1,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 0,
+    "L": 0,
+    "V": 0,
+    "Z": 0,
+    "device_count": 3,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "c6b9ca44e063c430be874440195a6941a9e2b70cfbc30b939004d1adc9dc191f",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 0,
+   "L": 0,
+   "V": 1,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "unset"
+   },
+   "exit_status": 0,
+   "index": 2,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 0,
+    "L": 0,
+    "V": 1,
+    "Z": 0,
+    "device_count": 2,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "c9969223161741b23f3a8a7df8120a54b71f775137abf73663a24ab65f3ecdad",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 1,
+   "L": 1,
+   "V": 1,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa"
+   },
+   "exit_status": 0,
+   "index": 3,
+   "loader_log": {
+    "errors": 2,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 1,
+    "L": 1,
+    "V": 1,
+    "Z": 1,
+    "device_count": null,
+    "enumerate_result": null,
+    "identity_match": true,
+    "instance_result": -9,
+    "matched": null,
+    "matched_count": null,
+    "nvidia_count": null,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 201,
+   "stdout_sha256": "5880583f0c67e35c22bfc55a7cbaf0f2e0713d73b6980859a494bf46e71fe522",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 2,
+   "L": 0,
+   "V": 1,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa+nvidia"
+   },
+   "exit_status": 0,
+   "index": 4,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 2,
+    "L": 0,
+    "V": 1,
+    "Z": 1,
+    "device_count": 2,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "31b4ed53c89adb617a0c2d5a55dd77bd9de6bacae8d302120df0265848e99a50",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 0,
+   "L": 0,
+   "V": 0,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "unset"
+   },
+   "exit_status": 0,
+   "index": 5,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 0,
+    "L": 0,
+    "V": 0,
+    "Z": 1,
+    "device_count": 3,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "311ed4b9bd97d1ec1015403d6fea682ed1a62093548e966584b3cacab249fd8f",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 0,
+   "L": 0,
+   "V": 1,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "unset"
+   },
+   "exit_status": 0,
+   "index": 6,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 0,
+    "L": 0,
+    "V": 1,
+    "Z": 1,
+    "device_count": 2,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "bbe176dbab7aaf7c5853f9e5013b70767233de77e1653f11f023e0719eb96481",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 0,
+   "L": 1,
+   "V": 0,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "unset"
+   },
+   "exit_status": 0,
+   "index": 7,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 0,
+    "L": 1,
+    "V": 0,
+    "Z": 0,
+    "device_count": 3,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "e3423b0eaa636daf1ec8587eef4060d333ad3fec61f62fa935684a70a5dd0137",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 0,
+   "L": 1,
+   "V": 1,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "unset"
+   },
+   "exit_status": 0,
+   "index": 8,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 0,
+    "L": 1,
+    "V": 1,
+    "Z": 1,
+    "device_count": 2,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "e11a1e82655cc1526d0fac13007d0ed60ac75d6da4150be57ef7461fe6a34f63",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 1,
+   "L": 1,
+   "V": 0,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa"
+   },
+   "exit_status": 0,
+   "index": 9,
+   "loader_log": {
+    "errors": 1,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 1,
+    "L": 1,
+    "V": 0,
+    "Z": 1,
+    "device_count": 1,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": null,
+    "matched_count": 0,
+    "nvidia_count": 0,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 146,
+   "stdout_sha256": "2b1de6bffc7bc48fb23b9d30ae54ed40cb50f4f3b4de50a12b7abaf6b8c186d0",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 1,
+   "L": 0,
+   "V": 1,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa"
+   },
+   "exit_status": 0,
+   "index": 10,
+   "loader_log": {
+    "errors": 2,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 1,
+    "L": 0,
+    "V": 1,
+    "Z": 1,
+    "device_count": null,
+    "enumerate_result": null,
+    "identity_match": true,
+    "instance_result": -9,
+    "matched": null,
+    "matched_count": null,
+    "nvidia_count": null,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 201,
+   "stdout_sha256": "bfd3e3edcf44db4923a75bb255a42d82d4c8f53cd87efc06de8bec1f1099fe52",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 1,
+   "L": 0,
+   "V": 0,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa"
+   },
+   "exit_status": 0,
+   "index": 11,
+   "loader_log": {
+    "errors": 1,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 1,
+    "L": 0,
+    "V": 0,
+    "Z": 1,
+    "device_count": 1,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": null,
+    "matched_count": 0,
+    "nvidia_count": 0,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 146,
+   "stdout_sha256": "03203f005a2f3b03b75d9a49b1e4c2572be2082dbd932d64aeeb4ee1d463ba5d",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 2,
+   "L": 1,
+   "V": 0,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa+nvidia"
+   },
+   "exit_status": 0,
+   "index": 12,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 2,
+    "L": 1,
+    "V": 0,
+    "Z": 1,
+    "device_count": 3,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "418b0360e555003abac42324ab0375fa4658095839b917f3674143ef74d7ae07",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 0,
+   "L": 1,
+   "V": 1,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "unset"
+   },
+   "exit_status": 0,
+   "index": 13,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 0,
+    "L": 1,
+    "V": 1,
+    "Z": 0,
+    "device_count": 2,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "16df3c2cde0d8caf7fb4268ef3aeac405b8f2f659ffd4ed012ff469c899308cf",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 1,
+   "L": 0,
+   "V": 1,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa"
+   },
+   "exit_status": 0,
+   "index": 14,
+   "loader_log": {
+    "errors": 2,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 1,
+    "L": 0,
+    "V": 1,
+    "Z": 0,
+    "device_count": null,
+    "enumerate_result": null,
+    "identity_match": true,
+    "instance_result": -9,
+    "matched": null,
+    "matched_count": null,
+    "nvidia_count": null,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 201,
+   "stdout_sha256": "dabb0f1f56351edffe3008b9c26d5b4e936d4d2cc4f51cd8c13fdc581b1988f4",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 1,
+   "L": 1,
+   "V": 1,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa"
+   },
+   "exit_status": 0,
+   "index": 15,
+   "loader_log": {
+    "errors": 2,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 1,
+    "L": 1,
+    "V": 1,
+    "Z": 0,
+    "device_count": null,
+    "enumerate_result": null,
+    "identity_match": true,
+    "instance_result": -9,
+    "matched": null,
+    "matched_count": null,
+    "nvidia_count": null,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 201,
+   "stdout_sha256": "e55eacb29163575a55b9dbb24f865624dfea4da78146d8536354a5e26aa9c1eb",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 2,
+   "L": 0,
+   "V": 1,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa+nvidia"
+   },
+   "exit_status": 0,
+   "index": 16,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 2,
+    "L": 0,
+    "V": 1,
+    "Z": 0,
+    "device_count": 2,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "bd266f8536f88b78ece85357b1f41d3deaeac8f419cb0322ffabf4b0a2d66d33",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 2,
+   "L": 1,
+   "V": 1,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa+nvidia"
+   },
+   "exit_status": 0,
+   "index": 17,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 2,
+    "L": 1,
+    "V": 1,
+    "Z": 0,
+    "device_count": 2,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "c0a7d7edfb7e43b3fd770113e32629dd792ad1fabd6e62cf5cc551ecb4c17aed",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 1,
+   "L": 1,
+   "V": 0,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa"
+   },
+   "exit_status": 0,
+   "index": 18,
+   "loader_log": {
+    "errors": 1,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 1,
+    "L": 1,
+    "V": 0,
+    "Z": 0,
+    "device_count": 1,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": null,
+    "matched_count": 0,
+    "nvidia_count": 0,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 146,
+   "stdout_sha256": "0bf02a5325e0163c3fcddaecd9602b1d7fe574f69cb34bf9618c0b6bdf14f493",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 0,
+   "L": 1,
+   "V": 0,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "unset"
+   },
+   "exit_status": 0,
+   "index": 19,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 0,
+    "L": 1,
+    "V": 0,
+    "Z": 1,
+    "device_count": 3,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "7c87942888ab616b56c62460e7030ef73c09ae3a4c06be40e8a336639663b056",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 2,
+   "L": 0,
+   "V": 0,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa+nvidia"
+   },
+   "exit_status": 0,
+   "index": 20,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 2,
+    "L": 0,
+    "V": 0,
+    "Z": 1,
+    "device_count": 3,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "fce629af7b47926a372640920475579c430dcd0e7cf078f4a1a37224a8c32676",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 1,
+   "L": 0,
+   "V": 0,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "unset",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa"
+   },
+   "exit_status": 0,
+   "index": 21,
+   "loader_log": {
+    "errors": 1,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 1,
+    "L": 0,
+    "V": 0,
+    "Z": 0,
+    "device_count": 1,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": null,
+    "matched_count": 0,
+    "nvidia_count": 0,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 146,
+   "stdout_sha256": "f7d833372b0faf387b39eaa4eaec576ccaf60423ece10ec3de873fec8b08e887",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 2,
+   "L": 1,
+   "V": 0,
+   "Z": 0,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "unset",
+    "VK_DRIVER_FILES": "unset",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa+nvidia"
+   },
+   "exit_status": 0,
+   "index": 22,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 2,
+    "L": 1,
+    "V": 0,
+    "Z": 0,
+    "device_count": 3,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "f5b53fed91a3b3ebd00da0615939cac748c3f09dd4beb8c15049d71f42834daf",
+   "stdout_withheld": false,
+   "timed_out": false
+  },
+  {
+   "E": 2,
+   "L": 1,
+   "V": 1,
+   "Z": 1,
+   "env": {
+    "DISPLAY": "unset",
+    "LD_LIBRARY_PATH": "inherited",
+    "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+    "VK_DRIVER_FILES": "nvidia",
+    "WAYLAND_DISPLAY": "unset",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "mesa+nvidia"
+   },
+   "exit_status": 0,
+   "index": 23,
+   "loader_log": {
+    "errors": 0,
+    "warnings": 0
+   },
+   "probe": {
+    "E": 2,
+    "L": 1,
+    "V": 1,
+    "Z": 1,
+    "device_count": 2,
+    "enumerate_result": 0,
+    "identity_match": true,
+    "instance_result": 0,
+    "matched": {
+     "driver_info": "580.95.05",
+     "driver_name": "NVIDIA",
+     "physical_device_drm": true,
+     "render_advertised": true,
+     "render_matches": true
+    },
+    "matched_count": 1,
+    "nvidia_count": 2,
+    "reason": null,
+    "schema": "e14.probe.v1",
+    "status": "ok"
+   },
+   "stderr_bytes": 0,
+   "stdout_sha256": "97cb034138e064d486fb4c2fdf63fcffdff1102c5cf5094c5535aa4fa279edc2",
+   "stdout_withheld": false,
+   "timed_out": false
+  }
+ ],
+ "schema": 1,
+ "seed": 1401,
+ "stage": "complete",
+ "stage_manifest_sha256": "55396c7f5fe483430f23ac7fcdd9c847a5dfa7901ec48c7bb85390dfb4f12b20",
+ "study": "e14"
+}
