@@ -1,0 +1,871 @@
+{
+ "experiment": "e11",
+ "rows_replayed": 768,
+ "words_replayed": 21120,
+ "evidence_checks": {
+  "SHA256SUMS": 52,
+  "not_in_SHA256SUMS": [],
+  "build.sha256": 5,
+  "manifest": 19,
+  "provenance": 23,
+  "job.log_outputs": 34
+ },
+ "problems": [],
+ "anomalies": [
+  "restart0 A: warm-up outlier block 0 dual_pg 30346293 ns",
+  "restart2 A: warm-up outlier block 0 dual_pg 22287846 ns"
+ ],
+ "clock_snapshots": [
+  {
+   "process": "restart0/vk-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:31:48.159",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "210 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "40.44 W",
+   "temperature.gpu": "42",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/vk-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:31:50.265",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.83 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/vk-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:31:50.308",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.83 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/vk-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:31:52.372",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.94 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/gl-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:31:52.414",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.94 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/gl-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:31:54.587",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.73 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/gl-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:31:54.631",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.73 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart0/gl-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:31:56.457",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "95.24 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/vk-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:31:56.786",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.82 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/vk-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:31:58.912",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "95.45 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/gl-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:31:58.959",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.63 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/gl-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:00.871",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.83 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/vk-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:00.911",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.83 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/vk-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:02.542",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.75 W",
+   "temperature.gpu": "44",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/gl-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:02.589",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.83 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart1/gl-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:04.652",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.75 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/gl-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:04.692",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.72 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/gl-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:06.583",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.76 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/gl-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:06.625",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.76 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/gl-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:08.751",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.83 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/vk-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:08.794",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.36 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/vk-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:10.896",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.46 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/vk-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:10.938",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.46 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart2/vk-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:12.647",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "95.15 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/gl-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:12.691",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.36 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/gl-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:14.750",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.88 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/vk-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:14.795",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.43 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/vk-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:16.458",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.55 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/gl-compute",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:16.500",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.33 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/gl-compute",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:18.297",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.86 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/vk-native",
+   "when": "clocks_before",
+   "timestamp": "2026/12/30 00:32:18.338",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.86 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  },
+  {
+   "process": "restart3/vk-native",
+   "when": "clocks_after",
+   "timestamp": "2026/12/30 00:32:20.413",
+   "name": "NVIDIA A100-PCIE-40GB",
+   "driver_version": "580.95.05",
+   "pstate": "P0",
+   "clocks.current.sm [MHz]": "1410 MHz",
+   "clocks.current.memory [MHz]": "1215 MHz",
+   "power.draw [W]": "94.88 W",
+   "temperature.gpu": "43",
+   "mig.mode.current": "Disabled"
+  }
+ ],
+ "cells": {
+  "A": {
+   "gfx": "vk",
+   "route": "compute",
+   "label": "Candidate compression",
+   "restarts": [
+    {
+     "median_ns": {
+      "gfx": 11563792.0,
+      "ptx": 10727721.0,
+      "gp": 22291677.5,
+      "pg": 22291297.5,
+      "dual_gp": 11564783.5,
+      "dual_pg": 11568466.0
+     },
+     "C": 0.5189678169249682,
+     "Q": 0.518962799878142,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 11091,
+      "dual_pg": 10290
+     },
+     "solo_ratio": 1.07793556525193,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11564030.0,
+      "ptx": 10727733.0,
+      "gp": 22287189.5,
+      "pg": 22289383.0,
+      "dual_gp": 11562271.0,
+      "dual_pg": 11566364.5
+     },
+     "C": 0.5189691818252813,
+     "Q": 0.5188627072699454,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 9949,
+      "dual_pg": 9278
+     },
+     "solo_ratio": 1.0779565449662105,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11565974.0,
+      "ptx": 10727131.5,
+      "gp": 22290160.0,
+      "pg": 22292569.0,
+      "dual_gp": 11563213.5,
+      "dual_pg": 11565693.0
+     },
+     "C": 0.5188698959540892,
+     "Q": 0.51880133972362,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 14187,
+      "dual_pg": 12504
+     },
+     "solo_ratio": 1.0781982117027278,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11564010.0,
+      "ptx": 10728550.0,
+      "gp": 22291878.0,
+      "pg": 22289328.0,
+      "dual_gp": 11561896.0,
+      "dual_pg": 11566389.0
+     },
+     "C": 0.5189204896621379,
+     "Q": 0.5188452559957223,
+     "compresses": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 10139,
+      "dual_pg": 12043
+     },
+     "solo_ratio": 1.0778725922887995,
+     "solo_balanced": true
+    }
+   ]
+  },
+  "B": {
+   "gfx": "vk",
+   "route": "native",
+   "label": "Criterion not met",
+   "restarts": [
+    {
+     "median_ns": {
+      "gfx": 11694428.0,
+      "ptx": 10703740.0,
+      "gp": 22727339.0,
+      "pg": 22399736.5,
+      "dual_gp": 22874777.0,
+      "dual_pg": 22902424.5
+     },
+     "C": 1.0224416925618744,
+     "Q": 1.0225132921585371,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 18014,
+      "dual_pg": 40235
+     },
+     "solo_ratio": 1.0925553124421932,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11692968.0,
+      "ptx": 10777466.5,
+      "gp": 22872458.0,
+      "pg": 22398343.5,
+      "dual_gp": 22872032.0,
+      "dual_pg": 22893627.5
+     },
+     "C": 1.022112528098339,
+     "Q": 1.0188333251855899,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 12193,
+      "dual_pg": 12233
+     },
+     "solo_ratio": 1.084945891504279,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11695106.5,
+      "ptx": 10852508.0,
+      "gp": 22799475.5,
+      "pg": 22399230.5,
+      "dual_gp": 22874887.0,
+      "dual_pg": 22897239.5
+     },
+     "C": 1.0222333084165547,
+     "Q": 1.0155060749331155,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 51467,
+      "dual_pg": 26620
+     },
+     "solo_ratio": 1.0776409010709782,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11693429.0,
+      "ptx": 10703557.0,
+      "gp": 22871841.5,
+      "pg": 22399676.5,
+      "dual_gp": 22808887.5,
+      "dual_pg": 23046941.0
+     },
+     "C": 1.0288961539243657,
+     "Q": 1.029019752925684,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 51046,
+      "dual_pg": 18344
+     },
+     "solo_ratio": 1.092480658532486,
+     "solo_balanced": true
+    }
+   ]
+  },
+  "C": {
+   "gfx": "gl",
+   "route": "compute",
+   "label": "Criterion not met",
+   "restarts": [
+    {
+     "median_ns": {
+      "gfx": 11549630.5,
+      "ptx": 10879912.5,
+      "gp": 22729728.5,
+      "pg": 22584976.0,
+      "dual_gp": 22726307.5,
+      "dual_pg": 22857429.5
+     },
+     "C": 1.012063484149817,
+     "Q": 1.0190769156553925,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 19908,
+      "dual_pg": 19217
+     },
+     "solo_ratio": 1.061555458281489,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11549733.5,
+      "ptx": 10880100.0,
+      "gp": 22731106.5,
+      "pg": 22583733.5,
+      "dual_gp": 22726132.0,
+      "dual_pg": 22858942.0
+     },
+     "C": 1.0121861383105677,
+     "Q": 1.0191311495914581,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 13455,
+      "dual_pg": 13566
+     },
+     "solo_ratio": 1.0615466310052297,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11550004.0,
+      "ptx": 10878242.0,
+      "gp": 22727449.5,
+      "pg": 22583317.0,
+      "dual_gp": 22725816.0,
+      "dual_pg": 22856562.5
+     },
+     "C": 1.0120994404852042,
+     "Q": 1.019097191104467,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 11812,
+      "dual_pg": 14297
+     },
+     "solo_ratio": 1.0617528089557118,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11550028.0,
+      "ptx": 10877460.5,
+      "gp": 22729098.0,
+      "pg": 22582215.0,
+      "dual_gp": 22724849.5,
+      "dual_pg": 22858711.5
+     },
+     "C": 1.012243993780061,
+     "Q": 1.0192274315512413,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 11251,
+      "dual_pg": 26881
+     },
+     "solo_ratio": 1.0618312978475077,
+     "solo_balanced": true
+    }
+   ]
+  },
+  "D": {
+   "gfx": "gl",
+   "route": "native",
+   "label": "Criterion not met",
+   "restarts": [
+    {
+     "median_ns": {
+      "gfx": 11549790.5,
+      "ptx": 10853964.0,
+      "gp": 22728336.0,
+      "pg": 22552389.0,
+      "dual_gp": 22726983.5,
+      "dual_pg": 23047989.0
+     },
+     "C": 1.021975498914993,
+     "Q": 1.0287556489694618,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 23525,
+      "dual_pg": 15840
+     },
+     "solo_ratio": 1.0641080530578506,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11550223.5,
+      "ptx": 10852728.0,
+      "gp": 22729047.5,
+      "pg": 22553561.0,
+      "dual_gp": 22727308.5,
+      "dual_pg": 23047423.0
+     },
+     "C": 1.0218972959525106,
+     "Q": 1.0287672586355419,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 24335,
+      "dual_pg": 13907
+     },
+     "solo_ratio": 1.0642691404410025,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11549647.5,
+      "ptx": 10853355.0,
+      "gp": 22730044.5,
+      "pg": 22552259.0,
+      "dual_gp": 22726197.0,
+      "dual_pg": 23045709.5
+     },
+     "C": 1.0218803136306656,
+     "Q": 1.0286884313832487,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 34175,
+      "dual_pg": 22533
+     },
+     "solo_ratio": 1.0641545863007338,
+     "solo_balanced": true
+    },
+    {
+     "median_ns": {
+      "gfx": 11549713.0,
+      "ptx": 10851461.5,
+      "gp": 22728516.5,
+      "pg": 22554258.0,
+      "dual_gp": 22726898.0,
+      "dual_pg": 23048770.5
+     },
+     "C": 1.0219254608154256,
+     "Q": 1.0289090199266115,
+     "compresses": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "skew_ok": true,
+     "max_skew_ns": {
+      "dual_gp": 13275,
+      "dual_pg": 53981
+     },
+     "solo_ratio": 1.0643463094809855,
+     "solo_balanced": true
+    }
+   ]
+  }
+ },
+ "comparability": {
+  "vk_routes_1.10": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "gl_routes_1.10": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "embedded_vk_gl_1.25": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "verdict": "No transfer under test"
+}

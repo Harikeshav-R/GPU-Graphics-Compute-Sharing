@@ -1,0 +1,150 @@
+--- host.cpp
++++ host.gen.cpp
+@@ -1,3 +1,9 @@
++// Derived from ../domain/host.cpp by host.patch for E11: mode base, routes compute and
++// native, and the gfx side on Vulkan (vk, unchanged) or on a native EGL OpenGL context (gl,
++// gl.hpp). Both create the same Vulkan device and allocations. Run from this directory.
++//
++//   ./host base ROUTE GFX    ROUTE = compute | native    GFX = vk | gl
++//
+ // E06-E08 host: device gate, one trial per stdin line, exact CPU oracle, CSV.
+ //
+ //   ./host MODE ROUTE        MODE  = base | clock | wide | heavy
+@@ -14,6 +20,7 @@
+ // Exit status: 0 end of input, 2 setup/API/timeout failure, 3 output mismatch,
+ // 64 bad usage or input.
+ #include "common.hpp"
++#include "gl.hpp"
+ #include "native.hpp"
+ #include "oracle.hpp"
+ 
+@@ -52,6 +59,7 @@
+ constexpr const char* kModeName[] = {"base", "clock", "wide", "heavy"};  // Mode order
+ enum class Route { compute, same, second, native };
+ constexpr const char* kRouteName[] = {"compute", "same", "second", "native"};  // Route order
++constexpr const char* kGfxName[] = {"vk", "gl"};
+ 
+ struct Arm {
+     const char* name;
+@@ -86,6 +94,7 @@
+     CUdevice cuda = 0;
+     Native* native = nullptr;  // non-null: ptx side launches through CUDA
+     Side side[2];
++    bool gl = false;  // gfx side draws through bridge::, not the Vulkan queue
+     bool brackets = false;  // report each row's timer endpoints on stderr
+     std::chrono::steady_clock::time_point bracket_origin{};  // first row's start
+ };
+@@ -383,6 +392,7 @@
+ bool run_trial(Host& h, const Request& q, uint32_t rounds, bool (&wrong_seed_rejected)[2]) {
+     const Arm& arm = *q.arm;
+     const auto native_side = [&h](int s) { return h.native && s == kPtx; };
++    const auto gl_side = [&h](int s) { return h.gl && s == kGfx; };
+     VkFence fences[2];
+     uint32_t fence_count = 0;
+     bool native_active = false;
+@@ -392,6 +402,8 @@
+         for (uint32_t w = 0; w < side.size; ++w) side.words[w] = kPoison;
+         if (native_side(s)) {
+             native_active = true;
++        } else if (gl_side(s)) {
++            bridge::prepare_gl(q.seed ^ kSeedXor[s], rounds);
+         } else {
+             record(side, s, q.seed ^ kSeedXor[s], rounds);
+             fences[fence_count++] = side.fence;
+@@ -402,6 +414,8 @@
+     const auto launch = [&](int s) {
+         if (native_side(s))
+             h.native->launch(q.seed ^ kSeedXor[s], rounds);
++        else if (gl_side(s))
++            bridge::submit_gl();
+         else
+             submit(h.side[s]);
+     };
+@@ -413,12 +427,14 @@
+         for (int i = first; i < first + n; ++i) {
+             if (native_side(arm.side[i]))
+                 cuda = true;
++            else if (gl_side(arm.side[i]))
++                bridge::wait_gl();  // both sides already submitted: waiting gates neither
+             else
+                 pending[count++] = h.side[arm.side[i]].fence;
+         }
+         if (h.native)  // at most the graphics fence
+             h.native->wait(h.device, count ? pending[0] : VK_NULL_HANDLE, cuda);
+-        else
++        else if (count)
+             wait(h.device, count, pending);
+     };
+ 
+@@ -454,7 +470,10 @@
+     for (int s : {kGfx, kPtx}) {  // words column: gfx, then ptx
+         if (!active[s]) continue;
+         Side& side = h.side[s];
+-        for (uint32_t w = 0; w < side.size; ++w) side.actual[w] = side.words[w];
++        if (gl_side(s))
++            side.actual[0] = bridge::read_gl();  // base: one gfx word
++        else
++            for (uint32_t w = 0; w < side.size; ++w) side.actual[w] = side.words[w];
+         const uint32_t seed = q.seed ^ kSeedXor[s];
+         correct[s] = check_output(seed, rounds, side.actual);
+         ok &= correct[s] == side.size;
+@@ -508,11 +527,12 @@
+     return q.arm && parse_u32(block, q.block) && parse_u32(seed, q.seed);
+ }
+ 
+-int run(Route route) {
++int run(Route route, bool gl) {
+     Native native;
+     Host h;
+     const char* brackets = std::getenv("DOMAIN_BRACKETS");
+     h.brackets = mode == Mode::clock && brackets && std::strcmp(brackets, "1") == 0;
++    h.gl = gl;
+     create_device(h, route);
+     create_side(h, h.side[kGfx], mode == Mode::base    ? 1
+                                  : mode == Mode::clock ? 1 + 3 * kClockRecords
+@@ -530,6 +550,11 @@
+                      "function=chain output=host_coherent wait=fence\n",
+                      ptx_shape().module);
+     }
++    if (gl) {
++        CUuuid uuid;
++        cuda_check(cuDeviceGetUuid(&uuid, h.cuda), "cuDeviceGetUuid");
++        bridge::init_gl(reinterpret_cast<const unsigned char*>(uuid.bytes));
++    }
+ 
+     std::puts("block,arm,seed,gfx_rounds,ptx_rounds,elapsed_ns,skew_ns,gfx_checked,ptx_checked,words");
+     require(std::fflush(stdout) == 0, "stdout write");
+@@ -547,6 +572,7 @@
+             status = 3;
+         }
+     }
++    if (h.gl && status == 0) bridge::destroy_gl();
+     if (h.native) h.native->destroy();
+     destroy(h);
+     return status;
+@@ -563,16 +589,19 @@
+ }  // namespace
+ 
+ int main(int argc, char** argv) {
+-    const int m = argc == 3 ? find_name(kModeName, argv[1]) : -1;
+-    const int r = argc == 3 ? find_name(kRouteName, argv[2]) : -1;
+-    if (m < 0 || r < 0) {
+-        std::fprintf(stderr, "usage: host base|clock|wide|heavy compute|same|second|native\n");
++    const int m = argc == 4 ? find_name(kModeName, argv[1]) : -1;
++    const int r = argc == 4 ? find_name(kRouteName, argv[2]) : -1;
++    const int g = argc == 4 ? find_name(kGfxName, argv[3]) : -1;
++    if (m != static_cast<int>(Mode::base) || g < 0 ||
++        (r != static_cast<int>(Route::compute) && r != static_cast<int>(Route::native))) {
++        std::fprintf(stderr, "usage: host base compute|native vk|gl\n");
+         return 64;
+     }
+-    mode = static_cast<Mode>(m);
++    mode = Mode::base;
+     std::fprintf(stderr, "host: mode=%s route=%s\n", kModeName[m], kRouteName[r]);
++    std::fprintf(stderr, "bridge: gfx=%s route=%s\n", kGfxName[g], kRouteName[r]);
+     try {
+-        return run(static_cast<Route>(r));
++        return run(static_cast<Route>(r), g == 1);
+     } catch (const std::exception& error) {
+         std::fprintf(stderr, "host: %s\n", error.what());
+         std::fflush(nullptr);

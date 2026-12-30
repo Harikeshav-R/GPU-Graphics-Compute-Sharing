@@ -75,3 +75,11 @@ The user authorized continuing the experiments with bounded routine GPU jobs. [E
 
 1. **E11 (planned, not yet preregistered or run): does the compute-only-route contrast transfer across clients?** One process, matched 2×2: native EGL OpenGL versus Vulkan graphics, crossed with native CUDA versus embedded compute-only Vulkan PTX. Vulkan graphics with embedded PTX is the positive arm. Light [E07](DOMAIN.md)-style chains; solo, serial and both dual submission orders; device UUID gates and output checks in every cell.
 2. **What E11 cannot show.** It stress-tests transfer across client APIs. It does not isolate a driver cause or prove spatial sharing. A single-process design is a different question from [E01](BASELINE.md)'s two separate processes, which remain the reference for RLinf's process split.
+
+## Next direction after E11
+
+2026-12-30. This supersedes item 1 above; the EPFL gates and the no-integration gate stand. [E11](BRIDGE-RESULTS.md) is **No transfer under test**: the Vulkan contrast reproduced, and neither route compressed beside native GL. That is no proof of exclusion. GL-specific factors and the separate device/context boundary are confounded.
+
+1. **E12 (planned, not preregistered or run): does a logical-device split alone remove the compression?** Shared versus split Vulkan logical devices on the same matched physical GPU, launching the same compute-only PTX. The shared arrangement (E11 cell A) is the positive control; a second control runs it beside an idle EGL context. Losing compression when split would implicate the device/context boundary; keeping it would point toward GL-specific factors or an active second client. Neither outcome proves a driver cause.
+2. **No repeat GL tuning** of the E11 workload to obtain a contrast.
+3. **Retain the native EPFL gates.** Confirm permission and whether the GPU is passed through or virtualized, then check the CUDA-in-Graphics attribute and external compute queue together before building or making a native scheduling claim.

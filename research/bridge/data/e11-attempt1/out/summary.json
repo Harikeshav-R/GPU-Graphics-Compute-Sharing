@@ -1,0 +1,521 @@
+{
+ "experiment": "e11",
+ "verdict": "No transfer under test",
+ "why": [
+  "GL embedded: Criterion not met; GL native: Criterion not met"
+ ],
+ "reasons": [],
+ "conditions": {
+  "A": {
+   "gfx": "vk",
+   "route": "compute",
+   "verdict": "Candidate compression",
+   "compressed_restarts": 4,
+   "restarts": [
+    {
+     "restart": 0,
+     "medians_ns": {
+      "gfx": 11563792.0,
+      "ptx": 10727721.0,
+      "gp": 22291677.5,
+      "pg": 22291297.5,
+      "dual_gp": 11564783.5,
+      "dual_pg": 11568466.0
+     },
+     "C": 0.5189678169249682,
+     "Q": 0.518962799878142,
+     "compressed": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.07793556525193,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 11091,
+      "dual_pg": 10290
+     }
+    },
+    {
+     "restart": 1,
+     "medians_ns": {
+      "gfx": 11564030.0,
+      "ptx": 10727733.0,
+      "gp": 22287189.5,
+      "pg": 22289383.0,
+      "dual_gp": 11562271.0,
+      "dual_pg": 11566364.5
+     },
+     "C": 0.5189691818252813,
+     "Q": 0.5188627072699454,
+     "compressed": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0779565449662105,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 9949,
+      "dual_pg": 9278
+     }
+    },
+    {
+     "restart": 2,
+     "medians_ns": {
+      "gfx": 11565974.0,
+      "ptx": 10727131.5,
+      "gp": 22290160.0,
+      "pg": 22292569.0,
+      "dual_gp": 11563213.5,
+      "dual_pg": 11565693.0
+     },
+     "C": 0.5188698959540892,
+     "Q": 0.51880133972362,
+     "compressed": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0781982117027278,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 14187,
+      "dual_pg": 12504
+     }
+    },
+    {
+     "restart": 3,
+     "medians_ns": {
+      "gfx": 11564010.0,
+      "ptx": 10728550.0,
+      "gp": 22291878.0,
+      "pg": 22289328.0,
+      "dual_gp": 11561896.0,
+      "dual_pg": 11566389.0
+     },
+     "C": 0.5189204896621379,
+     "Q": 0.5188452559957223,
+     "compressed": true,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0778725922887995,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 10139,
+      "dual_pg": 12043
+     }
+    }
+   ]
+  },
+  "B": {
+   "gfx": "vk",
+   "route": "native",
+   "verdict": "Criterion not met",
+   "compressed_restarts": 0,
+   "restarts": [
+    {
+     "restart": 0,
+     "medians_ns": {
+      "gfx": 11694428.0,
+      "ptx": 10703740.0,
+      "gp": 22727339.0,
+      "pg": 22399736.5,
+      "dual_gp": 22874777.0,
+      "dual_pg": 22902424.5
+     },
+     "C": 1.0224416925618744,
+     "Q": 1.0225132921585371,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0925553124421932,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 18014,
+      "dual_pg": 40235
+     }
+    },
+    {
+     "restart": 1,
+     "medians_ns": {
+      "gfx": 11692968.0,
+      "ptx": 10777466.5,
+      "gp": 22872458.0,
+      "pg": 22398343.5,
+      "dual_gp": 22872032.0,
+      "dual_pg": 22893627.5
+     },
+     "C": 1.022112528098339,
+     "Q": 1.0188333251855899,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.084945891504279,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 12193,
+      "dual_pg": 12233
+     }
+    },
+    {
+     "restart": 2,
+     "medians_ns": {
+      "gfx": 11695106.5,
+      "ptx": 10852508.0,
+      "gp": 22799475.5,
+      "pg": 22399230.5,
+      "dual_gp": 22874887.0,
+      "dual_pg": 22897239.5
+     },
+     "C": 1.0222333084165547,
+     "Q": 1.0155060749331155,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0776409010709782,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 51467,
+      "dual_pg": 26620
+     }
+    },
+    {
+     "restart": 3,
+     "medians_ns": {
+      "gfx": 11693429.0,
+      "ptx": 10703557.0,
+      "gp": 22871841.5,
+      "pg": 22399676.5,
+      "dual_gp": 22808887.5,
+      "dual_pg": 23046941.0
+     },
+     "C": 1.0288961539243657,
+     "Q": 1.029019752925684,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.092480658532486,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 51046,
+      "dual_pg": 18344
+     }
+    }
+   ]
+  },
+  "C": {
+   "gfx": "gl",
+   "route": "compute",
+   "verdict": "Criterion not met",
+   "compressed_restarts": 0,
+   "restarts": [
+    {
+     "restart": 0,
+     "medians_ns": {
+      "gfx": 11549630.5,
+      "ptx": 10879912.5,
+      "gp": 22729728.5,
+      "pg": 22584976.0,
+      "dual_gp": 22726307.5,
+      "dual_pg": 22857429.5
+     },
+     "C": 1.012063484149817,
+     "Q": 1.0190769156553925,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.061555458281489,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 19908,
+      "dual_pg": 19217
+     }
+    },
+    {
+     "restart": 1,
+     "medians_ns": {
+      "gfx": 11549733.5,
+      "ptx": 10880100.0,
+      "gp": 22731106.5,
+      "pg": 22583733.5,
+      "dual_gp": 22726132.0,
+      "dual_pg": 22858942.0
+     },
+     "C": 1.0121861383105677,
+     "Q": 1.0191311495914581,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0615466310052297,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 13455,
+      "dual_pg": 13566
+     }
+    },
+    {
+     "restart": 2,
+     "medians_ns": {
+      "gfx": 11550004.0,
+      "ptx": 10878242.0,
+      "gp": 22727449.5,
+      "pg": 22583317.0,
+      "dual_gp": 22725816.0,
+      "dual_pg": 22856562.5
+     },
+     "C": 1.0120994404852042,
+     "Q": 1.019097191104467,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0617528089557118,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 11812,
+      "dual_pg": 14297
+     }
+    },
+    {
+     "restart": 3,
+     "medians_ns": {
+      "gfx": 11550028.0,
+      "ptx": 10877460.5,
+      "gp": 22729098.0,
+      "pg": 22582215.0,
+      "dual_gp": 22724849.5,
+      "dual_pg": 22858711.5
+     },
+     "C": 1.012243993780061,
+     "Q": 1.0192274315512413,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0618312978475077,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 11251,
+      "dual_pg": 26881
+     }
+    }
+   ]
+  },
+  "D": {
+   "gfx": "gl",
+   "route": "native",
+   "verdict": "Criterion not met",
+   "compressed_restarts": 0,
+   "restarts": [
+    {
+     "restart": 0,
+     "medians_ns": {
+      "gfx": 11549790.5,
+      "ptx": 10853964.0,
+      "gp": 22728336.0,
+      "pg": 22552389.0,
+      "dual_gp": 22726983.5,
+      "dual_pg": 23047989.0
+     },
+     "C": 1.021975498914993,
+     "Q": 1.0287556489694618,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0641080530578506,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 23525,
+      "dual_pg": 15840
+     }
+    },
+    {
+     "restart": 1,
+     "medians_ns": {
+      "gfx": 11550223.5,
+      "ptx": 10852728.0,
+      "gp": 22729047.5,
+      "pg": 22553561.0,
+      "dual_gp": 22727308.5,
+      "dual_pg": 23047423.0
+     },
+     "C": 1.0218972959525106,
+     "Q": 1.0287672586355419,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0642691404410025,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 24335,
+      "dual_pg": 13907
+     }
+    },
+    {
+     "restart": 2,
+     "medians_ns": {
+      "gfx": 11549647.5,
+      "ptx": 10853355.0,
+      "gp": 22730044.5,
+      "pg": 22552259.0,
+      "dual_gp": 22726197.0,
+      "dual_pg": 23045709.5
+     },
+     "C": 1.0218803136306656,
+     "Q": 1.0286884313832487,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0641545863007338,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 34175,
+      "dual_pg": 22533
+     }
+    },
+    {
+     "restart": 3,
+     "medians_ns": {
+      "gfx": 11549713.0,
+      "ptx": 10851461.5,
+      "gp": 22728516.5,
+      "pg": 22554258.0,
+      "dual_gp": 22726898.0,
+      "dual_pg": 23048770.5
+     },
+     "C": 1.0219254608154256,
+     "Q": 1.0289090199266115,
+     "compressed": false,
+     "skew_ok_rows": {
+      "dual_gp": 6,
+      "dual_pg": 6
+     },
+     "timing_valid": true,
+     "solo_larger_over_smaller": 1.0643463094809855,
+     "solo_balanced": true,
+     "max_skew_ns": {
+      "dual_gp": 13275,
+      "dual_pg": 53981
+     }
+    }
+   ]
+  }
+ },
+ "comparability": {
+  "comparable": true,
+  "restarts": [
+   {
+    "restart": 0,
+    "vk_routes": true,
+    "gl_routes": true,
+    "embedded_vk_gl": true,
+    "native_over_embedded_vk": {
+     "gfx": 1.0112969863172911,
+     "ptx": 0.9977645764650293
+    },
+    "native_over_embedded_gl": {
+     "gfx": 1.000013853257037,
+     "ptx": 0.9976150083927605
+    },
+    "embedded_gl_over_vk": {
+     "gfx": 0.9987753584637289,
+     "ptx": 1.0141867503824904
+    }
+   },
+   {
+    "restart": 1,
+    "vk_routes": true,
+    "gl_routes": true,
+    "embedded_vk_gl": true,
+    "native_over_embedded_vk": {
+     "gfx": 1.0111499191890716,
+     "ptx": 1.0046359748140636
+    },
+    "native_over_embedded_gl": {
+     "gfx": 1.0000424252213265,
+     "ptx": 0.997484214299501
+    },
+    "embedded_gl_over_vk": {
+     "gfx": 0.9987637095372461,
+     "ptx": 1.0142030939808067
+    }
+   },
+   {
+    "restart": 2,
+    "vk_routes": true,
+    "gl_routes": true,
+    "embedded_vk_gl": true,
+    "native_over_embedded_vk": {
+     "gfx": 1.011164861688259,
+     "ptx": 1.011687793703284
+    },
+    "native_over_embedded_gl": {
+     "gfx": 0.9999691342098237,
+     "ptx": 0.9977122222506173
+    },
+    "embedded_gl_over_vk": {
+     "gfx": 0.998619225670056,
+     "ptx": 1.014086757489642
+    }
+   },
+   {
+    "restart": 3,
+    "vk_routes": true,
+    "gl_routes": true,
+    "embedded_vk_gl": true,
+    "native_over_embedded_vk": {
+     "gfx": 1.0111915330408743,
+     "ptx": 0.9976704214455822
+    },
+    "native_over_embedded_gl": {
+     "gfx": 0.9999727273388428,
+     "ptx": 0.9976098281395736
+    },
+    "embedded_gl_over_vk": {
+     "gfx": 0.9987909038473678,
+     "ptx": 1.013879834646807
+    }
+   }
+  ]
+ },
+ "anomalies": [],
+ "scope": "Elapsed-time contrast of two PTX routes beside two independent graphics clients in one process, on one GPU and driver. Cross-client stress test, not driver causality. No result shows instruction overlap, SM occupancy, spatial partitioning or exclusion."
+}

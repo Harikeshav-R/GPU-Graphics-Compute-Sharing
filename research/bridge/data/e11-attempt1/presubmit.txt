@@ -1,0 +1,22 @@
+2026-12-30T05:31:13Z
+7132eed44cb5cb30a1173c4c72be7f0b2cae9b62
+?? research/BRIDGE.md
+?? research/bridge/
+offline files frozen before submission: analysis.sha256, independent.sha256
+one build; verified before submission: manifest.sha256, build.sha256, no prior out/ or job.log
+preflight: project active and funded; partition debug-nextgen UP; no own jobs queued or running; no prior e11 job; next listed downtime 2027-01-07
+4843248cd6bad53dbb579d6d6b972d322f9d46316ae792ee41c0b28d0c5a15c7  BRIDGE.submitted.md
+afb60e75a03f3e6097a1a8688e16da084e38330a53a049a7dde18b147280c700  analysis.sha256
+b46f55b531270fb39e49f112532552e9ab626a48c0702dab1a89489095a17ed5  independent.sha256
+0c2db9c811c0bab097f14b352a41d9b218228d145c5f700e179a1c915e672a88  source.tar.gz
+a6785b17a6ba4348aaf1c310ea6dfe54cc77d4e7db11874859bd145b84aae6dd  offline-analysis.tar.gz
+d96bc1fc09ba277f98188141631741514e86c0ea841687dda0766ec2c1ddb061  independent.tar.gz
+e2ab8a9dc3292e2f5e80470b1740d3aea16af1268b310a59be928ae078958a8b  manifest.sha256
+3966d10fb264f77926e2edc041be40acfa3d97d90e3bb6bfa97e1091559fdf24  build.sha256
+
+archive sanitization after collection: tar uid/gid/uname/gname and pax fields cleared, gzip header reset;
+member names, types, modes, whole-second mtimes and contents verified unchanged. The digests above are the
+originals frozen before submission. original -> sanitized (the file now in this directory):
+source.tar.gz  0c2db9c811c0bab097f14b352a41d9b218228d145c5f700e179a1c915e672a88 -> 072bc0fe5db0baffc7610ee8e03191515b622ab4d42b8404ff9281c1972e3671
+offline-analysis.tar.gz  a6785b17a6ba4348aaf1c310ea6dfe54cc77d4e7db11874859bd145b84aae6dd -> af298f9b874e40fa7ea2d387c3821a34bd6ebafbcfab0d6d69ce9731399fd404
+independent.tar.gz  d96bc1fc09ba277f98188141631741514e86c0ea841687dda0766ec2c1ddb061 -> 16f2c9495c89c438f5993a3c558e7d79a8e0ce4d980587abda2926e8c7993f6e

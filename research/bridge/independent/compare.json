@@ -1,0 +1,43 @@
+{
+ "compared": 332,
+ "compared_by_kind": {
+  "verdict": 1,
+  "cell_set": 1,
+  "identity": 8,
+  "label": 4,
+  "compressed_restarts": 4,
+  "restart_count": 5,
+  "restart_id": 16,
+  "median_ns": 96,
+  "C": 16,
+  "Q": 16,
+  "compresses": 16,
+  "skew_ok_rows": 32,
+  "max_skew_ns": 32,
+  "skew_gate": 16,
+  "solo_ratio": 16,
+  "balance_gate": 16,
+  "comparable": 1,
+  "comparability_gate": 12,
+  "cross_cell_ratio": 24
+ },
+ "mismatch_count": 0,
+ "mismatches": [],
+ "independent_only": {
+  "problems": [],
+  "anomalies": [
+   "restart0 A: warm-up outlier block 0 dual_pg 30346293 ns",
+   "restart2 A: warm-up outlier block 0 dual_pg 22287846 ns"
+  ],
+  "rows_replayed": 768,
+  "words_replayed": 21120
+ },
+ "primary_only": {
+  "why": [
+   "GL embedded: Criterion not met; GL native: Criterion not met"
+  ],
+  "reasons": [],
+  "anomalies": [],
+  "scope": "Elapsed-time contrast of two PTX routes beside two independent graphics clients in one process, on one GPU and driver. Cross-client stress test, not driver causality. No result shows instruction overlap, SM occupancy, spatial partitioning or exclusion."
+ }
+}
