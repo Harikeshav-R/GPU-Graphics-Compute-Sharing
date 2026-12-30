@@ -3,6 +3,7 @@
 usage: python3 reduce.py ../data/attempt2 > attempt2.json
 Reads out/{pilot,restart0..4}.csv[.gz], their .stderr, out/{status,lock}.json and SHA256SUMS."""
 import argparse, ctypes, csv, gzip, hashlib, json, os, subprocess, sys, tempfile, collections
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 M = (1 << 64) - 1
@@ -12,9 +13,10 @@ G_ON = set(ARMS) - {'ptx'}
 P_ON = set(ARMS) - {'gfx'}
 
 def lib():
-    so = os.path.join(tempfile.mkdtemp(), 'replay.so')  # nothing built inside the repository
-    subprocess.check_call(['cc', '-O3', '-mcpu=native', '-shared', '-fPIC', os.path.join(HERE, 'replay.c'), '-o', so])
-    l = ctypes.CDLL(so)
+    with tempfile.TemporaryDirectory() as tmp:  # nothing built inside the repository; mapping outlives the file
+        so = os.path.join(tmp, 'replay.so')
+        subprocess.check_call(['cc', '-O3', '-mcpu=native', '-shared', '-fPIC', os.path.join(HERE, 'replay.c'), '-o', so])
+        l = ctypes.CDLL(so)
     l.replay32.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
     l.replay32.restype = None
     return l
@@ -172,12 +174,12 @@ def verdict(rows):
 
 def artifacts(d, bad):
     """Hashes, per-process logs, status and lock."""
-    sums = dict(l.split(None, 1)[::-1] for l in open(os.path.join(d, 'SHA256SUMS')).read().splitlines() if l)
+    sums = dict(l.split(None, 1)[::-1] for l in Path(d, 'SHA256SUMS').read_text().splitlines() if l)
     for name, want in sums.items():
         with open(os.path.join(d, name.lstrip('*')), 'rb') as f:
             if hashlib.sha256(f.read()).hexdigest() != want:
                 bad.append(f'hash mismatch {name}')
-    status = json.load(open(os.path.join(d, 'out/status.json')))
+    status = json.loads(Path(d, 'out/status.json').read_text())
     names = ['pilot'] + [f'restart{r}' for r in range(5)]
     if not status['complete'] or status['error'] or [p['name'] for p in status['processes']] != names \
             or any(p['exit'] for p in status['processes']):
@@ -188,7 +190,7 @@ def artifacts(d, bad):
         bad.append('MIG not recorded Disabled')
     gate_lines = {}
     for n in names:
-        lines = open(os.path.join(d, f'out/{n}.stderr')).read().splitlines()
+        lines = Path(d, f'out/{n}.stderr').read_text().splitlines()
         rest = [l for l in lines if not l.startswith(('host: uuid_match=1', 'host: device=', 'host: ext_revision=2 header_revision=2',
                 'host: cuda_cc=8.0 ', 'host: queue_family ', 'host: chosen ', 'host: wrong_seed_rejected '))]
         rejected = sorted(l.split('side=')[1] for l in lines if 'wrong_seed_rejected' in l)
@@ -197,7 +199,7 @@ def artifacts(d, bad):
         gate_lines[n] = sorted(l for l in lines if 'wrong_seed' not in l)
     if any(v != gate_lines['pilot'] for v in gate_lines.values()):
         bad.append('gate lines differ between processes')
-    lock = json.load(open(os.path.join(d, 'out/lock.json')))
+    lock = json.loads(Path(d, 'out/lock.json').read_text())
     return status, lock, len(sums), gate_lines['pilot']
 
 def main():
@@ -225,7 +227,7 @@ def main():
     else:
         k = sum(v['meets'] for v in res)
         final = 'Candidate compression' if k == 5 else 'Criterion not met' if k == 0 else 'Mixed'
-    hashes = {n: hashlib.sha256(open(path(n), 'rb').read()).hexdigest()
+    hashes = {n: hashlib.sha256(Path(path(n)).read_bytes()).hexdigest()
               for n in ['pilot'] + [f'restart{r}' for r in range(5)]}
     json.dump({'verdict': final, 'problems': bad[:40], 'n_problems': len(bad), 'sha256sums_entries': nsums,
                'csv_sha256': hashes, 'gate_lines': gates, 'locked': locked, 'calibration_median_ns': hist,
