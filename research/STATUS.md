@@ -1,6 +1,6 @@
 # Current state
 
-Last meaningful update: 2026-12-30 · [E19](OWNER-ZINK.md): offline queue and CUDA-command ownership and teardown on a fake device pass synthetic checks; no command was called, no driver was involved and there is no runtime authorization. No GPU run; the user has forbidden OSC contact. Repository records are canonical.
+Last meaningful update: 2026-12-30 · [E20](E20.md): desk review and proposal for a controlled-host preflight, decision C (no confirmed suitable authorized host). Not authorized, implemented, frozen or run. No GPU execution is authorized; the user has forbidden OSC contact and access. Repository records are canonical.
 
 ## Objective and status
 
@@ -16,6 +16,7 @@ Investigate true simultaneous execution of native CUDA and OpenGL rendering on o
 
 **E09 produced candidate compression in 10/18 cells, criterion not met in 5, mixed in 1, and inconclusive in 2. Readback-path comparisons found no material improvement: 9/12 were not material and 3/12 inconclusive. E09b and E09c both left the width-256 reservation decision inconclusive. Their descriptive ready-time ratios were 0.832–0.864 and 0.817–0.845, respectively. Native CUDA with OpenGL remains unresolved.**
 
+- [E20](E20.md): desk review only, based on commit `a2725f3`; decision C. Applied to its gates, the historical E14 enumeration would be decision D (identity failure); that is a reading of old records, not a new observation.
 - [E16](PRIVATE-ZINK.md): private Mesa 24.2.8 veto before Zink's `vkCreateDevice`. Linux arm64 compile checks and local synthetic gate tests (180 labelled cases, not Vulkan calls) pass. The adapter was not executed, loaded-library identity is unproven and nothing ran on Ascend.
 - [E17](OFFLINE-ZINK.md): CPU only. The actual E16 libraries passed 10/10 pre-initialization mapping arms; a separate synthetic DRM/Vulkan rebuild passed 38/38 refusal cases. Mapping checks are snapshots in test probes, not mediation; no device was created and E14 stays unexplained.
 - [E18](QUEUE-ZINK.md): CPU only. The opt-in request passed 39/39 synthetic cases, E17's 38 and the load controls on the rebuilt libraries; fake creation always fails, so queue retrieval is only unit-tested with sentinels. A translated-GL/Vulkan PTX route, not native CUDA.
@@ -48,11 +49,11 @@ Earlier native-GL evidence is unchanged. [E02](PROGRESS.md) found 1, 3 and 9 lon
 
 ## Next actions and ownership
 
-1. **After E19, recommended and not approved** ([plan](PLAN.md#e19-offline-device-ownership)): no more synthetic driver-success coverage for now. Prepare for a controlled single-visible GPU and draft a separate CPU-run, instance-level preflight proposal covering both CIG prerequisites and the strict gates. **No OSC contact** (user instruction). No GPU use, gate change or live authorization.
+1. **After E20, next input needed** ([plan](PLAN.md#e20-controlled-host-preflight-proposal), [proposal](E20.md)): the owner privately nominates an existing Linux host with exactly one NVIDIA A100 and attests to it; no provisioning, spending or identifiers in records. The unchanged E16 gate requires the A100 name. A dedicated host comes first (full passthrough conditional). RTX is not eligible and would need a separate proposal. Nomination is not permission to run. **No OSC contact or access** (user instruction). No GPU use, gate change or live authorization.
 2. **EPFL native-path gates remain open:** confirm permission and whether the GPU is passed through or virtualized; then check both the CUDA Vulkan CIG attribute and `VK_NV_external_compute_queue` before building or claiming a supported native scheduling path. A Vulkan proxy result does not establish native CUDA/OpenGL overlap. No job remains running.
 3. Preserve the existing no-integration gate: confirm the intended RLinf configuration, package and asset revisions, and trace independent work without changing observation age only after a viable mechanism and native correctness evidence exist. No unsupported driver work or external contact without approval.
 
-**Authorization and environment:** routine bounded GPU jobs remain covered by the 2026-12-29 approval on the selected OSC project; jobs ended. Ask before substantial compute, new spending, privileged changes or additional external sharing. No system-wide GPU switch capture pending OSC guidance on isolation and permission. No support request sent. EPFL RTX VM access is pending; guest hardware exposure and host control are unknown.
+**Authorization and environment:** the 2026-12-29 standing approval for routine bounded GPU jobs on the selected OSC project is **superseded**; those jobs ended. No new GPU execution is authorized, routine or otherwise, and there is to be no OSC contact or access. Any run needs new explicit approval, as do substantial compute, new spending, privileged changes and additional external sharing. No system-wide GPU switch capture pending OSC guidance on isolation and permission. No support request sent. EPFL RTX VM access is pending; guest hardware exposure and host control are unknown.
 
 ## GitHub mirror
 
@@ -77,4 +78,5 @@ Earlier native-GL evidence is unchanged. [E02](PROGRESS.md) found 1, 3 and 9 lon
 - E17: `PVTSU_lAHOA8xKD84BxjvPzgAGUtc` (`AT_RISK`, 2026-12-30 15:41:03 UTC). GitHub MCP confirmed private Project, public repository, 11 fields, zero items and 16 mapped updates, E16 latest, all paginated to the end and identical to the earlier read; no conflict. Appended the approved E17 summary only. Exact body verified by ID (SHA-256 prefix `394346e49bc2`); the 16 prior entries unchanged. No pending status sync.
 - E18: `PVTSU_lAHOA8xKD84BxjvPzgAGUvg` (`AT_RISK`, 2026-12-30 16:02:07 UTC). GitHub MCP confirmed identity, private Project, public repository, 11 fields, zero items and 17 mapped updates, E17 latest, all paginated to the end and identical to the earlier read; no conflict. Appended the approved E18 summary only. Exact body verified by ID (SHA-256 prefix `60edceaedca4`); the 17 prior entries unchanged. No pending status sync.
 - E19: `PVTSU_lAHOA8xKD84BxjvPzgAGUyE` (`AT_RISK`, 2026-12-30 16:17:58 UTC). GitHub MCP confirmed identity, private Project, public repository, 11 fields, zero items and 18 mapped updates, E18 latest, all paginated to the end and identical to the earlier read; no conflict. Appended the approved E19 summary only. Exact body verified by ID (SHA-256 prefix `5fe61a765666`); the 18 prior entries unchanged. No pending status sync.
+- E20: `PVTSU_lAHOA8xKD84BxjvPzgAGU8o` (`AT_RISK`, 2026-12-30 17:58:26 UTC). GitHub MCP confirmed identity, private Project, public repository, 11 fields, zero items and 19 mapped updates, E19 latest, all paginated to the end and identical to the pre-sync snapshot; no conflict. Appended the approved E20 summary only. Exact body verified by ID (SHA-256 prefix `82c6f6e731bb`); the 19 prior entries unchanged. No pending status sync.
 - Individual milestone items remain pending: MCP `add_project_item` accepts existing issues or PRs, not drafts. Do not create public issues or mirror other material without approval.

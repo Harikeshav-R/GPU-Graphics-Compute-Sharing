@@ -146,3 +146,9 @@ Gate 1's statement that the device EGL platform needs a DRM device for hardware 
 2026-12-30. This takes up E18's proposed step, approved by the user for offline work only. [E19](OWNER-ZINK.md) passed its synthetic checks: one fake device carried queue retrieval and resolution of five CUDA-launch commands, incomplete results were refused, and the device was destroyed before the instance. No command was called and no EGL initialization succeeded. This supersedes the E18 next step.
 
 **Next, recommendation only:** stop adding synthetic driver-success coverage for now. Prioritize readiness for a controlled GPU that is the only one visible, and a separate CPU-run, instance-level preflight proposal (no `VkDevice`, CUDA context or submission) checking both CIG prerequisites, the CUDA Vulkan CIG attribute and `VK_NV_external_compute_queue`, and the strict device gates before hardware. It needs approval; no permission is granted, with no OSC contact and no GPU use.
+
+## E20: controlled-host preflight proposal
+
+2026-12-30. This takes up E19's proposal step as a desk review only. [E20](E20.md) is not authorized, implemented, frozen or run. Its decision is C: no suitable authorized host is confirmed. It prioritizes discriminating platform capability over further synthetic tests.
+
+**Next input, not an approval:** an owner-attested existing Linux host with exactly one NVIDIA A100, with no provisioning or spending, nominated privately with no identifiers in records. The unchanged [E16](PRIVATE-ZINK.md) gate requires the A100 name. Prefer a dedicated bare-metal host; full passthrough is conditional. An RTX GPU is not eligible under that gate and would need a separate proposal. Owner authorization, isolation and a frozen loader closure come before any driver load; a later renderer recheck needs its own approval. No OSC contact or GPU execution is authorized.
