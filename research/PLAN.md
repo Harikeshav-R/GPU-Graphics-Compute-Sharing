@@ -61,11 +61,10 @@ The user authorized continuing the experiments with bounded routine GPU jobs. [E
 3. **Translated OpenGL is its own gate.** A Vulkan CIG result does not carry to GL through [Zink](VUDA.md); check rendering correctness and participation separately. Native NVIDIA GL stays the target.
 4. **Not on this evidence:** unapproved VUDA-style work, reruns of the stock cadence studies, or LIBERO/RLinf integration.
 
-## Next direction after E06–E08
+## Next direction after E09–E09c
 
-2026-12-30. Extends the direction above. [E06](DOMAIN.md#e06-not-established) was not established (blind detector). [E06b](DOMAIN.md) gave a conditional joint-progress candidate for the compute-only family alone (240/240 full 2 ms bins), with no working serial negative control. [E07](DOMAIN.md#e07-only-the-compute-only-route-compresses): a second graphics-family queue does not compress. [E08](DOMAIN.md#e08-criterion-not-met-in-all-four-conditions): no compression with the wider raster and PTX proxy. None of this is proof of simultaneous issue or a native-GL result.
+2026-12-30. [E09](PRESSURE.md) produced candidate compression in 10/18 cells, criterion not met in 5, mixed in 1 and inconclusive in 2. For readback-path comparisons, 9/12 were not material and 3/12 inconclusive; no material improvement was found. [E09b](PRESSURE.md) and [E09c](PRESSURE.md) both left the 256-wide reservation question inconclusive. Their ready-time ratios were descriptive (0.832–0.864 and 0.817–0.845); neither establishes a reservation effect. These are Vulkan proxy results, not native GL or CUDA results. No measured occupancy, SM co-residency, or necessity of partitioning is established.
 
-1. **Do not assume** that a common device or an extra queue is sufficient.
-2. **First: qualify a native scheduling path on permitted EPFL hardware.** Check permission, GPU pass-through, the CIG attribute and the external compute queue before building on it.
-3. **On OSC: find why compression was lost under pressure.** Control transfer and barrier work and match solo service times of the two sides before scaling the workload further.
-4. **No integration yet,** and no external contact.
+1. **Next decision — test reservation dose at width 256.** Preregister a separate fixed-work estimand and compare reservation doses within randomized pairs, with an independent check that the reservation actually changes residency. Keep this estimand separate from the earlier absolute-target outcome; do not reinterpret or pool the prior studies.
+2. **Retain the native EPFL gates.** Confirm permission and whether the GPU is passed through or virtualized, then check the CUDA-in-Graphics attribute and external compute queue together before building or making a native scheduling claim. Native OpenGL remains the target and is not established by Vulkan results.
+3. **No LIBERO/RLinf integration yet.** Do not infer partitioning or its necessity from these timing patterns; no external contact or unsupported driver work without approval.

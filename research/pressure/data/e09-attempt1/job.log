@@ -1,0 +1,52 @@
+2026-12-30T01:47:40Z
+study: e09
+Linux 5.14.0-570.154.1.el9_6.x86_64
+Python 3.9.21
+gpu: NVIDIA A100-PCIE-40GB, 580.95.05, Default, 40960 MiB
+PRETTY_NAME="Red Hat Enterprise Linux 9.6 (Plow)"
+5.14.0-570.154.1.el9_6.x86_64
+glibc 2.34
+Cuda compilation tools, release 12.6, V12.6.77
+Build cuda_12.6.r12.6/compiler.34841621_0
+g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+Python 3.9.21
+vulkan-headers-1.4.304.0-1.el9.noarch
+vulkan-loader-1.4.304.0-1.el9.x86_64
+libglvnd-1.3.4-1.el9.x86_64
+libglvnd-1.3.4-1.el9.i686
+#define CUDA_VERSION 12060
+#define VK_HEADER_VERSION 304
+#define VK_NV_CUDA_KERNEL_LAUNCH_SPEC_VERSION 2
+env CUDA_LAUNCH_BLOCKING: unset
+env CUDA_DEVICE_MAX_CONNECTIONS: unset
+env CUDA_MODULE_LOADING: unset
+env CUDA_CACHE_DISABLE: unset
+env CUDA_FORCE_PTX_JIT: unset
+env CUDA_DISABLE_PTX_JIT: unset
+env CUDA_AUTO_BOOST: unset
+env CUDA_MPS_PIPE_DIRECTORY: unset
+env CUDA_MPS_ACTIVE_THREAD_PERCENTAGE: unset
+env VK_ICD_FILENAMES: unset
+env VK_DRIVER_FILES: unset
+env VK_INSTANCE_LAYERS: unset
+env VK_LAYER_PATH: unset
+env __GL_THREADED_OPTIMIZATIONS: unset
+env __GL_SYNC_TO_VBLANK: unset
+env LD_PRELOAD: unset
+run.py exit: 0
+e3c17a715dfb280a1d4a4c137e6143ed44ddcc5ff6b5a228d6936c55adf01371  out/lock.json
+c99d4c3adac54c5f2ddab6ce3a4ff3c54e446d0cac853af47dc95b23de4f8b71  out/pilot.csv
+eebffb29153d211a7eea92d02487f012318b7138eceaeef847d6303be61b1aca  out/pilot.stderr
+c14aefa3b0396ecc044cd50467b3fd46f8d5afe4477b7c200631f2c266b798a3  out/provenance.json
+7135361f63789f2ec64a3fa84b7d317ccb8e1a6cd40a1bcdce6d41cce70176fd  out/restart0.csv
+eebffb29153d211a7eea92d02487f012318b7138eceaeef847d6303be61b1aca  out/restart0.stderr
+ea77ff01a8ce4e6e5264d73834d0b6027d115bc8a2a0994fad1f01336c98854f  out/restart1.csv
+eebffb29153d211a7eea92d02487f012318b7138eceaeef847d6303be61b1aca  out/restart1.stderr
+ff205bc3c29d6ee78e53620f4d922b0e49978d273ccc51b97b00ea7e8d833eec  out/restart2.csv
+eebffb29153d211a7eea92d02487f012318b7138eceaeef847d6303be61b1aca  out/restart2.stderr
+95193ea582220c621122f138a0cc99268ff5cbb7780cfc03140eca5f7d6e971f  out/restart3.csv
+eebffb29153d211a7eea92d02487f012318b7138eceaeef847d6303be61b1aca  out/restart3.stderr
+f646af7e41a1038050c0336775132080c1585e3b41f1b462eceb8b418b6ab3cb  out/status.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.stdout
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.stderr
+2026-12-30T01:48:42Z

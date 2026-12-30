@@ -1,0 +1,13 @@
+# e09b attempt 1: one authorized job, no retry. ACCOUNT is the authorized Slurm account.
+# OSC Ascend. Submitted 2026-12-30T01:49:20Z from a private copy of one shared build of
+# the files in source.tar.gz (hashes: manifest.sha256, presubmit.txt).
+# Login node, staged research/ layout, pressure/:
+bash job.sh build
+# Private per-study copy of the built tree:
+(cd .. && sha256sum -c --quiet manifest.sha256) && sha256sum -c --quiet build.sha256
+sbatch --parsable --account="$ACCOUNT" --partition=debug-nextgen --nodes=1 --ntasks=1 --cpus-per-task=4 --gres=gpu:1 --time=00:05:00 --job-name=e09b-pressure --output=job.log job.sh e09b
+# Accounting (job ID withheld): State|Elapsed|ExitCode|Timelimit|Partition|AllocTRES
+# COMPLETED|00:00:20|0:0|00:05:00|debug-nextgen|billing=4,cpu=4,gres/gpu:a100=1,gres/gpu=1,mem=16108M,node=1
+# Workstation: fetch, then
+bash job.sh sanitize <evidence> "$PRIVATE_IDENTIFIERS"
+bash job.sh reconcile <evidence>

@@ -1,0 +1,192 @@
+{
+ "study": "e09",
+ "sha256": {
+  "analyze.py": "883797dbe7f20121ba59738bfff0f3cab735c1f0d53fca92f02a7f9ee65c11e9",
+  "build.sh": "e9530a526547fe95082c89eb271cf172660ee47d425205070c86a223bdec5287",
+  "common.hpp": "4ea01a921405f80160123bf1f4cc11f360cf9aa76982beb436f98cbd95fd030c",
+  "graphics.cpp": "87000470ad7e3f85e22d7202968ead1412d0f7348595324c6564797523b21a10",
+  "host": "38d6534589969a36188db08459ffec2034bfaaed85054326e8381b4dc1218d71",
+  "host.cpp": "0fbab8aac5c2e1787f631f2516e05b1d9c33ee675d6a584f3ff2a75f4e75cdd3",
+  "job.sh": "34b464d5d9e85b71e9befd3113fb266bda6bafd295aa5316e0e9b2a97f1b5aa9",
+  "oracle.hpp": "2e482ac5302871f755c5126faf9345ab803ca102e666ff9ccb79531ae0cb0f25",
+  "ptx.cpp": "0afbdcaddf1dacc5b4fbd3798a8fbdedc54aba96887dd78b5d7df3e85b70908a",
+  "replay.cpp": "b6b91881a46a4dc7467b1d935cd39c5b566f3d818703d1dea6e174b42521102c",
+  "run.py": "d67933fd74e69beadd907c93fa40f4ff4a90ccd8c9b7c305220d9fd493616d0b",
+  "test_analyze.py": "c4425f7dcc1e49d4f743d7105ce4b7eebf090300528cdabc6e00ea801e2b1d4d",
+  "test_run.py": "8bcc6176706296f7bca79ed7a146f19f8bc983315c792e0ad85cb2398f0b7cf2",
+  "wide.ptx": "9bfd03231fe7e4ab09e2624d8a31127878ccf2f8397ddec45743e67b91dbfb40",
+  "../queue/analyze.py": "5fa9035dd68a69ad591e6ecae1c16955a3093a6670d9a3bd29240abd7d89dd0c",
+  "../queue/run.py": "69efb0c03a37ad947122a0acc3cde1a0fbe0fdbe9addc648cc291276297e40ca",
+  "../domain/wide.cu": "94488de5ebac16e07c4c27f245b70ab8406cc4d02de3e1eb127d63964666cb40",
+  "../domain/wide.frag.spv": "16c80e04bf026278dc9abcaca18899ac4db910cfc7a34b35059dfd26081684bd",
+  "../domain/base.vert.spv": "4f1297aa4b0f738d59bbb7bf6a9c68ad1a3c418bc7636f1e2ccee1bbf9f2c4cb"
+ },
+ "platform": "Linux-5.14.0-570.154.1.el9_6.x86_64-x86_64-with-glibc2.34",
+ "python": "3.9.21",
+ "revision": {
+  "exit": 128
+ },
+ "local_changes": {
+  "exit": 128
+ },
+ "gxx": {
+  "exit": 0,
+  "output": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+ },
+ "protocol": {
+  "master_seed": 42,
+  "restarts": 4,
+  "blocks": 8,
+  "warmup_blocks": 2,
+  "conditioning_rows": 24,
+  "calibration_rows": 7,
+  "calibration_discard": 2,
+  "target_ns": 3000000,
+  "round_limits": [
+   4096,
+   1048576
+  ],
+  "cells": [
+   [
+    64,
+    1,
+    "inline",
+    0,
+    false
+   ],
+   [
+    64,
+    1,
+    "transition",
+    0,
+    false
+   ],
+   [
+    64,
+    1,
+    "deferred",
+    0,
+    false
+   ],
+   [
+    64,
+    16,
+    "inline",
+    0,
+    false
+   ],
+   [
+    64,
+    16,
+    "transition",
+    0,
+    false
+   ],
+   [
+    64,
+    16,
+    "deferred",
+    0,
+    false
+   ],
+   [
+    64,
+    256,
+    "inline",
+    0,
+    false
+   ],
+   [
+    64,
+    256,
+    "transition",
+    0,
+    false
+   ],
+   [
+    64,
+    256,
+    "deferred",
+    0,
+    false
+   ],
+   [
+    256,
+    1,
+    "inline",
+    0,
+    false
+   ],
+   [
+    256,
+    1,
+    "transition",
+    0,
+    false
+   ],
+   [
+    256,
+    1,
+    "deferred",
+    0,
+    false
+   ],
+   [
+    256,
+    16,
+    "inline",
+    0,
+    false
+   ],
+   [
+    256,
+    16,
+    "transition",
+    0,
+    false
+   ],
+   [
+    256,
+    16,
+    "deferred",
+    0,
+    false
+   ],
+   [
+    256,
+    256,
+    "inline",
+    0,
+    false
+   ],
+   [
+    256,
+    256,
+    "transition",
+    0,
+    false
+   ],
+   [
+    256,
+    256,
+    "deferred",
+    0,
+    false
+   ],
+   [
+    256,
+    16,
+    "inline",
+    0,
+    true
+   ],
+   [
+    256,
+    256,
+    "inline",
+    0,
+    true
+   ]
+  ]
+ }
+}

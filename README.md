@@ -2,16 +2,14 @@
 
 Investigating how graphics rendering and compute workloads can share a GPU spatially, so they execute simultaneously and efficiently without compromising correctness.
 
-The initial target is native CUDA computation alongside OpenGL rendering in LIBERO/RLinf for robot learning; the longer-term goal includes Vulkan. The first feasibility review found no documented way to co-schedule native CUDA with an ordinary OpenGL context.
+The target remains native CUDA computation alongside OpenGL rendering in LIBERO/RLinf for robot learning; the longer-term goal includes Vulkan. E09's balanced-pressure Vulkan proxy study produced candidate compression in 10/18 cells, did not meet its criterion in 5, was mixed in 1, and was inconclusive in 2. These are timing results, not proof of native OpenGL/CUDA overlap, SM co-residency, or partitioning ([E09](research/PRESSURE.md)).
 
-In a later Vulkan comparison, PTX launched inside the Vulkan device finished a small graphics-plus-compute job in about half the serial time, while the same PTX launched from a CUDA context did not ([E04](research/LAUNCH.md#outcomes)). This is not proof of simultaneous execution and not a result for native OpenGL. See also the inconclusive first run ([E03](research/QUEUE.md#outcomes)) and the short-burst follow-up ([E05](research/BURSTS.md#outcomes)).
+Moving readback did not yield a material path improvement in eligible comparisons (9/12 were not material; 3 were inconclusive). E09b and E09c reservation comparisons at width 256 showed descriptive ready-time ratios of 0.832–0.864 and 0.817–0.845, respectively, but both were inconclusive due to baseline eligibility. Occupancy and the necessity of partitioning were not measured or established.
 
-[Follow-up studies](research/DOMAIN.md) found that only a queue from the dedicated compute-only family compressed; a second graphics queue did not. On that route, a timestamp study saw both chains progress in the same 2 ms windows, conditional on clock assumptions and without a working serial control. With a 256×256 render and many compute blocks, no tested route compressed.
+Next decision: preregister a separate fixed-work estimand and test reservation dose at width 256 using within-pair randomized comparisons plus an independent residency-manipulation check. Keep the fixed-work result distinct from the prior absolute-target estimand. In parallel, preserve the EPFL native-path gates: confirm permission and GPU pass-through, then check the CUDA-in-Graphics attribute and external compute queue before any build or claim about native CUDA. Native OpenGL remains unproven.
 
 - [Current state and handoff](research/STATUS.md)
 - [Research statement and plan](research/PLAN.md)
 - [Working instructions](AGENTS.md)
-
-The [stock Ascend baseline](research/BASELINE.md) compared separate CUDA and headless GL processes on one A100. All outputs matched, but async submission took 10.6% longer than forced serialization for long batches. GPU timestamp ranges intersected in a follow-up diagnostic. That does not distinguish spatial co-execution from preemption. See the [evidence criteria](research/EXPERIMENT.md). EPFL RTX VM access is pending.
-
-The [CUDA progress experiment](research/PROGRESS.md) found increasingly long interruptions as rendering work increased. Its CUDA-only controls showed why overlapping kernel spans can mislead. The pattern fits time slicing but does not exclude partial sharing. The tested GPU did not expose the required Vulkan CUDA-in-Graphics interfaces. Next is to qualify a supported path for native CUDA on suitable hardware.
+- [E09/E09b/E09c protocol and results](research/PRESSURE.md)
+- [Earlier native-GL baseline](research/BASELINE.md)
