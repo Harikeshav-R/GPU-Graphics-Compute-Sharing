@@ -14,7 +14,7 @@ E12 split the two Vulkan queues across two logical devices on the same GPU. The 
 
 E13 began a feasibility gate for Zink-translated desktop GL, which is not native CUDA/OpenGL. No translated frame has been drawn: the first discovery was inconclusive, a repeat on system libraries passed, and the hardware gate then stopped at Vulkan instance creation ([E13 results](research/ZINK-RESULTS.md)). E14 found **selector-associated loss**: restricting EGL vendors to Mesa was associated with the Vulkan failure, without proving its cause. Its successful arms listed two NVIDIA devices in a one-GPU allocation, so the single-device gate was never met ([E14](research/INSTANCE-RESULTS.md)).
 
-Planned next (E15, not yet run): a safety review, without a GPU run, of whether device selection can fail closed before any Vulkan device is created. In parallel, preserve the EPFL native-path gates: confirm permission and GPU pass-through, then check the CUDA-in-Graphics attribute and external compute queue before any build or claim about native CUDA. Native OpenGL remains unproven.
+E15, a source review without a GPU run, found **no demonstrated guarantee on Ascend** that device selection fails before a Vulkan device is created on anything but the assigned GPU. This is not evidence of wrong GPU access ([E15](research/SELECTION.md)). The proposed next step, pending permission, is to ask OSC about single-GPU Vulkan visibility and matching driver-stack source. In parallel, preserve the EPFL native-path gates: confirm permission and GPU pass-through, then check the CUDA-in-Graphics attribute and external compute queue before any build or claim about native CUDA. Native OpenGL remains unproven.
 
 - [Current state and handoff](research/STATUS.md)
 - [Research statement and plan](research/PLAN.md)
@@ -25,4 +25,5 @@ Planned next (E15, not yet run): a safety review, without a GPU run, of whether 
 - [E12 preregistration](research/SPLIT.md) and [results](research/SPLIT-RESULTS.md)
 - [E13a](research/ZINK.md) and [E13r/E13b](research/TRANSLATED.md) preregistrations, [results](research/ZINK-RESULTS.md)
 - [E14 preregistration](research/INSTANCE.md) and [results](research/INSTANCE-RESULTS.md)
+- [E15 device-selection source review](research/SELECTION.md)
 - [Earlier native-GL baseline](research/BASELINE.md)

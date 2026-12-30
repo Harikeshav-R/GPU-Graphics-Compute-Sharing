@@ -104,9 +104,19 @@ Only after all three pass, preregister a separate overlap study with a native-Vu
 
 Gate 1's statement that the device EGL platform needs a DRM device for hardware is [too strong](ZINK-RESULTS.md#source-correction-drm-is-not-required-on-every-headless-path): upstream Mesa 24.2.8 also reaches Zink through the software-labelled `EGLDevice`, taking the first Vulkan device.
 
-**E15 (planned, not preregistered or run): standalone safety review, reading only.** Can an application-owned renderer be guaranteed to fail **before any `VkDevice` is created** unless Zink would select the assigned GPU?
+**E15 (since done, reading only; [results](SELECTION.md), [next direction](#next-direction-after-e15)).** The question as planned: can an application-owned renderer be guaranteed to fail **before any `VkDevice` is created** unless Zink would select the assigned GPU?
 
 1. **Prefer a controlled environment:** dedicated, or with a single NVIDIA device visible to Vulkan. This needs no weaker gate. Obtaining one, or asking the site why a second device enumerates, needs approval; no contact or monitoring, cgroup or system change is made.
 2. **Source-level fail-closed, not ambient selectors.** Examine the DRM device path, where the assigned render node's fd is matched against Vulkan DRM properties and [no match leaves no device](https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-24.2.8/src/gallium/drivers/zink/zink_screen.c#L1701-1745). The path is **not** fail-closed as a whole until every fallback is vetoed: `eglInitialize` [retries in software](https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-24.2.8/src/egl/main/eglapi.c#L699-716), and the software-device, default-display and surfaceless routes can end at the [first Vulkan device](https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-24.2.8/src/gallium/drivers/zink/zink_screen.c#L1743-1757). A GL UUID check comes after `VkDevice` creation and is secondary only.
 3. **Caveats.** This is upstream source reading; RHEL downstream patches are unchecked and nothing has run. Selection is not isolation: the ICD still enumerates both devices. `VK_LOADER_DEVICE_SELECT` is ignored when its device is not found and cannot tell identical GPUs apart, and a requested layer that is missing [does not stop instance creation](https://github.com/KhronosGroup/Vulkan-Loader/blob/v1.4.304/loader/loader_environment.c#L451). Any layer or Mesa patch needs approval.
 4. **Not permitted by this plan:** relaxing E13b's device gate, running on an allocation with ambiguous selection, or revising a frozen record. A different gate would be a new, reviewed and approved preregistration.
+
+## Next direction after E15
+
+2026-12-30. This supersedes items 1 and 2 above; items 3's approval rule and 4 stand, as do the EPFL and no-integration gates. [E15](SELECTION.md): **no demonstrated guarantee on Ascend**, which is not proof of wrong GPU access.
+
+**Correction to item 2:** an `eglInitialize` software retry is not by itself a first-device fallback. On the assigned Mesa DRM device with override `zink` and no software variables, the retry reopens the primary node and stays DRM-matched, or fails. First-device selection belongs to separate no-fd paths ([details](SELECTION.md#correction-to-the-planned-e15-wording)).
+
+1. **Preferred:** obtain the user's permission to ask OSC whether it can provide one assigned GPU as the only one visible throughout Vulkan initialization, and matching downstream source provenance. No contact yet. Still require no alternate ICD, CPU device or other path, the existing single-device gate, and a separate new proposal and approval.
+2. **Backup, design only:** a private Zink final veto before `CreateDevice`, including the compute-only queue, extension and feature on the same device. Separate approval. An optional layer does not mediate creation.
+3. **Native objective:** unchanged. [Vulkan CUDA-in-Graphics](SELECTION.md#native-objective-retained) remains a gated candidate beside Vulkan graphics, with no Linux or framework guarantee and no native-GL result.
