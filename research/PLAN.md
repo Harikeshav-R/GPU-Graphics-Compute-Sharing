@@ -162,3 +162,12 @@ The [A05 scheduler review](ACCESS.md) found 296 configured A100 nodes with 2–4
 2026-12-30. [E21](E21.md) is a separate design, not a change to E16 or an implementation of E20. E16, E20 and E13b stay frozen; E20 stays at decision C. It considers only a host with exactly two A100s, both assigned to the live job, step and task, and requires that set to match an independently trusted complete inventory before any library constructor runs. Count equality, visibility, an exclusive flag or cgroups do not show this. Subset allocations are rejected with no exceptions; an isolated singleton belongs only to E20. No host is qualified, and nothing is implemented or run.
 
 **Next evidence, before passive validation is considered:** a pre-existing trusted full inventory with its mapping to the allocation, and loader guarantees. Do not book a full node merely to confirm counts. Standing unprivileged OSC approval (no root) is unchanged; it does not satisfy these gates, and OSC staff outreach remains unauthorized.
+
+## Next direction after A06
+
+2026-12-30. This supersedes the E20 and E21 next inputs above; their gates are unchanged. [A06](A06.md) identified no E21-qualified evidence source, which does not prove none exists. **E21 is parked at stage 0** unless an existing owner-attested mechanism is identified. A `2gpus` feature names a configured count, not physical inventory. No further scheduler count probes or jobs for this question.
+
+1. **Prioritize existing information:** an independent trusted full inventory with its allocation mapping, or details of a single-A100 host (E20, still decision C).
+2. **Separately, an EPFL native CIG survey** needs host details (GPU model, driver, passthrough or virtualization), not renderer eligibility. Access is not assumed; permission and the native gates still apply.
+
+Standing unprivileged OSC approval (no root) is unchanged. No outreach is authorized.
