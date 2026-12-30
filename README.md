@@ -10,7 +10,9 @@ Moving readback did not yield a material path improvement in eligible comparison
 
 E11 tested whether the earlier compute-only-route contrast transfers to a native OpenGL client. The verdict is **no transfer under test**: the contrast reproduced beside Vulkan graphics, while beside OpenGL neither embedded PTX nor native CUDA compressed. This does not prove the two exclude each other, and it identifies no cause ([E11](research/BRIDGE-RESULTS.md)).
 
-Planned next (E12, not yet run): compare shared and split Vulkan logical devices on the same GPU with the same compute-only PTX. In parallel, preserve the EPFL native-path gates: confirm permission and GPU pass-through, then check the CUDA-in-Graphics attribute and external compute queue before any build or claim about native CUDA. Native OpenGL remains unproven.
+E12 split the two Vulkan queues across two logical devices on the same GPU. The verdict is **split-associated loss**: the contrast held with one device and with an idle second device, and was lost when the compute-only PTX ran on the second one. The frozen independent reducer returned inconclusive because of an extra log-order restriction; the verdict includes a disclosed post-collection correction. It identifies no cause and says nothing about native OpenGL ([E12](research/SPLIT-RESULTS.md)).
+
+Planned next (E13, not yet run): a feasibility gate on whether Zink-translated desktop GL and embedded PTX can share one Vulkan device on real hardware. It is not native CUDA/OpenGL. In parallel, preserve the EPFL native-path gates: confirm permission and GPU pass-through, then check the CUDA-in-Graphics attribute and external compute queue before any build or claim about native CUDA. Native OpenGL remains unproven.
 
 - [Current state and handoff](research/STATUS.md)
 - [Research statement and plan](research/PLAN.md)
@@ -18,4 +20,5 @@ Planned next (E12, not yet run): compare shared and split Vulkan logical devices
 - [E09/E09b/E09c protocol and results](research/PRESSURE.md)
 - [E10 protocol](research/DOSE.md) and [results](research/DOSE-RESULTS.md)
 - [E11 preregistration](research/BRIDGE.md) and [results](research/BRIDGE-RESULTS.md)
+- [E12 preregistration](research/SPLIT.md) and [results](research/SPLIT-RESULTS.md)
 - [Earlier native-GL baseline](research/BASELINE.md)

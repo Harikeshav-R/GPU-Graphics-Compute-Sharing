@@ -1,0 +1,59 @@
+{
+ "compared": 614,
+ "compared_by_kind": {
+  "experiment": 1,
+  "verdict": 1,
+  "cell_set": 1,
+  "idle_gl_cell_C": 1,
+  "topology": 16,
+  "label": 4,
+  "compressed_restarts": 4,
+  "restart_count": 5,
+  "restart_id": 20,
+  "median_ns": 96,
+  "raw_median_ns": 96,
+  "range_ns": 96,
+  "C": 16,
+  "Q": 16,
+  "compresses": 16,
+  "skew_ok_rows": 32,
+  "max_skew_ns": 32,
+  "skew_gate": 16,
+  "solo_ratio": 16,
+  "balance_gate": 16,
+  "comparable": 1,
+  "comparability_gate": 16,
+  "cross_cell_ratio": 96
+ },
+ "mismatch_count": 0,
+ "mismatches": [],
+ "independent_only": {
+  "problems": [],
+  "anomalies": [
+   "restart0 A: warm-up outlier block 0 dual_pg 32211714 ns",
+   "restart2 A: warm-up outlier block 0 dual_pg 22347561 ns",
+   "restart0 C: warm-up outlier block 0 dual_pg 22487334 ns",
+   "restart2 C: warm-up outlier block 0 dual_pg 22355647 ns",
+   "restart0 D: warm-up outlier block 0 dual_pg 22494708 ns",
+   "restart2 D: warm-up outlier block 0 dual_pg 22360866 ns"
+  ],
+  "rows_replayed": 768,
+  "words_replayed": 21120,
+  "revision": "325188b603df1dbbfadfbe87f49fd6fa4f3ff5d6"
+ },
+ "primary_only": {
+  "why": [
+   "active split B: Criterion not met; idle second device D: Candidate compression"
+  ],
+  "reasons": [],
+  "anomalies": [],
+  "exclusions": "blocks 0-1 of every process (warm-up); no other row or process",
+  "counterhypotheses": [
+   "Device creation order or index: PTX in B runs on the second logical device; D creates one but never submits on it.",
+   "Per-device driver context or channel setup, not the split of the two queues, may set B.",
+   "Clock or power state and the overhead of an idle device or GL context are sampled only before and after each process.",
+   "Four restarts in one job are not independent sessions; C and Q thresholds are not confidence bounds."
+  ],
+  "scope": "Elapsed-time comparison of one Vulkan graphics chain and one embedded compute-only PTX chain on one logical device or on two, one process, one GPU and driver. No result shows a mechanism, native OpenGL overlap, instruction issue, SM occupancy, spatial partitioning or exclusion."
+ }
+}

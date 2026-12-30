@@ -1,0 +1,10 @@
+# e12 attempt 1: one authorized job, no retry. ACCOUNT is the authorized Slurm account.
+# OSC Ascend. Submitted from a private copy of one build of the files in source.tar.gz
+# (hashes: manifest.sha256, presubmit.txt); submission time and job timestamps: presubmit.txt, job.log.
+# Workstation:
+bash job.sh stage NEWDIR 325188b603df1dbbfadfbe87f49fd6fa4f3ff5d6
+# Login node, staged research/ layout, split/:
+bash job.sh build
+sbatch --parsable --wait --account="$ACCOUNT" --partition=debug-nextgen --nodes=1 --ntasks=1 --cpus-per-task=4 --gres=gpu:1 --time=00:05:00 --job-name=e12 --output=job.log job.sh run
+# Workstation, after fetching split/ evidence:
+bash job.sh sanitize DIR

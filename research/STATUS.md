@@ -1,10 +1,12 @@
 # Current state
 
-Last meaningful update: 2026-12-30 · E11 route contrast beside native OpenGL: No transfer under test; next is E12 design. Repository records are canonical.
+Last meaningful update: 2026-12-30 · E12 logical-device split: Split-associated loss (with a disclosed post-collection reducer correction); next is the E13 feasibility gate. Repository records are canonical.
 
 ## Objective and status
 
 Investigate true simultaneous execution of native CUDA and OpenGL rendering on one NVIDIA GPU for LIBERO/RLinf robot learning, then generalize to other workloads and APIs including Vulkan. See the [research statement and plan](PLAN.md).
+
+**E12 (one job) is Split-associated loss: the Vulkan contrast held with one logical device and with an idle second one (`C` 0.519, 4/4) and was lost when the PTX was submitted on the second device (`C` 1.013–1.019, 0/4). The frozen independent reducer returned Inconclusive from an unregistered log-order restriction; a post-collection exactly-once correction agrees with the frozen primary analyzer. No cause identified; nothing about native GL.**
 
 **E11 (one job) is No transfer under test: the Vulkan contrast reproduced (embedded compute-only PTX compressed 4/4, `C` 0.519; native CUDA 0/4), but beside native EGL OpenGL neither route did (0/4, `C` 1.012–1.022). This is no proof of exclusion and identifies no cause.**
 
@@ -12,6 +14,7 @@ Investigate true simultaneous execution of native CUDA and OpenGL rendering on o
 
 **E09 produced candidate compression in 10/18 cells, criterion not met in 5, mixed in 1, and inconclusive in 2. Readback-path comparisons found no material improvement: 9/12 were not material and 3/12 inconclusive. E09b and E09c both left the width-256 reservation decision inconclusive. Their descriptive ready-time ratios were 0.832–0.864 and 0.817–0.845, respectively. Native CUDA with OpenGL remains unresolved.**
 
+- [E12](SPLIT-RESULTS.md) ([preregistration](SPLIT.md)): Split-associated loss. Primary and corrected independent reductions agree on 614 fields; 768-row replay exact; six block-0 warm-up outliers excluded as preregistered. One A100, driver and job; device creation order and per-device context setup are not separated.
 - [E11](BRIDGE-RESULTS.md) ([preregistration](BRIDGE.md)): No transfer under test. All gates, positive control, 768-row replay and independent reduction passed; excluded warm-up rows in two cell-A processes were slow. One A100, driver and job; GL, second context and compiler are confounded.
 - [E10](DOSE-RESULTS.md): Inconclusive; no dual-specific verdict. Solo and serial arms changed little. A separate solo probe supported median interval depth 8/6/4/3 per SM at 0/24576/40960/49152 bytes; this is not measured occupancy and supports no residency claim. Clocks were unlocked and order effects present.
 - [E09](PRESSURE.md): candidate compression in 10/18 non-reference cells; criterion not met in 5, mixed in 1, and inconclusive in 2. These are elapsed-time results on a Vulkan/PTX proxy, not proof of simultaneous issue or native CUDA/OpenGL sharing.
@@ -31,12 +34,12 @@ Earlier native-GL evidence is unchanged. [E02](PROGRESS.md) found 1, 3 and 9 lon
 | --- | --- |
 | 1. Workload and environment — partial | [RLinf v0.4 reference](WORKLOAD.md): synchronous π0 PPO places rendering in spawned simulator processes and policy CUDA in separate workers. The usual action/observation loop is dependent. Installed versions and runtime placement are not known. [OSC policy](OSC.md), [A01 login checks](ACCESS.md) and [A02](PREFLIGHT.md): Ascend direct EGL verified; Cardinal login only. |
 | 2. Mechanism assessment — native path open | [Supported paths](SUPPORT.md): interop provides sharing and ordering, no documented native GL context join found. [VUDA and Zink](VUDA.md): both papers tested Vulkan; neither design is approved for deployment on OSC. Zink + CIG gated out here. [Queue routes](DOMAIN.md): only the compute-only family compressed. |
-| 3. Minimal study — baselines and Vulkan comparator measured | [E01 criteria](EXPERIMENT.md), [GL timing](TIMING.md), [baseline](BASELINE.md), [detector review](DISCRIMINATOR.md), [E02](PROGRESS.md), [E03](QUEUE.md), [E04](LAUNCH.md), [E05](BURSTS.md), [E06–E08 and E06b](DOMAIN.md), [E09/E09b/E09c](PRESSURE.md), [E10](DOSE-RESULTS.md) ([protocol](DOSE.md)), [E11](BRIDGE-RESULTS.md). E09 and E10 use Vulkan graphics/PTX proxies; E11 adds native EGL OpenGL and native CUDA, with no compression beside GL. No mechanism for native CUDA or GL is established. |
+| 3. Minimal study — baselines and Vulkan comparator measured | [E01 criteria](EXPERIMENT.md), [GL timing](TIMING.md), [baseline](BASELINE.md), [detector review](DISCRIMINATOR.md), [E02](PROGRESS.md), [E03](QUEUE.md), [E04](LAUNCH.md), [E05](BURSTS.md), [E06–E08 and E06b](DOMAIN.md), [E09/E09b/E09c](PRESSURE.md), [E10](DOSE-RESULTS.md) ([protocol](DOSE.md)), [E11](BRIDGE-RESULTS.md), [E12](SPLIT-RESULTS.md). E09, E10 and E12 use Vulkan graphics/PTX proxies; E11 adds native EGL OpenGL and native CUDA, with no compression beside GL. No mechanism for native CUDA or GL is established. |
 | 4–5. Integration, throughput, broader APIs and allocation — not started | No inference about learning quality, performance gain or resource isolation from scheduling alone. |
 
 ## Next actions and ownership
 
-1. **E12, planned:** preregister shared versus split Vulkan logical devices with the same compute-only PTX, described in [the plan](PLAN.md#next-direction-after-e11). No implementation or job yet. No repeat GL tuning.
+1. **E13, planned, feasibility gate only:** read-only discovery of render-node and Mesa/Zink availability, then hardware translated GL, then a same-`VkDevice` compute-only queue for PTX, as in [the plan](PLAN.md#next-direction-after-e12). Nothing built or run. Any private Mesa build or layer needs approval; no system or driver hooks. Not native CUDA/OpenGL.
 2. **EPFL native-path gates remain open:** confirm permission and whether the GPU is passed through or virtualized; then check both the CUDA Vulkan CIG attribute and `VK_NV_external_compute_queue` before building or claiming a supported native scheduling path. A Vulkan proxy result does not establish native CUDA/OpenGL overlap. No job remains running.
 3. Preserve the existing no-integration gate: confirm the intended RLinf configuration, package and asset revisions, and trace independent work without changing observation age only after a viable mechanism and native correctness evidence exist. No unsupported driver work or external contact without approval.
 
@@ -58,4 +61,5 @@ Earlier native-GL evidence is unchanged. [E02](PROGRESS.md) found 1, 3 and 9 lon
 - E09: `PVTSU_lAHOA8xKD84BxjvPzgAGTfE` (`AT_RISK`, 2026-12-30 02:02:57 UTC). Sync worker confirmed the private Project update by ID and exact body; all nine prior updates were unchanged. Only the approved high-level objective, milestones and status were mirrored. No pending status sync.
 - E10: `PVTSU_lAHOA8xKD84BxjvPzgAGTsE` (`AT_RISK`, 2026-12-30 04:34:55 UTC). GitHub MCP confirmed private Project, public repository, zero items and ten mapped updates, E09 latest, with no divergence on pre-write check. Appended high-level objective, E10 status and planned E11 only. Exact body verified by ID; the ten prior entries unchanged from the pre-write fetch. No pending status sync.
 - E11: `PVTSU_lAHOA8xKD84BxjvPzgAGTy0` (`AT_RISK`, 2026-12-30 05:36:06 UTC). GitHub MCP confirmed private Project, public repository, zero items and eleven mapped updates, E10 latest, with no divergence on pre-write check. Appended high-level objective, E11 status and planned E12 only. Exact body verified by ID; the eleven prior entries unchanged from the pre-write fetch. No pending status sync.
+- E12: `PVTSU_lAHOA8xKD84BxjvPzgAGT0M` (`AT_RISK`, 2026-12-30 05:53:13 UTC). GitHub MCP confirmed private Project, public repository, zero items and twelve mapped updates, E11 latest, with no divergence on pre-write check. Appended high-level objective, E12 status and the planned translated OpenGL feasibility gate only. Exact body verified by ID (SHA-256 prefix `aa111557714e`); the twelve prior entries unchanged from the pre-write fetch. No pending status sync.
 - Individual milestone items remain pending: MCP `add_project_item` accepts existing issues or PRs, not drafts. Do not create public issues or mirror other material without approval.

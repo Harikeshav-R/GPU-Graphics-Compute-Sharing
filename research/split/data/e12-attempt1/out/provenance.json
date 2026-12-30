@@ -1,0 +1,66 @@
+{
+ "experiment": "e12",
+ "revision": "325188b603df1dbbfadfbe87f49fd6fa4f3ff5d6",
+ "sha256": {
+  "base.frag.spv": "4546066fa5ad27aa0f48169e9cc48afc4e32d7bd307727114881326f5565d80a",
+  "base.ptx": "957618b74c279c93519794d2b4ffd7ba4ceb2eac380eacc8c0af869c929f7a22",
+  "base.vert.spv": "4f1297aa4b0f738d59bbb7bf6a9c68ad1a3c418bc7636f1e2ccee1bbf9f2c4cb",
+  "build.sh": "a6f8fe094d4db293db02a7f26ac1163bd47a53c04c956ebd20e8508a59be98bd",
+  "host": "471674c2137fddc473d15ae7447c60e9bab5e7f3985bf0cb181d8084adb4cf15",
+  "host.cpp": "c2b7324cc4707dec43b7ba498aa4715da42ecaee7410f955f6d4f1b52acb3bce",
+  "job.sh": "40d6fefc21490f3c01448cba5c3685617826706ee11db199a325e4bbc10be497",
+  "run.py": "02a3ac0a40c4d7bf419018c5e41a9e61e45933f3ff46a6444f1240c7999275e9",
+  "../base-revision": "f4feaf8a76bb7466e7222815c6a27079604fbd3de64dc9d48d2b2b34aabd5985",
+  "../bridge/gl.cpp": "629365c0931c6e464544816e883db4633a7ac91a8b29d0563d6a129f60c29bef",
+  "../bridge/gl.hpp": "4e88e70e705d39d70e6438aa0bbb7a3890a0a4fb514acfa8626cf9340590e9df",
+  "../domain/base.frag.spv": "4546066fa5ad27aa0f48169e9cc48afc4e32d7bd307727114881326f5565d80a",
+  "../domain/base.vert.spv": "4f1297aa4b0f738d59bbb7bf6a9c68ad1a3c418bc7636f1e2ccee1bbf9f2c4cb",
+  "../domain/common.hpp": "c58672b3e1aa0a670e8fa717442002f2f4ef909a97e5cce3f91550ded7bae2ab",
+  "../domain/graphics.cpp": "f3155afa1d2cbaa495f2db96dcad37960d612d46545ca76602a751300690f901",
+  "../domain/native.hpp": "0ad9551e1d0f6be3ec265f7c98f67d85bd9c4ee2b1179d8923fe65ef9c6eaf8a",
+  "../domain/oracle.hpp": "01f6e8a9cda9c97d35716cbd45200c58a9ec1d5511d1dc1bd8feff84babcec55",
+  "../domain/ptx.cpp": "4eedb78adf97a12b76dc66523fcf2e57df6dca8f67fe23bc3218c087d34add34",
+  "../domain/run.py": "73cd91f0af81973f6b3e064daaa32109600c1da68b67d06928c8b659db8c114d",
+  "../queue/analyze.py": "5fa9035dd68a69ad591e6ecae1c16955a3093a6670d9a3bd29240abd7d89dd0c",
+  "../queue/kernel.cu": "83dc634eeb07bf9c0f888d8d87cafc385018e7e70ad99179b30636709de2d3f3",
+  "../queue/run.py": "69efb0c03a37ad947122a0acc3cde1a0fbe0fdbe9addc648cc291276297e40ca"
+ },
+ "platform": "Linux-5.14.0-570.154.1.el9_6.x86_64-x86_64-with-glibc2.34",
+ "python": "3.9.21",
+ "gxx": {
+  "exit": 0,
+  "output": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+ },
+ "protocol": {
+  "master_seed": 42,
+  "mode": "base",
+  "restarts": 4,
+  "blocks": 8,
+  "warmup_blocks": 2,
+  "rounds": 1048576,
+  "cells": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "order": [
+   "restart0/A",
+   "restart0/B",
+   "restart0/D",
+   "restart0/C",
+   "restart1/B",
+   "restart1/C",
+   "restart1/A",
+   "restart1/D",
+   "restart2/C",
+   "restart2/D",
+   "restart2/B",
+   "restart2/A",
+   "restart3/D",
+   "restart3/A",
+   "restart3/C",
+   "restart3/B"
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+E12 post-collection correction of the frozen independent reducer (SPLIT.md requires both
+wrong-seed rejections, in no order). Apply from a copy of the repository root: patch -p1
+
+--- a/research/split/independent/reduce.py
++++ b/research/split/independent/reduce.py
+@@ -72,8 +72,10 @@
+     exactly("host: mode=", ["host: mode=base route=compute"])
+     exactly("host: uuid_match=", ["host: uuid_match=1"])
+     exactly("host: backend=", [BACKEND])
+-    exactly("host: wrong_seed_rejected ",
+-            [f"host: wrong_seed_rejected side={s}" for s in ("gfx", "ptx")])
++    # one per side; the host prints each at that side's first use, so order follows the schedule
++    rejected = sorted(l for l in lines if l.startswith("host: wrong_seed_rejected "))
++    if rejected != [f"host: wrong_seed_rejected side={s}" for s in ("gfx", "ptx")]:
++        problems.append(f"{name}: 'host: wrong_seed_rejected ' lines {rejected}, expected one per side")
+     exactly("split: cell=", [f"split: cell={cell} devices={devices} gfx_owner=0 "
+                              f"ptx_owner={ptx_owner} idle_gl={idle_gl}"])
+     exactly("split: distinct_devices=",
+--- a/research/split/independent/test_reduce.py
++++ b/research/split/independent/test_reduce.py
+@@ -155,6 +155,20 @@
+                      "host: queue_family index=0 flags=0xf count=16\n" + R.BACKEND)
+         self.rejected("'host: queue_family ' line differs")
+ 
++    def test_wrong_seed_rejections_in_either_order(self):
++        gfx, ptx = (f"host: wrong_seed_rejected side={s}\n" for s in ("gfx", "ptx"))
++        self.replace("restart2/A", gfx + ptx, ptx + gfx)
++        result = R.analyze(self.out)
++        self.assertEqual((result["problems"], result["verdict"]), ([], R.RETAINED))
++
++    def test_wrong_seed_rejections_missing_or_duplicated(self):
++        gfx, ptx = (f"host: wrong_seed_rejected side={s}\n" for s in ("gfx", "ptx"))
++        original = (self.out / "restart2/A.stderr").read_text()
++        for bad in (gfx, ptx, "", gfx + gfx, ptx + ptx, gfx + ptx + gfx, ptx + gfx + ptx):
++            with self.subTest(lines=bad):
++                self.update("restart2/A", "stderr", original.replace(gfx + ptx, bad))
++                self.rejected("restart2/A: 'host: wrong_seed_rejected '")
++
+     def test_evidence_chain(self):
+         """Staged sources, revision, build record, on-node digests and E07's PTX must agree."""
+         source, job = self.out.parent / f"{self.out.name}-src", self.out.parent / f"{self.out.name}-job"

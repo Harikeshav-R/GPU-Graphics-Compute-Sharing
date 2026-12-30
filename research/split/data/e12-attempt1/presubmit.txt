@@ -1,0 +1,15 @@
+2026-12-30T05:47:21Z
+325188b603df1dbbfadfbe87f49fd6fa4f3ff5d6
+?? research/SPLIT.md
+?? research/split/
+offline files frozen before submission: analysis.sha256, independent.sha256
+one build; verified before submission: manifest.sha256, build.sha256, no prior out/ or job.log
+preflight: project active and funded; partition debug-nextgen UP; no reservations; no own jobs queued or running; no prior e12 job; next listed downtime 2027-01-07
+109ab574cd64a620b7d8da6e0a8218399d4b726aa98ac81673f87cea7a326d8c  SPLIT.submitted.md
+f06b76b30d7b9cf51ce3c814293c643a53ca9bf37a841078a491ed46416602a4  analysis.sha256
+f57613d1c5b25e29b297510efc7a22b4ba79e5423acd03161de2527c645d8aaa  independent.sha256
+aa7a63fadfcf4f91e9503086056e32cfdfa1020c24318cb05fdca0dbc1f9ca12  source.tar.gz
+0479dff68c8ce3a28f2a36e7f42ea49fa4a6da188c7310da1a28d7bc35520812  offline-analysis.tar.gz
+e0ceb0672921ceb634a09094d6bce1a175e1653a43732028d5e5826c2bb51c86  independent.tar.gz
+0cb5e8f8bcf05ae901baffab9f72f9d0f7b817f0a194d354fd02c2442bc88313  manifest.sha256
+cb3b01efa0c41c22fecb2307613422efb16442b849aa5a50b65260a626a31697  split/build.sha256
